@@ -1,0 +1,75 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp037"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp037"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp037"
+ ],
+ "profielvelden_per_soort": {
+  "sp037": [
+   "summary",
+   "keyMarks",
+   "detail",
+   "voice",
+   "habitat",
+   "status",
+   "life"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_PUTTER",
+  "BZH_PUTTER",
+  "SOV_PUTTER",
+  "NAT_PUTTER",
+  "BTO_PUTTER",
+  "MME_PUTTER"
+ ],
+ "velden_per_soort": {
+  "sp037": [
+   "fieldmarks",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "plumage.jaarling",
+   "distribution"
+  ]
+ }
+}

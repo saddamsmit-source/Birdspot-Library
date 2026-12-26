@@ -1,0 +1,210 @@
+{
+ "sp071>sp070-320": {
+  "route": "soortkaart Boomleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomleeuwerikLullula arborea",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boomleeuwerik Lullula arborea i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp071-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "BoomleeuwerikLullula arborea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Boomleeuwerik Lullula arborea Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp071>sp070-390": {
+  "route": "soortkaart Boomleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomleeuwerikLullula arborea",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boomleeuwerik Lullula arborea i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp071-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "BoomleeuwerikLullula arborea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Boomleeuwerik Lullula arborea Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

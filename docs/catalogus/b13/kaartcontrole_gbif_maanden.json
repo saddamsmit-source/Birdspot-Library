@@ -1,0 +1,197 @@
+{
+ "soort": "sp019 Picus viridis",
+ "taxon": {
+  "gbif_key": 2478523,
+  "status": "ACCEPTED",
+  "opgeslagen_kopie": "2026-09-24"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-09"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per cel",
+  "maandlaag": "cellen met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "cellen": 75,
+  "som": 10157,
+  "gbif_totaal": 10187
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 603,
+   "band": [
+    571,
+    661
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 849,
+   "band": [
+    813,
+    906
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 1480,
+   "band": [
+    1455,
+    1518
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 1378,
+   "band": [
+    1360,
+    1411
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 948,
+   "band": [
+    912,
+    987
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 578,
+   "band": [
+    549,
+    624
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 960,
+   "band": [
+    931,
+    1012
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 841,
+   "band": [
+    809,
+    899
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 772,
+   "band": [
+    737,
+    815
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 771,
+   "band": [
+    740,
+    824
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 540,
+   "band": [
+    503,
+    596
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 467,
+   "band": [
+    431,
+    521
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefcellen": {
+  "1168": {
+   "jaarrond": 917,
+   "gbif_nu": 1018,
+   "verschil": -101,
+   "maandband": [
+    917,
+    917
+   ]
+  },
+  "1295": {
+   "jaarrond": 651,
+   "gbif_nu": 602,
+   "verschil": 49,
+   "maandband": [
+    639,
+    639
+   ]
+  },
+  "1102": {
+   "jaarrond": 564,
+   "gbif_nu": 419,
+   "verschil": 145,
+   "maandband": [
+    564,
+    564
+   ]
+  },
+  "1488": {
+   "jaarrond": 478,
+   "gbif_nu": 470,
+   "verschil": 8,
+   "maandband": [
+    478,
+    478
+   ]
+  },
+  "1100": {
+   "jaarrond": 447,
+   "gbif_nu": 429,
+   "verschil": 18,
+   "maandband": [
+    447,
+    447
+   ]
+  },
+  "1103": {
+   "jaarrond": 159,
+   "gbif_nu": 131,
+   "verschil": 28,
+   "maandband": [
+    157,
+    160
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Celverschillen jaarrond vs GBIF nu (1168 -101, 1102 +145) en jaarrond 1295 (651) > maandsom (639) zijn niet verklaard uit filters of drempel; geen datacorrectie, geregistreerd onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde celtotalen, geen locaties of waarnemingen"
+}

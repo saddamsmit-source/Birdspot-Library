@@ -1,0 +1,464 @@
+{
+ "sp025>sp022-320": {
+  "route": "soortkaart Kauw: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KauwColoeus monedula",
+   "Zwarte KraaiCorvus corone"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kauw Zwarte Kraai Kenmerk Compacter silhouet met een relatief korte snavel. Fors silhouet met een stevige snavel en brede vleugels. Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp022>sp025-320": {
+  "route": "soortkaart Zwarte Kraai: knop \"Vergelijk met Roek Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kauw",
+  "eerste_suggestie_id": "sp024",
+  "eerste_suggestie": "Vergelijk met Roek Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp025",
+   "sp027",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Zwarte KraaiCorvus corone",
+   "KauwColoeus monedula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Kraai Kauw Kenmerk Fors silhouet met een stevige snavel en brede vleugels. Compacter silhouet met een relatief korte snavel. Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp025>sp024-320": {
+  "route": "soortkaart Kauw: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roek",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "KauwColoeus monedula",
+   "RoekCorvus frugilegus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp024>sp025-320": {
+  "route": "soortkaart Roek: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kauw",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "RoekCorvus frugilegus",
+   "KauwColoeus monedula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp025>sp022-390": {
+  "route": "soortkaart Kauw: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KauwColoeus monedula",
+   "Zwarte KraaiCorvus corone"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kauw Zwarte Kraai Kenmerk Compacter silhouet met een relatief korte snavel. Fors silhouet met een stevige snavel en brede vleugels. Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kauw Zwarte Kraai Kenmerk Kortere snavel en grijs achterhoofd. Geheel zwarte kop met een stevige, langere snavel. Kenmerk Bij volwassen vogels valt het lichte oog vaak op. — Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Vergelijk de koptekening, iris en snavelverhoudingen. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp022>sp025-390": {
+  "route": "soortkaart Zwarte Kraai: knop \"Vergelijk met Roek Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kauw",
+  "eerste_suggestie_id": "sp024",
+  "eerste_suggestie": "Vergelijk met Roek Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp025",
+   "sp027",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Zwarte KraaiCorvus corone",
+   "KauwColoeus monedula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Kraai Kauw Kenmerk Fors silhouet met een stevige snavel en brede vleugels. Compacter silhouet met een relatief korte snavel. Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Zwarte Kraai Kauw Kenmerk Geheel zwarte kop met een stevige, langere snavel. Kortere snavel en grijs achterhoofd. Kenmerk — Bij volwassen vogels valt het lichte oog vaak op. Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder. Kauw heeft een compactere bouw, relatief kortere snavel en bij volwassen vogels een lichtere iris. Vergelijk de koptekening, iris en snavelverhoudingen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp025>sp024-390": {
+  "route": "soortkaart Kauw: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roek",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Foto’s en geluid",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "KauwColoeus monedula",
+   "RoekCorvus frugilegus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp024>sp025-390": {
+  "route": "soortkaart Roek: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kauw",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "RoekCorvus frugilegus",
+   "KauwColoeus monedula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

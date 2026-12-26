@@ -1,0 +1,234 @@
+{
+ "sp064>sp063-320": {
+  "route": "soortkaart Vuurgoudhaan: knop \"Foto ontbreekt Vergelijk met Goudhaantje Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp063",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Goudhaantje Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VuurgoudhaanRegulus ignicapilla",
+   "GoudhaantjeRegulus regulus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Lichte wenkbrauw aanwezig. Lichte wenkbrauw ontbreekt. Kruin Nog zonder opvallende gekleurde kruinstreep. Nog zonder opvallende gekleurde kruinstreep. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Mannetje · paar 2 Portret · Zijaanzicht i Vuurgoudhaan Regulus ignicapilla i Goudhaantje Regulus regulus Markeringen Wijzig soort Open soortkaart Wenkbrauw Oogstreek Wenkbrauw Vuurgoudhaan Een brede witte wenkbrauw boven de zwarte oogstreep. Goudhaantje Een vrij egaal licht gezicht zonder brede witte wenkbrauw. Bekijk de wenkbrauw en oogstreek samen. Beide soorten kunnen geel of oranje op de kruin tonen. Snel verschil Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp063>sp064-320": {
+  "route": "soortkaart Goudhaantje: knop \"Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp064",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudhaantjeRegulus regulus",
+   "VuurgoudhaanRegulus ignicapilla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Lichte wenkbrauw ontbreekt. Lichte wenkbrauw aanwezig. Kruin Nog zonder opvallende gekleurde kruinstreep. Nog zonder opvallende gekleurde kruinstreep. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Koptekening Portret · Zijaanzicht i Goudhaantje Regulus regulus i Vuurgoudhaan Regulus ignicapilla Markeringen Wijzig soort Open soortkaart Wenkbrauw Oogstreek Wenkbrauw Goudhaantje Een vrij egaal licht gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Een brede witte wenkbrauw boven de zwarte oogstreep. Bekijk de wenkbrauw en oogstreek samen. Beide soorten kunnen geel of oranje op de kruin tonen. Snel verschil Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp064>sp063-390": {
+  "route": "soortkaart Vuurgoudhaan: knop \"Foto ontbreekt Vergelijk met Goudhaantje Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp063",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Goudhaantje Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VuurgoudhaanRegulus ignicapilla",
+   "GoudhaantjeRegulus regulus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Lichte wenkbrauw aanwezig. Lichte wenkbrauw ontbreekt. Kruin Nog zonder opvallende gekleurde kruinstreep. Nog zonder opvallende gekleurde kruinstreep. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Mannetje · paar 2 Portret · Zijaanzicht i Vuurgoudhaan Regulus ignicapilla i Goudhaantje Regulus regulus Markeringen Wijzig soort Open soortkaart Wenkbrauw Oogstreek Wenkbrauw Vuurgoudhaan Een brede witte wenkbrauw boven de zwarte oogstreep. Goudhaantje Een vrij egaal licht gezicht zonder brede witte wenkbrauw. Bekijk de wenkbrauw en oogstreek samen. Beide soorten kunnen geel of oranje op de kruin tonen. Snel verschil Kenmerk Vuurgoudhaan Goudhaantje Wenkbrauw Brede witte wenkbrauw. Geen brede witte wenkbrauw. Oogstreek Donkere oogstreep met meer contrast rond het oog. Donker oog in een vrij egaal gezicht. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp063>sp064-390": {
+  "route": "soortkaart Goudhaantje: knop \"Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp064",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudhaantjeRegulus regulus",
+   "VuurgoudhaanRegulus ignicapilla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Lichte wenkbrauw ontbreekt. Lichte wenkbrauw aanwezig. Kruin Nog zonder opvallende gekleurde kruinstreep. Nog zonder opvallende gekleurde kruinstreep. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Begin bij de wenkbrauw en oogstreek. Bij beide soorten kan de kruin geel of oranje tonen. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Koptekening Portret · Zijaanzicht i Goudhaantje Regulus regulus i Vuurgoudhaan Regulus ignicapilla Markeringen Wijzig soort Open soortkaart Wenkbrauw Oogstreek Wenkbrauw Goudhaantje Een vrij egaal licht gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Een brede witte wenkbrauw boven de zwarte oogstreep. Bekijk de wenkbrauw en oogstreek samen. Beide soorten kunnen geel of oranje op de kruin tonen. Snel verschil Kenmerk Goudhaantje Vuurgoudhaan Wenkbrauw Geen brede witte wenkbrauw. Brede witte wenkbrauw. Oogstreek Donker oog in een vrij egaal gezicht. Donkere oogstreep met meer contrast rond het oog. Let op het sterkere contrast van wenkbrauw en oogstreep bij Vuurgoudhaan. Beide zijn klein en hebben een gekleurde kruinstreep. Gezichtstekening en zang helpen ze uit elkaar te houden. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

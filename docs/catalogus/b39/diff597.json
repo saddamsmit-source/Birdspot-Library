@@ -1,0 +1,183 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp067",
+  "sp068",
+  "sp069",
+  "sp070",
+  "sp071",
+  "sp072"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp067",
+  "sp068",
+  "sp069",
+  "sp070",
+  "sp071",
+  "sp072"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp067",
+  "sp068",
+  "sp070",
+  "sp072",
+  "sp069"
+ ],
+ "profielvelden_per_soort": {
+  "sp067": [
+   "caution",
+   "critical",
+   "detail",
+   "voice",
+   "basis",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp068": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp070": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp072": [
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp069": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": false,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_TAIGA",
+  "VB_WKW",
+  "VB_VLL",
+  "VB_BLL",
+  "SV_VLL",
+  "VB_GRAS",
+  "BZH_GRAS",
+  "SOV_GRAS",
+  "VB_GELE_KWIKSTAART",
+  "SOV_GELE_KWIKSTAART",
+  "BZH_GELE_KWIKSTAART",
+  "SOV_TAIGA",
+  "SOV_WKW",
+  "BZH_TAIGA",
+  "BZH_WKW",
+  "BZH_VLL",
+  "NABU_TAIGA"
+ ],
+ "velden_per_soort": {
+  "sp067": [
+   "size",
+   "plumage.juv",
+   "guideReview.date",
+   "guideReview.sources"
+  ],
+  "sp068": [
+   "size",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "plumage.winter",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources"
+  ],
+  "sp069": [
+   "plumage.adult_f",
+   "plumage.juv",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp070": [
+   "size",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp071": [
+   "regions",
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp072": [
+   "size",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "adres": "https://birdspot-f2-24-private-preview.vercel.app/",
+ "uitgelezen": "2026-12-10T12:28:00Z",
+ "methode": "Vercel MCP get_deployment (alias) en web_fetch_vercel_url /sw.js, alleen lezen",
+ "deployment": "dpl_4BpKFjLFWVpaSN2j9feEVAb5xYQC",
+ "state": "READY",
+ "target": "preview (null)",
+ "tak": "codex/aviandra-turkse-tortel-illustraties-20261209",
+ "sha": "98a076526466217db0b361d5b413cdcc1e110ee7",
+ "app_version_sw": "1.27.208",
+ "sw_last_modified": "Wed, 09 Dec 2026 19:34:51 GMT",
+ "catalogusdata": "sp001–sp012 gelijk aan de catalogustak (vergelijking 09-12-2026 op dezelfde SHA); sp013–sp020 zonder cataloguswerk",
+ "schermgedrag": "NOT TESTED (Vercel SSO niet omzeild)"
+}

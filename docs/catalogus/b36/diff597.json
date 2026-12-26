@@ -1,0 +1,147 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp054",
+  "sp055",
+  "sp056",
+  "sp057",
+  "sp058"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp054",
+  "sp055",
+  "sp056",
+  "sp057",
+  "sp058"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp057",
+  "sp056",
+  "sp054",
+  "sp055",
+  "sp058"
+ ],
+ "profielvelden_per_soort": {
+  "sp057": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp056": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp054": [
+   "detail",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp055": [
+   "voice",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp058": [
+   "detail",
+   "voice",
+   "basis",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_FITIS",
+  "VB_TJIF",
+  "VB_HEGM",
+  "VB_WINTERKONING",
+  "BZH_WINTERKONING",
+  "BZH_HEGM",
+  "SOV_HEGM",
+  "SOV_WINTERKONING",
+  "VB_FLUITER",
+  "SOV_FLUITER",
+  "SOV_TJIF",
+  "SOV_FITIS",
+  "BZH_TJIF",
+  "BZH_FITIS",
+  "BZH_FLUITER",
+  "NABU_FLUITER",
+  "RSPB_WINTERKONING"
+ ],
+ "velden_per_soort": {
+  "sp054": [
+   "distribution"
+  ],
+  "sp055": [
+   "distribution"
+  ],
+  "sp056": [
+   "size",
+   "guideReview.date",
+   "guideReview.sources"
+  ],
+  "sp057": [
+   "size",
+   "plumage.juv",
+   "guideReview.date",
+   "guideReview.sources",
+   "guideReview.similarSexes",
+   "distribution"
+  ],
+  "sp058": [
+   "fieldmarks",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.sources",
+   "guideReview.similarSexes"
+  ]
+ }
+}

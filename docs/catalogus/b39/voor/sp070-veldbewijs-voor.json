@@ -1,0 +1,229 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 16–18 cm Spanwijdte 30–36 cm Gewicht 33–45 g Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 16–18 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 30–36 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 33–45 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Veldleeuwerik Alauda arvensis · Eurasian Skylark Standvogel Broedvogel 1 / 2 LEEUWERIKEN Portret In vlucht Portret Veldleeuwerik — Volledige vogel in gras met insecten in de snavel, gestreepte rug en borst en lichte wenkbrauwstreep. Meer kenmerken Vergelijk met Boomleeuwerik Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Bruingestreept met een korte, soms opgerichte kuif. Witte staartzijden en een lichte vleugelachterrand helpen in vlucht; mannetjes zingen lang en hoog boven open land. Herkenningskenmerken Lengte 16–18 cm Spanwijdte 30–36 cm Gewicht 33–45 g Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Mannetje en vrouwtje lijken op elkaar: bruingestreepte rug en borst, korte soms opgerichte kuif en witte buitenste staartpennen. Portret · Naar foto + Eigen foto · Volwassen",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Bruingestreepte vogel van open terrein, met soms een korte opgerichte kuif. De aanhoudende zang tijdens een hoge zangvlucht helpt bij herkenning. Bruin gestreepte borst en bovendelen, met een lichtere buik. Smalle lichte vleugelachterrand en witte staartzijden in vlucht. Lang aangehouden zangvlucht boven open terrein. Kritische determinatieverschillen 1 Staart en vleugels in vlucht Helpt Waar kijken Silhouet tijdens vlucht Deze soort Langere staart dan Boomleeuwerik. Bij goed zicht kunnen de witte staartzijden en smalle lichte vleugelachterrand helpen. Boomleeuwerik Boomleeuwerik oogt kortstaartig, met bredere, afgeronde vleugels. Bruikbaar als Vrij zicht op het silhouet, de staart en de vleugels. Uitzonderingen Bij afstand of tegenlicht kunnen lichte randen wegvallen. Maakt sterker Gebruik ook roep of zang en bekijk bij een zittende vogel de wenkbrauwtekening. DETERMINATIE IN DETAIL Vluchtkenmerken De lichte vleugelachterrand en witte staartzijden zijn bruikbaar wanneer ze goed zichtbaar zijn.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Een lange, gevarieerde reeks die vaak tijdens de zangvlucht klinkt."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Mannetje en vrouwtje lijken op elkaar: bruingestreepte rug en borst, korte soms opgerichte kuif en witte buitenste staartpennen. Portret · Naar foto + Eigen foto · Volwassen In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Bruingestreepte vogel van open terrein, met soms een korte opgerichte kuif. De aanhoudende zang tijdens een hoge zangvlucht helpt bij herkenning. Bruin gestreepte borst en bovendelen, met een lichtere buik. Smalle lichte vleugelachterrand en witte staartzijden in vlucht. Lang aangehouden zangvlucht boven open terrein. Kritische determinatieverschillen 1 Staart en vleugels in vlucht Helpt Waar kijken Silhouet tijdens vlucht Deze soort Langere staart dan Boomleeuwerik. Bij goed zicht kunnen de witte staartzijden en smalle lichte vleugelachterrand helpen. Boomleeuwerik Boomleeuwerik oogt kortstaartig, met bredere, afgeronde vleugels. Bruikbaar als Vrij zicht op het silhouet, de staart en de vleugels. Uitzonderingen Bij afstand of tegenlicht kunnen lichte randen wegvallen. Maakt sterker Gebruik ook roep of zang en bekijk bij een zittende vogel de wenkbrauwtekening. DETERMINATIE IN DETAIL Vluchtkenmerken De lichte vleugelachterrand en witte staartzijden zijn bruikbaar wanneer ze goed zichtbaar zijn. Zang en roep ZANG EN ROEP Zang Een lange, gevarieerde reeks die vaak tijdens de zangvlucht klinkt. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een deel van de Nederlandse broedvogels trekt weg. Trend Sovon: 34.000–44.000 broedparen (2018–2020); sinds 1990 een significante afname, in de laatste twaalf jaar geen significante verandering; Rode Lijst: gevoelig. Vogelbescherming: ongeveer 95% afname sinds de jaren zeventig.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Nestelt op de grond. Sovon noemt 12–13 dagen broedduur en 11 dagen nestjongenperiode. Uit het nest stappen en kunnen vliegen zijn verschillende momenten. Voedsel Zoekt in de broedtijd vooral insecten en in de winter vooral granen en zaden.",
+   "broeden_periode": "Eileg half april–begin juli",
+   "broeden_tegels": "Eieren Meestal 2–5 Broedduur 12–13 dagen Jongen in nest Ca. 11 dagen Broedsels per jaar Meestal 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Eileg half april–begin juli Eieren Meestal 2–5 Broedduur 12–13 dagen Jongen in nest Ca. 11 dagen Broedsels per jaar Meestal 2 Komnest in een kuiltje op de grond in gras of akker Voedsel Zaden en in de broedtijd insecten Gedrag Kenmerkende lange zangvlucht hoog boven open terrein. Trek Standvogel en trekvogel; in oktober grote doortrek KENNISPROFIEL Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een deel van de Nederlandse broedvogels trekt weg. Trend Sovon: 34.000–44.000 broedparen (2018–2020); sinds 1990 een significante afname, in de laatste twaalf jaar geen significante verandering; Rode Lijst: gevoelig. Vogelbescherming: ongeveer 95% afname sinds de jaren zeventig. Voedsel, broeden en trek Broeden Nestelt op de grond. Sovon noemt 12–13 dagen broedduur en 11 dagen nestjongenperiode. Uit het nest stappen en kunnen vliegen zijn verschillende momenten. Voedsel Zoekt in de broedtijd vooral insecten en in de winter vooral granen en zaden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Polder Heide Duinen Akkers, polders en heide heel NL; sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open landschappen zoals grasland, akkers, duinen en heide."
+  },
+  "panel_text": "Veldleeuwerik Alauda arvensis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Polder Heide Duinen Akkers, polders en heide heel NL; sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau Leefgebied in detail In Nederland Open landschappen zoals grasland, akkers, duinen en heide. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 16–18 cm Spanwijdte 30–36 cm Gewicht 33–45 g Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 16–18 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 30–36 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 33–45 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Veldleeuwerik Alauda arvensis · Eurasian Skylark Standvogel Broedvogel 1 / 2 LEEUWERIKEN Portret In vlucht Portret Veldleeuwerik — Volledige vogel in gras met insecten in de snavel, gestreepte rug en borst en lichte wenkbrauwstreep. Meer kenmerken Vergelijk met Boomleeuwerik Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Bruingestreept met een korte, soms opgerichte kuif. Witte staartzijden en een lichte vleugelachterrand helpen in vlucht; mannetjes zingen lang en hoog boven open land. Herkenningskenmerken Lengte 16–18 cm Spanwijdte 30–36 cm Gewicht 33–45 g Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Mannetje en vrouwtje lijken op elkaar: bruingestreepte rug en borst, korte soms opgerichte kuif en witte buitenste staartpennen. Portret · Naar foto + Eigen foto · Volwassen",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Bruingestreepte vogel van open terrein, met soms een korte opgerichte kuif. De aanhoudende zang tijdens een hoge zangvlucht helpt bij herkenning. Bruin gestreepte borst en bovendelen, met een lichtere buik. Smalle lichte vleugelachterrand en witte staartzijden in vlucht. Lang aangehouden zangvlucht boven open terrein. Kritische determinatieverschillen 1 Staart en vleugels in vlucht Helpt Waar kijken Silhouet tijdens vlucht Deze soort Langere staart dan Boomleeuwerik. Bij goed zicht kunnen de witte staartzijden en smalle lichte vleugelachterrand helpen. Boomleeuwerik Boomleeuwerik oogt kortstaartig, met bredere, afgeronde vleugels. Bruikbaar als Vrij zicht op het silhouet, de staart en de vleugels. Uitzonderingen Bij afstand of tegenlicht kunnen lichte randen wegvallen. Maakt sterker Gebruik ook roep of zang en bekijk bij een zittende vogel de wenkbrauwtekening. DETERMINATIE IN DETAIL Vluchtkenmerken De lichte vleugelachterrand en witte staartzijden zijn bruikbaar wanneer ze goed zichtbaar zijn.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Een lange, gevarieerde reeks die vaak tijdens de zangvlucht klinkt."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Mannetje en vrouwtje lijken op elkaar: bruingestreepte rug en borst, korte soms opgerichte kuif en witte buitenste staartpennen. Portret · Naar foto + Eigen foto · Volwassen In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Bruingestreepte vogel van open terrein, met soms een korte opgerichte kuif. De aanhoudende zang tijdens een hoge zangvlucht helpt bij herkenning. Bruin gestreepte borst en bovendelen, met een lichtere buik. Smalle lichte vleugelachterrand en witte staartzijden in vlucht. Lang aangehouden zangvlucht boven open terrein. Kritische determinatieverschillen 1 Staart en vleugels in vlucht Helpt Waar kijken Silhouet tijdens vlucht Deze soort Langere staart dan Boomleeuwerik. Bij goed zicht kunnen de witte staartzijden en smalle lichte vleugelachterrand helpen. Boomleeuwerik Boomleeuwerik oogt kortstaartig, met bredere, afgeronde vleugels. Bruikbaar als Vrij zicht op het silhouet, de staart en de vleugels. Uitzonderingen Bij afstand of tegenlicht kunnen lichte randen wegvallen. Maakt sterker Gebruik ook roep of zang en bekijk bij een zittende vogel de wenkbrauwtekening. DETERMINATIE IN DETAIL Vluchtkenmerken De lichte vleugelachterrand en witte staartzijden zijn bruikbaar wanneer ze goed zichtbaar zijn. Zang en roep ZANG EN ROEP Zang Een lange, gevarieerde reeks die vaak tijdens de zangvlucht klinkt. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een deel van de Nederlandse broedvogels trekt weg. Trend Sovon: 34.000–44.000 broedparen (2018–2020); sinds 1990 een significante afname, in de laatste twaalf jaar geen significante verandering; Rode Lijst: gevoelig. Vogelbescherming: ongeveer 95% afname sinds de jaren zeventig.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Nestelt op de grond. Sovon noemt 12–13 dagen broedduur en 11 dagen nestjongenperiode. Uit het nest stappen en kunnen vliegen zijn verschillende momenten. Voedsel Zoekt in de broedtijd vooral insecten en in de winter vooral granen en zaden.",
+   "broeden_periode": "Eileg half april–begin juli",
+   "broeden_tegels": "Eieren Meestal 2–5 Broedduur 12–13 dagen Jongen in nest Ca. 11 dagen Broedsels per jaar Meestal 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Eileg half april–begin juli Eieren Meestal 2–5 Broedduur 12–13 dagen Jongen in nest Ca. 11 dagen Broedsels per jaar Meestal 2 Komnest in een kuiltje op de grond in gras of akker Voedsel Zaden en in de broedtijd insecten Gedrag Kenmerkende lange zangvlucht hoog boven open terrein. Trek Standvogel en trekvogel; in oktober grote doortrek KENNISPROFIEL Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een deel van de Nederlandse broedvogels trekt weg. Trend Sovon: 34.000–44.000 broedparen (2018–2020); sinds 1990 een significante afname, in de laatste twaalf jaar geen significante verandering; Rode Lijst: gevoelig. Vogelbescherming: ongeveer 95% afname sinds de jaren zeventig. Voedsel, broeden en trek Broeden Nestelt op de grond. Sovon noemt 12–13 dagen broedduur en 11 dagen nestjongenperiode. Uit het nest stappen en kunnen vliegen zijn verschillende momenten. Voedsel Zoekt in de broedtijd vooral insecten en in de winter vooral granen en zaden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Veldleeuwerik\" → lijstrij sp070 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Polder Heide Duinen Akkers, polders en heide heel NL; sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open landschappen zoals grasland, akkers, duinen en heide."
+  },
+  "panel_text": "Veldleeuwerik Alauda arvensis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Polder Heide Duinen Akkers, polders en heide heel NL; sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau Leefgebied in detail In Nederland Open landschappen zoals grasland, akkers, duinen en heide. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

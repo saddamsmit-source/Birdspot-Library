@@ -1,0 +1,199 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ongeveer 12,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 76
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ongeveer 12,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 64,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 64,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Taigaboomkruiper Certhia familiaris · Eurasian Treecreeper Standvogel Broedvogel 1 / 2 BOOMKRUIPERS Portret Vleugelband op de stam Portret Taigaboomkruiper — Volledige vogel op een stam. Witte onderzijde, bruin getekende rug, gebogen snavel en lange steunstaart. Meer kenmerken Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Bruin-licht gevlekte boomkruiper met kromme snavel en stijve staart. Vaak witter van onderen en met een opvallender witte wenkbrauw dan Boomkruiper. Gebruik dit samen met vleugelpatroon en geluid. Herkenningskenmerken Lengte ongeveer 12,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Lichte onderzijde en vaak brede witte wenkbrauw achter het oog. Bij noordelijke familiaris kan het wit tot achter de poten doorlopen; geografische vormen verschillen. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Jonge vogels lijken sterk op volwassen vogels. Een losse foto is vaak onvoldoende voor zekere leeftijdsbepaling, zeker bij een moeilijke vergelijking met Boomkruiper. + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Vleugelband op de stam · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Boomkruiper met stijve staart en kromme snavel; de nominaatvorm is witter van onderen met een spierwitte wenkbrauw. In Nederland zeldzame trekvogel; de kortsnavelvorm broedt in kleine aantallen. Witte onderdelen tot achter de poten (nominaat). Spierwitte, lange wenkbrauw. Vleugelpatroon: lichte baan vormt eerst een 'bakje' en loopt dan steiler op. Snavellengte: kort bij de kortsnavelvorm, maar overlap met Boomkruiper. Let op Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig; gemengde zangers komen voor. Gebruik een combinatie van vleugelpatroon, geluid en kleed. Kritische determinatieverschillen 3 Vleugelbandpatroon Helpt Waar kijken Lichte baan over de handpennen Deze soort Lichte randen recht afgesneden, blokvormig; baan vormt een 'bakje' en loopt steiler op Boomkruiper randen tandvormig, trapjes lopen geleidelijk op Bruikbaar als Scherpe foto of goed zicht van opzij Uitzonderingen Variatie en sleet; alleen op foto goed te beoordelen Maakt sterker Kleed, roep Zang en roep Helpt Waar kijken Geluid Deze soort Roep dun en ijl 'sriee'; zang begint hoog en daalt twee keer Boomkruiper doordringend 'tuut'; zang stijgend Bruikbaar als Typisch, volledig geluid Uitzonderingen Gemengde zang en geleerde zang van de andere soort komen voor Maakt sterker Vleugelpatroon Flanken en wenkbrauw Helpt Waar kijken Onderzijde en kop Deze soort Witte flanken; lange, spierwitte wenkbrauw Boomkruiper bruinere flanken, kortere en minder contrastrijke wenkbrauw Bruikbaar als Goed licht Uitzonderingen Vooral de nominaat; de kortsnavelvorm is minder wit Maakt sterker Vleugelpatroon DETERMINATIE IN DETAIL Uitgebreide herkenning Variatie Twee vormen: de witte nominaat uit Scandinavië (doortrekker) en de kortsnavelvorm (macrodactyla) met korte snavel, broedend in Zuid-Limburg, Overijssel en Gelderland. Mannetje, vrouwtje en juveniel Geslacht Geslachten gelijk; Aviandra toont geen geslachtslabels.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Lichte onderzijde en vaak brede witte wenkbrauw achter het oog. Bij noordelijke familiaris kan het wit tot achter de poten doorlopen; geografische vormen verschillen. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen Juveniel Jonge vogels lijken sterk op volwassen vogels. Een losse foto is vaak onvoldoende voor zekere leeftijdsbepaling, zeker bij een moeilijke vergelijking met Boomkruiper. + Eigen foto · Juveniel Overige herkenningsfoto’s Vleugelband op de stam · Naar foto Eigen gidsfoto’s Meer kenmerken Boomkruiper met stijve staart en kromme snavel; de nominaatvorm is witter van onderen met een spierwitte wenkbrauw. In Nederland zeldzame trekvogel; de kortsnavelvorm broedt in kleine aantallen. Witte onderdelen tot achter de poten (nominaat). Spierwitte, lange wenkbrauw. Vleugelpatroon: lichte baan vormt eerst een 'bakje' en loopt dan steiler op. Snavellengte: kort bij de kortsnavelvorm, maar overlap met Boomkruiper. Let op Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig; gemengde zangers komen voor. Gebruik een combinatie van vleugelpatroon, geluid en kleed. Kritische determinatieverschillen 3 Vleugelbandpatroon Helpt Waar kijken Lichte baan over de handpennen Deze soort Lichte randen recht afgesneden, blokvormig; baan vormt een 'bakje' en loopt steiler op Boomkruiper randen tandvormig, trapjes lopen geleidelijk op Bruikbaar als Scherpe foto of goed zicht van opzij Uitzonderingen Variatie en sleet; alleen op foto goed te beoordelen Maakt sterker Kleed, roep Zang en roep Helpt Waar kijken Geluid Deze soort Roep dun en ijl 'sriee'; zang begint hoog en daalt twee keer Boomkruiper doordringend 'tuut'; zang stijgend Bruikbaar als Typisch, volledig geluid Uitzonderingen Gemengde zang en geleerde zang van de andere soort komen voor Maakt sterker Vleugelpatroon Flanken en wenkbrauw Helpt Waar kijken Onderzijde en kop Deze soort Witte flanken; lange, spierwitte wenkbrauw Boomkruiper bruinere flanken, kortere en minder contrastrijke wenkbrauw Bruikbaar als Goed licht Uitzonderingen Vooral de nominaat; de kortsnavelvorm is minder wit Maakt sterker Vleugelpatroon DETERMINATIE IN DETAIL Uitgebreide herkenning Variatie Twee vormen: de witte nominaat uit Scandinavië (doortrekker) en de kortsnavelvorm (macrodactyla) met korte snavel, broedend in Zuid-Limburg, Overijssel en Gelderland. Mannetje, vrouwtje en juveniel Geslacht Geslachten gelijk; Aviandra toont geen geslachtslabels. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nominaat zeldzame trekvogel vanaf half oktober, vooral Waddeneilanden en kust; kortsnavelvorm vooral standvogel. Trend Aantallen schommelen; de kortsnavelvorm lijkt sinds 2011 stabiel. Voorkomen Sovon geeft geen landelijke aantallen of trend (onvoldoende gegevens). De soort broedt sinds 1993 in het uiterste zuidoosten en wordt door de onopvallende zang mogelijk ondergeteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Insecten en spinnen uit spleten in hout en schors; in de winter soms zaden. Broeden Eileg april–juni, meestal 5–6 eieren; broedduur 13–15 dagen, jongen vliegvlug na 17–18 dagen.",
+   "broeden_periode": "apr–jun (eileg; Nederlandse broedvorm macrodactyla)",
+   "broeden_tegels": "Eieren meestal 5–6 Broedduur 13–15 dagen Jongen in nest 17–18 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Zeldzaam Broeden Broedt hier BROEDEN apr–jun (eileg; Nederlandse broedvorm macrodactyla) Eieren meestal 5–6 Broedduur 13–15 dagen Jongen in nest 17–18 dagen Broedsels per jaar 1–2 In een boomspleet of achter losse schors; Nederlandse broedvogels vooral in ouder loof- of gemengd bos. Voedsel Vooral insecten en spinnen uit spleten in hout en schors. Gedrag Kruipt voedselzoekend omhoog en vliegt naar het onderste deel van een volgende boom. Steunt met de puntstaart. Trek De Nederlandse broedvorm macrodactyla blijft meestal in de omgeving. Noordelijke familiaris kan vanaf half oktober langs de kust en op de Waddeneilanden verschijnen. KENNISPROFIEL Status en trend Voorkomen Nominaat zeldzame trekvogel vanaf half oktober, vooral Waddeneilanden en kust; kortsnavelvorm vooral standvogel. Trend Aantallen schommelen; de kortsnavelvorm lijkt sinds 2011 stabiel. Voorkomen Sovon geeft geen landelijke aantallen of trend (onvoldoende gegevens). De soort broedt sinds 1993 in het uiterste zuidoosten en wordt door de onopvallende zang mogelijk ondergeteld. Voedsel, broeden en trek Voedsel Insecten en spinnen uit spleten in hout en schors; in de winter soms zaden. Broeden Eileg april–juni, meestal 5–6 eieren; broedduur 13–15 dagen, jongen vliegvlug na 17–18 dagen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Deze soortkaart omvat Certhia familiaris. De ondersoort macrodactyla (Kortsnavelboomkruiper) broedt vooral in Zuid-Limburg en delen van Oost-Nederland. Noordelijke familiaris is een zeldzame trekvogel, vooral op de Waddeneilanden vanaf half oktober; hoeveel er overwinteren is onbekend. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Nominaat: gemengd bos met veel spar; kortsnavelvorm: oude gemengde loofbossen met dood hout en losse schors."
+  },
+  "panel_text": "Taigaboomkruiper Certhia familiaris Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Deze soortkaart omvat Certhia familiaris. De ondersoort macrodactyla (Kortsnavelboomkruiper) broedt vooral in Zuid-Limburg en delen van Oost-Nederland. Noordelijke familiaris is een zeldzame trekvogel, vooral op de Waddeneilanden vanaf half oktober; hoeveel er overwinteren is onbekend. Leefgebied in detail Voorkeur Nominaat: gemengd bos met veel spar; kortsnavelvorm: oude gemengde loofbossen met dood hout en losse schors. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ongeveer 12,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ongeveer 12,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Taigaboomkruiper Certhia familiaris · Eurasian Treecreeper Standvogel Broedvogel 1 / 2 BOOMKRUIPERS Portret Vleugelband op de stam Portret Taigaboomkruiper — Volledige vogel op een stam. Witte onderzijde, bruin getekende rug, gebogen snavel en lange steunstaart. Meer kenmerken Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Bruin-licht gevlekte boomkruiper met kromme snavel en stijve staart. Vaak witter van onderen en met een opvallender witte wenkbrauw dan Boomkruiper. Gebruik dit samen met vleugelpatroon en geluid. Herkenningskenmerken Lengte ongeveer 12,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Lichte onderzijde en vaak brede witte wenkbrauw achter het oog. Bij noordelijke familiaris kan het wit tot achter de poten doorlopen; geografische vormen verschillen. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Jonge vogels lijken sterk op volwassen vogels. Een losse foto is vaak onvoldoende voor zekere leeftijdsbepaling, zeker bij een moeilijke vergelijking met Boomkruiper. + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Vleugelband op de stam · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Boomkruiper met stijve staart en kromme snavel; de nominaatvorm is witter van onderen met een spierwitte wenkbrauw. In Nederland zeldzame trekvogel; de kortsnavelvorm broedt in kleine aantallen. Witte onderdelen tot achter de poten (nominaat). Spierwitte, lange wenkbrauw. Vleugelpatroon: lichte baan vormt eerst een 'bakje' en loopt dan steiler op. Snavellengte: kort bij de kortsnavelvorm, maar overlap met Boomkruiper. Let op Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig; gemengde zangers komen voor. Gebruik een combinatie van vleugelpatroon, geluid en kleed. Kritische determinatieverschillen 3 Vleugelbandpatroon Helpt Waar kijken Lichte baan over de handpennen Deze soort Lichte randen recht afgesneden, blokvormig; baan vormt een 'bakje' en loopt steiler op Boomkruiper randen tandvormig, trapjes lopen geleidelijk op Bruikbaar als Scherpe foto of goed zicht van opzij Uitzonderingen Variatie en sleet; alleen op foto goed te beoordelen Maakt sterker Kleed, roep Zang en roep Helpt Waar kijken Geluid Deze soort Roep dun en ijl 'sriee'; zang begint hoog en daalt twee keer Boomkruiper doordringend 'tuut'; zang stijgend Bruikbaar als Typisch, volledig geluid Uitzonderingen Gemengde zang en geleerde zang van de andere soort komen voor Maakt sterker Vleugelpatroon Flanken en wenkbrauw Helpt Waar kijken Onderzijde en kop Deze soort Witte flanken; lange, spierwitte wenkbrauw Boomkruiper bruinere flanken, kortere en minder contrastrijke wenkbrauw Bruikbaar als Goed licht Uitzonderingen Vooral de nominaat; de kortsnavelvorm is minder wit Maakt sterker Vleugelpatroon DETERMINATIE IN DETAIL Uitgebreide herkenning Variatie Twee vormen: de witte nominaat uit Scandinavië (doortrekker) en de kortsnavelvorm (macrodactyla) met korte snavel, broedend in Zuid-Limburg, Overijssel en Gelderland. Mannetje, vrouwtje en juveniel Geslacht Geslachten gelijk; Aviandra toont geen geslachtslabels.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Lichte onderzijde en vaak brede witte wenkbrauw achter het oog. Bij noordelijke familiaris kan het wit tot achter de poten doorlopen; geografische vormen verschillen. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen Juveniel Jonge vogels lijken sterk op volwassen vogels. Een losse foto is vaak onvoldoende voor zekere leeftijdsbepaling, zeker bij een moeilijke vergelijking met Boomkruiper. + Eigen foto · Juveniel Overige herkenningsfoto’s Vleugelband op de stam · Naar foto Eigen gidsfoto’s Meer kenmerken Boomkruiper met stijve staart en kromme snavel; de nominaatvorm is witter van onderen met een spierwitte wenkbrauw. In Nederland zeldzame trekvogel; de kortsnavelvorm broedt in kleine aantallen. Witte onderdelen tot achter de poten (nominaat). Spierwitte, lange wenkbrauw. Vleugelpatroon: lichte baan vormt eerst een 'bakje' en loopt dan steiler op. Snavellengte: kort bij de kortsnavelvorm, maar overlap met Boomkruiper. Let op Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig; gemengde zangers komen voor. Gebruik een combinatie van vleugelpatroon, geluid en kleed. Kritische determinatieverschillen 3 Vleugelbandpatroon Helpt Waar kijken Lichte baan over de handpennen Deze soort Lichte randen recht afgesneden, blokvormig; baan vormt een 'bakje' en loopt steiler op Boomkruiper randen tandvormig, trapjes lopen geleidelijk op Bruikbaar als Scherpe foto of goed zicht van opzij Uitzonderingen Variatie en sleet; alleen op foto goed te beoordelen Maakt sterker Kleed, roep Zang en roep Helpt Waar kijken Geluid Deze soort Roep dun en ijl 'sriee'; zang begint hoog en daalt twee keer Boomkruiper doordringend 'tuut'; zang stijgend Bruikbaar als Typisch, volledig geluid Uitzonderingen Gemengde zang en geleerde zang van de andere soort komen voor Maakt sterker Vleugelpatroon Flanken en wenkbrauw Helpt Waar kijken Onderzijde en kop Deze soort Witte flanken; lange, spierwitte wenkbrauw Boomkruiper bruinere flanken, kortere en minder contrastrijke wenkbrauw Bruikbaar als Goed licht Uitzonderingen Vooral de nominaat; de kortsnavelvorm is minder wit Maakt sterker Vleugelpatroon DETERMINATIE IN DETAIL Uitgebreide herkenning Variatie Twee vormen: de witte nominaat uit Scandinavië (doortrekker) en de kortsnavelvorm (macrodactyla) met korte snavel, broedend in Zuid-Limburg, Overijssel en Gelderland. Mannetje, vrouwtje en juveniel Geslacht Geslachten gelijk; Aviandra toont geen geslachtslabels. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nominaat zeldzame trekvogel vanaf half oktober, vooral Waddeneilanden en kust; kortsnavelvorm vooral standvogel. Trend Aantallen schommelen; de kortsnavelvorm lijkt sinds 2011 stabiel. Voorkomen Sovon geeft geen landelijke aantallen of trend (onvoldoende gegevens). De soort broedt sinds 1993 in het uiterste zuidoosten en wordt door de onopvallende zang mogelijk ondergeteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Insecten en spinnen uit spleten in hout en schors; in de winter soms zaden. Broeden Eileg april–juni, meestal 5–6 eieren; broedduur 13–15 dagen, jongen vliegvlug na 17–18 dagen.",
+   "broeden_periode": "apr–jun (eileg; Nederlandse broedvorm macrodactyla)",
+   "broeden_tegels": "Eieren meestal 5–6 Broedduur 13–15 dagen Jongen in nest 17–18 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Zeldzaam Broeden Broedt hier BROEDEN apr–jun (eileg; Nederlandse broedvorm macrodactyla) Eieren meestal 5–6 Broedduur 13–15 dagen Jongen in nest 17–18 dagen Broedsels per jaar 1–2 In een boomspleet of achter losse schors; Nederlandse broedvogels vooral in ouder loof- of gemengd bos. Voedsel Vooral insecten en spinnen uit spleten in hout en schors. Gedrag Kruipt voedselzoekend omhoog en vliegt naar het onderste deel van een volgende boom. Steunt met de puntstaart. Trek De Nederlandse broedvorm macrodactyla blijft meestal in de omgeving. Noordelijke familiaris kan vanaf half oktober langs de kust en op de Waddeneilanden verschijnen. KENNISPROFIEL Status en trend Voorkomen Nominaat zeldzame trekvogel vanaf half oktober, vooral Waddeneilanden en kust; kortsnavelvorm vooral standvogel. Trend Aantallen schommelen; de kortsnavelvorm lijkt sinds 2011 stabiel. Voorkomen Sovon geeft geen landelijke aantallen of trend (onvoldoende gegevens). De soort broedt sinds 1993 in het uiterste zuidoosten en wordt door de onopvallende zang mogelijk ondergeteld. Voedsel, broeden en trek Voedsel Insecten en spinnen uit spleten in hout en schors; in de winter soms zaden. Broeden Eileg april–juni, meestal 5–6 eieren; broedduur 13–15 dagen, jongen vliegvlug na 17–18 dagen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Taigaboomkruiper\" → lijstrij sp067 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Deze soortkaart omvat Certhia familiaris. De ondersoort macrodactyla (Kortsnavelboomkruiper) broedt vooral in Zuid-Limburg en delen van Oost-Nederland. Noordelijke familiaris is een zeldzame trekvogel, vooral op de Waddeneilanden vanaf half oktober; hoeveel er overwinteren is onbekend. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Nominaat: gemengd bos met veel spar; kortsnavelvorm: oude gemengde loofbossen met dood hout en losse schors."
+  },
+  "panel_text": "Taigaboomkruiper Certhia familiaris Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Deze soortkaart omvat Certhia familiaris. De ondersoort macrodactyla (Kortsnavelboomkruiper) broedt vooral in Zuid-Limburg en delen van Oost-Nederland. Noordelijke familiaris is een zeldzame trekvogel, vooral op de Waddeneilanden vanaf half oktober; hoeveel er overwinteren is onbekend. Leefgebied in detail Voorkeur Nominaat: gemengd bos met veel spar; kortsnavelvorm: oude gemengde loofbossen met dood hout en losse schors. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

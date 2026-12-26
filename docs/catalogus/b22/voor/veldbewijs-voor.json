@@ -1,0 +1,117 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Notenkraker Nucifraga caryocatactes · Spotted Nutcracker Schaars KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Donkerbruin met witte stippen, witte onderstuit. Herkenningskenmerken Lengte 32–35 cm Spanwijdte 49–53 cm Gewicht 120–170 g Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Donkerbruin met talrijke witte stippen; witte onderstuit; witte staartpunt + Eigen foto · Volwassen",
+   "juv": "Juveniel Minder scherpe stippen + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Rauw, langgerekt \"kraaa\""
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Donkerbruin met talrijke witte stippen; witte onderstuit; witte staartpunt + Eigen foto · Volwassen Juveniel Minder scherpe stippen + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Rauw, langgerekt \"kraaa\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · september, oktober, november Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Schaars Hoe vaak Zeldzaam Broeden Broedt niet in NL Voedsel Hazelnoten, pijnboompitten en insecten Gedrag Weinig schuw in invasiejaren; verstopt noten als voorraad Trek Schaarse gast in invasiejaren (aug–nov) uit Siberië",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Invasievogel; verschijnt bij misoogst dennenzaden in Scandinavië; sporadisch heel NL"
+  },
+  "panel_text": "Notenkraker Nucifraga caryocatactes Schaars VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Invasievogel; verschijnt bij misoogst dennenzaden in Scandinavië; sporadisch heel NL Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Notenkraker Nucifraga caryocatactes · Spotted Nutcracker Schaars KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Donkerbruin met witte stippen, witte onderstuit. Herkenningskenmerken Lengte 32–35 cm Spanwijdte 49–53 cm Gewicht 120–170 g Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Donkerbruin met talrijke witte stippen; witte onderstuit; witte staartpunt + Eigen foto · Volwassen",
+   "juv": "Juveniel Minder scherpe stippen + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Rauw, langgerekt \"kraaa\""
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Donkerbruin met talrijke witte stippen; witte onderstuit; witte staartpunt + Eigen foto · Volwassen Juveniel Minder scherpe stippen + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Rauw, langgerekt \"kraaa\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · september, oktober, november Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Schaars Hoe vaak Zeldzaam Broeden Broedt niet in NL Voedsel Hazelnoten, pijnboompitten en insecten Gedrag Weinig schuw in invasiejaren; verstopt noten als voorraad Trek Schaarse gast in invasiejaren (aug–nov) uit Siberië",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Invasievogel; verschijnt bij misoogst dennenzaden in Scandinavië; sporadisch heel NL"
+  },
+  "panel_text": "Notenkraker Nucifraga caryocatactes Schaars VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Invasievogel; verschijnt bij misoogst dennenzaden in Scandinavië; sporadisch heel NL Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

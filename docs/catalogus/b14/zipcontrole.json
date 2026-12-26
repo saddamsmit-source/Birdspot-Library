@@ -1,0 +1,12 @@
+{
+ "zip": "schermbewijs-b14.zip",
+ "zip_bytes": 20924179,
+ "zip_sha256": "f7a10e41cfa77c40be0fa62177237b3f1787807cdc1dd0117a7c140d90a13b39",
+ "bestanden": 164,
+ "bytes": 21279550,
+ "referentie": "git show 75415043e5775d95a4ff1e36fb60b73ad634a81e:docs/catalogus/b14/<pad>",
+ "testzip": "OK",
+ "manifest_in_zip_gelijk_aan_los_manifest": true,
+ "resultaat": "identiek",
+ "png_buiten_zip_na_verwijdering": 0
+}

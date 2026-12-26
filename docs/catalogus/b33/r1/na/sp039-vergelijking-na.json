@@ -1,0 +1,212 @@
+{
+ "sp039>sp042-320": {
+  "route": "soortkaart Kneu: knop \"Vergelijk met Frater Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodmus",
+  "eerste_suggestie_id": "sp295",
+  "eerste_suggestie": "Vergelijk met Frater Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp296",
+   "sp297",
+   "sp042",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "KneuLinaria cannabina",
+   "RoodmusCarpodacus erythrinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp042>sp039-320": {
+  "route": "soortkaart Roodmus: knop \"Foto ontbreekt Vergelijk met Kneu Foto’s\"",
+  "eerste_suggestie_id": "sp039",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kneu Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodmusCarpodacus erythrinus",
+   "KneuLinaria cannabina"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp039>sp042-390": {
+  "route": "soortkaart Kneu: knop \"Vergelijk met Frater Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodmus",
+  "eerste_suggestie_id": "sp295",
+  "eerste_suggestie": "Vergelijk met Frater Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp296",
+   "sp297",
+   "sp042",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "KneuLinaria cannabina",
+   "RoodmusCarpodacus erythrinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Kneu Roodmus Roodverdeling Voorhoofd en borst, grijze nek zichtbaar Kop, borst en stuit nadrukkelijk rood Snavel Kleine grijze kegelsnavel Kort, dik en opvallend zwaar Rug en bouw Warmbruin en kleiner Steviger postuur en bruinige vleugels De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp042>sp039-390": {
+  "route": "soortkaart Roodmus: knop \"Foto ontbreekt Vergelijk met Kneu Foto’s\"",
+  "eerste_suggestie_id": "sp039",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kneu Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodmusCarpodacus erythrinus",
+   "KneuLinaria cannabina"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Roodmus Kneu Roodverdeling Kop, borst en stuit nadrukkelijk rood Voorhoofd en borst, grijze nek zichtbaar Snavel Kort, dik en opvallend zwaar Kleine grijze kegelsnavel Rug en bouw Steviger postuur en bruinige vleugels Warmbruin en kleiner De rode tekening helpt vooral bij volwassen mannetjes in passend seizoen. Vrouwtjes en onvolwassen Roodmussen zijn niet rood; combineer snavel, houding en geluid. Het Kneu-mannetje heeft ook rood op voorhoofd en borst, maar een grijze kop, warmbruine rug en kleinere snavel. Mannetjes zijn beide rood. Roodmus heeft een korte, dikke snavel en rood op kop, borst en stuit.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

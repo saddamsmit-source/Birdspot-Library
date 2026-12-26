@@ -1,0 +1,239 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 16,5–19 cm Spanwijdte 25–30 cm Gewicht 17–25 g Broedperiode apr – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 16,5–19 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 25–30 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 17–25 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – aug",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Witte Kwikstaart Motacilla alba · White Wagtail Zomergast Broedvogel 1 / 2 KWIKSTAARTEN Portret In vlucht Portret Witte Kwikstaart — Witte kwikstaart op een zangpost, met wit gezicht, zwarte keel en lange staart. Meer kenmerken Vergelijk met Rouwkwikstaart Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen In prachtkleed zwart-wit met grijze rug. Een jonge vogel oogt grijzer of bruiner, met veel wit op de kop en een smalle borstband. Herkenningskenmerken Lengte 16,5–19 cm Spanwijdte 25–30 cm Gewicht 17–25 g Broedperiode apr – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Zwart-wit; witte wang; zwarte kap-borst; grijze rug (NL-ras) + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Koptekening in prachtkleed vaak minder scherp begrensd + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Valer kleed met veel wit op de kop + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Zwarte kruin, keel en bef + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Witte keel met zwarte borstband + Eigen foto · Winterkleed",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Portret · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Slanke vogel die vaak met de lange staart beweegt. In prachtkleed heeft de West-Europese Witte Kwikstaart een zwart-witte kop en doorgaans een grijze rug. Lange, beweeglijke staart. Zwart-witte kop en donkere keel in prachtkleed. Grijze rug en doorgaans lichte flanken bij de ondersoort alba. Let op De tekening verschilt naar leeftijd, geslacht en seizoen. Bekijk bij twijfel tussen Witte Kwikstaart en Rouwkwikstaart rug, stuit en flanken samen. Kritische determinatieverschillen 1 Rug, stuit en flanken Helpt Waar kijken Zijaanzicht en bovenzijde Deze soort Bij alba doorgaans grijze rug, minder donkere stuit en lichtere flanken. Rouwkwikstaart Bij Rouwkwikstaart is de stuit doorgaans zwart. Voorjaarsmannetjes hebben ook een zwarte rug. Bruikbaar als Voldoende zicht op rug en stuit, met aandacht voor het kleed. Uitzonderingen Bij vrouwtjes en jonge vogels is rugkleur op zichzelf geen betrouwbaar onderscheid. Mengparen komen voor. Maakt sterker Bekijk ook de omvang van donker op de flanken en het wit in de vleugel. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels ogen valer en hebben veel wit op de kop. Geslacht Bij vrouwtjes in prachtkleed is de koptekening vaak minder scherp begrensd. Vluchtkenmerken De vlucht kan diep golvend zijn.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep De gebruikelijke roep is kort en scherp."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Zwart-wit; witte wang; zwarte kap-borst; grijze rug (NL-ras) + Eigen foto · Mannetje Vrouwtje Koptekening in prachtkleed vaak minder scherp begrensd + Eigen foto · Vrouwtje Juveniel Valer kleed met veel wit op de kop + Eigen foto · Juveniel Broedkleed voorjaar en zomer Zwarte kruin, keel en bef + Eigen foto · Broedkleed Winterkleed najaar en winter Witte keel met zwarte borstband + Eigen foto · Winterkleed In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Portret · Naar foto Meer kenmerken Slanke vogel die vaak met de lange staart beweegt. In prachtkleed heeft de West-Europese Witte Kwikstaart een zwart-witte kop en doorgaans een grijze rug. Lange, beweeglijke staart. Zwart-witte kop en donkere keel in prachtkleed. Grijze rug en doorgaans lichte flanken bij de ondersoort alba. Let op De tekening verschilt naar leeftijd, geslacht en seizoen. Bekijk bij twijfel tussen Witte Kwikstaart en Rouwkwikstaart rug, stuit en flanken samen. Kritische determinatieverschillen 1 Rug, stuit en flanken Helpt Waar kijken Zijaanzicht en bovenzijde Deze soort Bij alba doorgaans grijze rug, minder donkere stuit en lichtere flanken. Rouwkwikstaart Bij Rouwkwikstaart is de stuit doorgaans zwart. Voorjaarsmannetjes hebben ook een zwarte rug. Bruikbaar als Voldoende zicht op rug en stuit, met aandacht voor het kleed. Uitzonderingen Bij vrouwtjes en jonge vogels is rugkleur op zichzelf geen betrouwbaar onderscheid. Mengparen komen voor. Maakt sterker Bekijk ook de omvang van donker op de flanken en het wit in de vleugel. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels ogen valer en hebben veel wit op de kop. Geslacht Bij vrouwtjes in prachtkleed is de koptekening vaak minder scherp begrensd. Vluchtkenmerken De vlucht kan diep golvend zijn. Zang en roep ZANG EN ROEP Roep De gebruikelijke roep is kort en scherp. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en doortrekker in Nederland. Een klein aantal vogels overwintert hier. Trend Vogelbescherming: 70.000–110.000 broedparen (2018–2020). Sovon: sinds 1990 een significante afname met grote regionale verschillen; in de winter kleine aantallen, vooral in zachte winters.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt vooral lopend op de grond naar insecten. Broeden Broedt onder meer bij gebouwen en onder bruggen.",
+   "broeden_periode": "apr–aug",
+   "broeden_tegels": "Eieren Meestal 4–6 Broedduur 12–14 dagen Jongen in nest 13–14 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · februari, maart, april, mei, juni, juli, augustus, september, oktober, november Gebruikelijke broedperiode · april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast, ook doortrekker en schaarse wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–aug Eieren Meestal 4–6 Broedduur 12–14 dagen Jongen in nest 13–14 dagen Broedsels per jaar 1–2 In een holte in muur, dak of houtstapel Voedsel Kleine insecten, ook van wateroppervlak en wegdek Gedrag Loopt snel en wipt met de staart; slaapt in groepen op daken en kassen Trek Trekt in het najaar in zuidwestelijke richting, via het Iberisch schiereiland naar Marokko. Schaars als overwinteraar. KENNISPROFIEL Status en trend Voorkomen Broedvogel en doortrekker in Nederland. Een klein aantal vogels overwintert hier. Trend Vogelbescherming: 70.000–110.000 broedparen (2018–2020). Sovon: sinds 1990 een significante afname met grote regionale verschillen; in de winter kleine aantallen, vooral in zachte winters. Voedsel, broeden en trek Voedsel Zoekt vooral lopend op de grond naar insecten. Broeden Broedt onder meer bij gebouwen en onder bruggen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Stad en dorp Boerenland Rivieren Kust Open terrein met insecten, onder meer erven, kort gras, oevers en open plekken in dorpen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open terreinen, onder meer erven, oevers, graslanden en plekken in bebouwd gebied."
+  },
+  "panel_text": "Witte Kwikstaart Motacilla alba Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Stad en dorp Boerenland Rivieren Kust Open terrein met insecten, onder meer erven, kort gras, oevers en open plekken in dorpen. Leefgebied in detail In Nederland Open terreinen, onder meer erven, oevers, graslanden en plekken in bebouwd gebied. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 16,5–19 cm Spanwijdte 25–30 cm Gewicht 17–25 g Broedperiode apr – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 16,5–19 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 25–30 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 17–25 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – aug",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Witte Kwikstaart Motacilla alba · White Wagtail Zomergast Broedvogel 1 / 2 KWIKSTAARTEN Portret In vlucht Portret Witte Kwikstaart — Witte kwikstaart op een zangpost, met wit gezicht, zwarte keel en lange staart. Meer kenmerken Vergelijk met Rouwkwikstaart Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen In prachtkleed zwart-wit met grijze rug. Een jonge vogel oogt grijzer of bruiner, met veel wit op de kop en een smalle borstband. Herkenningskenmerken Lengte 16,5–19 cm Spanwijdte 25–30 cm Gewicht 17–25 g Broedperiode apr – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Zwart-wit; witte wang; zwarte kap-borst; grijze rug (NL-ras) + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Koptekening in prachtkleed vaak minder scherp begrensd + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Valer kleed met veel wit op de kop + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Zwarte kruin, keel en bef + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Witte keel met zwarte borstband + Eigen foto · Winterkleed",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Portret · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Slanke vogel die vaak met de lange staart beweegt. In prachtkleed heeft de West-Europese Witte Kwikstaart een zwart-witte kop en doorgaans een grijze rug. Lange, beweeglijke staart. Zwart-witte kop en donkere keel in prachtkleed. Grijze rug en doorgaans lichte flanken bij de ondersoort alba. Let op De tekening verschilt naar leeftijd, geslacht en seizoen. Bekijk bij twijfel tussen Witte Kwikstaart en Rouwkwikstaart rug, stuit en flanken samen. Kritische determinatieverschillen 1 Rug, stuit en flanken Helpt Waar kijken Zijaanzicht en bovenzijde Deze soort Bij alba doorgaans grijze rug, minder donkere stuit en lichtere flanken. Rouwkwikstaart Bij Rouwkwikstaart is de stuit doorgaans zwart. Voorjaarsmannetjes hebben ook een zwarte rug. Bruikbaar als Voldoende zicht op rug en stuit, met aandacht voor het kleed. Uitzonderingen Bij vrouwtjes en jonge vogels is rugkleur op zichzelf geen betrouwbaar onderscheid. Mengparen komen voor. Maakt sterker Bekijk ook de omvang van donker op de flanken en het wit in de vleugel. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels ogen valer en hebben veel wit op de kop. Geslacht Bij vrouwtjes in prachtkleed is de koptekening vaak minder scherp begrensd. Vluchtkenmerken De vlucht kan diep golvend zijn.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep De gebruikelijke roep is kort en scherp."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Zwart-wit; witte wang; zwarte kap-borst; grijze rug (NL-ras) + Eigen foto · Mannetje Vrouwtje Koptekening in prachtkleed vaak minder scherp begrensd + Eigen foto · Vrouwtje Juveniel Valer kleed met veel wit op de kop + Eigen foto · Juveniel Broedkleed voorjaar en zomer Zwarte kruin, keel en bef + Eigen foto · Broedkleed Winterkleed najaar en winter Witte keel met zwarte borstband + Eigen foto · Winterkleed In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Portret · Naar foto Meer kenmerken Slanke vogel die vaak met de lange staart beweegt. In prachtkleed heeft de West-Europese Witte Kwikstaart een zwart-witte kop en doorgaans een grijze rug. Lange, beweeglijke staart. Zwart-witte kop en donkere keel in prachtkleed. Grijze rug en doorgaans lichte flanken bij de ondersoort alba. Let op De tekening verschilt naar leeftijd, geslacht en seizoen. Bekijk bij twijfel tussen Witte Kwikstaart en Rouwkwikstaart rug, stuit en flanken samen. Kritische determinatieverschillen 1 Rug, stuit en flanken Helpt Waar kijken Zijaanzicht en bovenzijde Deze soort Bij alba doorgaans grijze rug, minder donkere stuit en lichtere flanken. Rouwkwikstaart Bij Rouwkwikstaart is de stuit doorgaans zwart. Voorjaarsmannetjes hebben ook een zwarte rug. Bruikbaar als Voldoende zicht op rug en stuit, met aandacht voor het kleed. Uitzonderingen Bij vrouwtjes en jonge vogels is rugkleur op zichzelf geen betrouwbaar onderscheid. Mengparen komen voor. Maakt sterker Bekijk ook de omvang van donker op de flanken en het wit in de vleugel. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels ogen valer en hebben veel wit op de kop. Geslacht Bij vrouwtjes in prachtkleed is de koptekening vaak minder scherp begrensd. Vluchtkenmerken De vlucht kan diep golvend zijn. Zang en roep ZANG EN ROEP Roep De gebruikelijke roep is kort en scherp. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en doortrekker in Nederland. Een klein aantal vogels overwintert hier. Trend Vogelbescherming: 70.000–110.000 broedparen (2018–2020). Sovon: sinds 1990 een significante afname met grote regionale verschillen; in de winter kleine aantallen, vooral in zachte winters.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt vooral lopend op de grond naar insecten. Broeden Broedt onder meer bij gebouwen en onder bruggen.",
+   "broeden_periode": "apr–aug",
+   "broeden_tegels": "Eieren Meestal 4–6 Broedduur 12–14 dagen Jongen in nest 13–14 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · februari, maart, april, mei, juni, juli, augustus, september, oktober, november Gebruikelijke broedperiode · april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast, ook doortrekker en schaarse wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–aug Eieren Meestal 4–6 Broedduur 12–14 dagen Jongen in nest 13–14 dagen Broedsels per jaar 1–2 In een holte in muur, dak of houtstapel Voedsel Kleine insecten, ook van wateroppervlak en wegdek Gedrag Loopt snel en wipt met de staart; slaapt in groepen op daken en kassen Trek Trekt in het najaar in zuidwestelijke richting, via het Iberisch schiereiland naar Marokko. Schaars als overwinteraar. KENNISPROFIEL Status en trend Voorkomen Broedvogel en doortrekker in Nederland. Een klein aantal vogels overwintert hier. Trend Vogelbescherming: 70.000–110.000 broedparen (2018–2020). Sovon: sinds 1990 een significante afname met grote regionale verschillen; in de winter kleine aantallen, vooral in zachte winters. Voedsel, broeden en trek Voedsel Zoekt vooral lopend op de grond naar insecten. Broeden Broedt onder meer bij gebouwen en onder bruggen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Witte Kwikstaart\" → lijstrij sp068 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Stad en dorp Boerenland Rivieren Kust Open terrein met insecten, onder meer erven, kort gras, oevers en open plekken in dorpen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open terreinen, onder meer erven, oevers, graslanden en plekken in bebouwd gebied."
+  },
+  "panel_text": "Witte Kwikstaart Motacilla alba Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Stad en dorp Boerenland Rivieren Kust Open terrein met insecten, onder meer erven, kort gras, oevers en open plekken in dorpen. Leefgebied in detail In Nederland Open terreinen, onder meer erven, oevers, graslanden en plekken in bebouwd gebied. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

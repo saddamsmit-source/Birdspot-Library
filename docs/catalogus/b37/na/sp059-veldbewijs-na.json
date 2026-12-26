@@ -1,0 +1,199 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–15 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Zwartkop Sylvia atricapilla · Eurasian Blackcap Zomergast Broedvogel 1 / 3 ZANGERS Mannetje Vrouwtje Juveniel Mannetje Zwartkop — Mannetje zwartkop in zijaanzicht op een tak, met zwarte pet en grijsbruin verenkleed. Meer kenmerken Foto ontbreekt Vergelijk met Tuinfluiter Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Duidelijk petje op de kruin: bij volwassen mannetjes zwart, bij vrouwtjes roestbruin. Ook jonge vogels kunnen een bruine kruin hebben; zang vaak met heldere eindfluitjes. Herkenningskenmerken Lengte ca. 13–15 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Zwarte kruin, grijsbruine bovendelen en een grijzige onderzijde. Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Roodbruine kruin en grijsbruine bovendelen. Vrouwtje · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Bruin petje, vaak doffer dan bij een volwassen vrouwtje. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Grijsbruine zangvogel met een duidelijk petje. Volwassen mannetjes hebben een zwarte kruin, vrouwtjes een roodbruine. Een volwassen mannetje heeft een zwarte kruin die bij de bovenzijde van het oog eindigt. Vrouwtjes en juvenielen hebben een bruin petje. De zang eindigt vaak met een aantal opvallend heldere fluittonen. Let op Een bruin petje komt zowel bij een vrouwtje als bij jonge vogels voor. Gebruik petkleur alleen bij een vogel waarvan de leeftijd voldoende duidelijk is. Kritische determinatieverschillen 1 Kruin en zang Helpt Waar kijken Zicht op het hele hoofd of een volledige zangstrofe Deze soort Afgetekend petje. De zang eindigt vaak met luide, heldere fluittonen. Tuinfluiter Egaler hoofd zonder scherp afgetekend petje. De zang gaat doorgaans vloeiender door. Bruikbaar als Bekijk kop en lichaam in hetzelfde licht en luister naar meerdere volledige strofen. Uitzonderingen Een bruin petje valt minder op in schaduw. Korte zangfragmenten kunnen op elkaar lijken. Maakt sterker Ook bij een vrouwtje Zwartkop is het petje doorgaans zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een juveniel lijkt op een vrouwtje. De bruine kruin kan doffer zijn en jonge mannetjes krijgen tijdens de rui zwarte kruinveren. Geslacht Een jonge vogel met een bruin petje is niet aan het kleed op geslacht te brengen. Leeftijd Een jong mannetje kan in de eerste winter een zwarte kruin met bruine vlekken hebben. Sommige hebben dan al een helemaal zwarte kruin.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Gevarieerde zang met heldere, luidere slotfluiten. Roep Kort, hard en herhaald \"tek-tek\", ook als alarm."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Zwarte kruin, grijsbruine bovendelen en een grijzige onderzijde. Mannetje · Naar foto + Eigen foto · Mannetje Vrouwtje Roodbruine kruin en grijsbruine bovendelen. Vrouwtje · Naar foto + Eigen foto · Vrouwtje Juveniel Bruin petje, vaak doffer dan bij een volwassen vrouwtje. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Grijsbruine zangvogel met een duidelijk petje. Volwassen mannetjes hebben een zwarte kruin, vrouwtjes een roodbruine. Een volwassen mannetje heeft een zwarte kruin die bij de bovenzijde van het oog eindigt. Vrouwtjes en juvenielen hebben een bruin petje. De zang eindigt vaak met een aantal opvallend heldere fluittonen. Let op Een bruin petje komt zowel bij een vrouwtje als bij jonge vogels voor. Gebruik petkleur alleen bij een vogel waarvan de leeftijd voldoende duidelijk is. Kritische determinatieverschillen 1 Kruin en zang Helpt Waar kijken Zicht op het hele hoofd of een volledige zangstrofe Deze soort Afgetekend petje. De zang eindigt vaak met luide, heldere fluittonen. Tuinfluiter Egaler hoofd zonder scherp afgetekend petje. De zang gaat doorgaans vloeiender door. Bruikbaar als Bekijk kop en lichaam in hetzelfde licht en luister naar meerdere volledige strofen. Uitzonderingen Een bruin petje valt minder op in schaduw. Korte zangfragmenten kunnen op elkaar lijken. Maakt sterker Ook bij een vrouwtje Zwartkop is het petje doorgaans zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een juveniel lijkt op een vrouwtje. De bruine kruin kan doffer zijn en jonge mannetjes krijgen tijdens de rui zwarte kruinveren. Geslacht Een jonge vogel met een bruin petje is niet aan het kleed op geslacht te brengen. Leeftijd Een jong mannetje kan in de eerste winter een zwarte kruin met bruine vlekken hebben. Sommige hebben dan al een helemaal zwarte kruin. Zang en roep ZANG EN ROEP Zang Gevarieerde zang met heldere, luidere slotfluiten. Roep Kort, hard en herhaald \"tek-tek\", ook als alarm. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Zeer talrijke broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen. Aantal 370.000–620.000 broedparen (2018–2020); in de winter 100–300 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Neemt als broedvogel sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten en daarna vooral bessen en vruchten. Broeden Komvormig nest, vaak laag in dicht struikgewas. De eileg loopt van eind april tot eind juni, met een piek in mei en begin juni. Een of twee broedsels. Trek Vertrekt van half augustus tot eind oktober en keert vanaf eind maart of begin april terug. Overwintert vooral in Spanje, Marokko, Algerije en Zuid-Engeland.",
+   "broeden_periode": "Eind april tot eind juni, vooral in mei en begin juni",
+   "broeden_tegels": "Eieren 4–5 Broedduur 12–16 dagen Jongen in nest 11–12 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Eind april tot eind juni, vooral in mei en begin juni Eieren 4–5 Broedduur 12–16 dagen Jongen in nest 11–12 dagen Broedsels per jaar 1–2 Komvormig nest, vaak laag in dicht struikgewas zoals braam. Voedsel In de broedtijd vooral insecten, daarna vooral bessen en vruchten. Gedrag Leeft verscholen in struiken en ondergroei. De weinige wintervogels zitten vooral in tuinen met voer. Trek Zomergast, terug vanaf eind maart of begin april. Vertrekt van half augustus tot eind oktober, vooral in de tweede helft van september; overwintering in Nederland is schaars. KENNISPROFIEL Status en trend Voorkomen Zeer talrijke broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen. Aantal 370.000–620.000 broedparen (2018–2020); in de winter 100–300 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Neemt als broedvogel sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten en daarna vooral bessen en vruchten. Broeden Komvormig nest, vaak laag in dicht struikgewas. De eileg loopt van eind april tot eind juni, met een piek in mei en begin juni. Een of twee broedsels. Trek Vertrekt van half augustus tot eind oktober en keert vanaf eind maart of begin april terug. Overwintert vooral in Spanje, Marokko, Algerije en Zuid-Engeland.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in gevarieerd bos met loofbomen, parken en grote, oude tuinen; de meeste broeden op de hogere gronden Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Gevarieerd loof- en gemengd bos met een ondergroei van struiken en bramen, vooral op de hogere gronden. Ook in parken en grote, oude tuinen."
+  },
+  "panel_text": "Zwartkop Sylvia atricapilla Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in gevarieerd bos met loofbomen, parken en grote, oude tuinen; de meeste broeden op de hogere gronden Leefgebied in detail In Nederland Gevarieerd loof- en gemengd bos met een ondergroei van struiken en bramen, vooral op de hogere gronden. Ook in parken en grote, oude tuinen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–15 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Zwartkop Sylvia atricapilla · Eurasian Blackcap Zomergast Broedvogel 1 / 3 ZANGERS Mannetje Vrouwtje Juveniel Mannetje Zwartkop — Mannetje zwartkop in zijaanzicht op een tak, met zwarte pet en grijsbruin verenkleed. Meer kenmerken Foto ontbreekt Vergelijk met Tuinfluiter Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Duidelijk petje op de kruin: bij volwassen mannetjes zwart, bij vrouwtjes roestbruin. Ook jonge vogels kunnen een bruine kruin hebben; zang vaak met heldere eindfluitjes. Herkenningskenmerken Lengte ca. 13–15 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Zwarte kruin, grijsbruine bovendelen en een grijzige onderzijde. Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Roodbruine kruin en grijsbruine bovendelen. Vrouwtje · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Bruin petje, vaak doffer dan bij een volwassen vrouwtje. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Grijsbruine zangvogel met een duidelijk petje. Volwassen mannetjes hebben een zwarte kruin, vrouwtjes een roodbruine. Een volwassen mannetje heeft een zwarte kruin die bij de bovenzijde van het oog eindigt. Vrouwtjes en juvenielen hebben een bruin petje. De zang eindigt vaak met een aantal opvallend heldere fluittonen. Let op Een bruin petje komt zowel bij een vrouwtje als bij jonge vogels voor. Gebruik petkleur alleen bij een vogel waarvan de leeftijd voldoende duidelijk is. Kritische determinatieverschillen 1 Kruin en zang Helpt Waar kijken Zicht op het hele hoofd of een volledige zangstrofe Deze soort Afgetekend petje. De zang eindigt vaak met luide, heldere fluittonen. Tuinfluiter Egaler hoofd zonder scherp afgetekend petje. De zang gaat doorgaans vloeiender door. Bruikbaar als Bekijk kop en lichaam in hetzelfde licht en luister naar meerdere volledige strofen. Uitzonderingen Een bruin petje valt minder op in schaduw. Korte zangfragmenten kunnen op elkaar lijken. Maakt sterker Ook bij een vrouwtje Zwartkop is het petje doorgaans zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een juveniel lijkt op een vrouwtje. De bruine kruin kan doffer zijn en jonge mannetjes krijgen tijdens de rui zwarte kruinveren. Geslacht Een jonge vogel met een bruin petje is niet aan het kleed op geslacht te brengen. Leeftijd Een jong mannetje kan in de eerste winter een zwarte kruin met bruine vlekken hebben. Sommige hebben dan al een helemaal zwarte kruin.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Gevarieerde zang met heldere, luidere slotfluiten. Roep Kort, hard en herhaald \"tek-tek\", ook als alarm."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Zwarte kruin, grijsbruine bovendelen en een grijzige onderzijde. Mannetje · Naar foto + Eigen foto · Mannetje Vrouwtje Roodbruine kruin en grijsbruine bovendelen. Vrouwtje · Naar foto + Eigen foto · Vrouwtje Juveniel Bruin petje, vaak doffer dan bij een volwassen vrouwtje. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Grijsbruine zangvogel met een duidelijk petje. Volwassen mannetjes hebben een zwarte kruin, vrouwtjes een roodbruine. Een volwassen mannetje heeft een zwarte kruin die bij de bovenzijde van het oog eindigt. Vrouwtjes en juvenielen hebben een bruin petje. De zang eindigt vaak met een aantal opvallend heldere fluittonen. Let op Een bruin petje komt zowel bij een vrouwtje als bij jonge vogels voor. Gebruik petkleur alleen bij een vogel waarvan de leeftijd voldoende duidelijk is. Kritische determinatieverschillen 1 Kruin en zang Helpt Waar kijken Zicht op het hele hoofd of een volledige zangstrofe Deze soort Afgetekend petje. De zang eindigt vaak met luide, heldere fluittonen. Tuinfluiter Egaler hoofd zonder scherp afgetekend petje. De zang gaat doorgaans vloeiender door. Bruikbaar als Bekijk kop en lichaam in hetzelfde licht en luister naar meerdere volledige strofen. Uitzonderingen Een bruin petje valt minder op in schaduw. Korte zangfragmenten kunnen op elkaar lijken. Maakt sterker Ook bij een vrouwtje Zwartkop is het petje doorgaans zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een juveniel lijkt op een vrouwtje. De bruine kruin kan doffer zijn en jonge mannetjes krijgen tijdens de rui zwarte kruinveren. Geslacht Een jonge vogel met een bruin petje is niet aan het kleed op geslacht te brengen. Leeftijd Een jong mannetje kan in de eerste winter een zwarte kruin met bruine vlekken hebben. Sommige hebben dan al een helemaal zwarte kruin. Zang en roep ZANG EN ROEP Zang Gevarieerde zang met heldere, luidere slotfluiten. Roep Kort, hard en herhaald \"tek-tek\", ook als alarm. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Zeer talrijke broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen. Aantal 370.000–620.000 broedparen (2018–2020); in de winter 100–300 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Neemt als broedvogel sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten en daarna vooral bessen en vruchten. Broeden Komvormig nest, vaak laag in dicht struikgewas. De eileg loopt van eind april tot eind juni, met een piek in mei en begin juni. Een of twee broedsels. Trek Vertrekt van half augustus tot eind oktober en keert vanaf eind maart of begin april terug. Overwintert vooral in Spanje, Marokko, Algerije en Zuid-Engeland.",
+   "broeden_periode": "Eind april tot eind juni, vooral in mei en begin juni",
+   "broeden_tegels": "Eieren 4–5 Broedduur 12–16 dagen Jongen in nest 11–12 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Eind april tot eind juni, vooral in mei en begin juni Eieren 4–5 Broedduur 12–16 dagen Jongen in nest 11–12 dagen Broedsels per jaar 1–2 Komvormig nest, vaak laag in dicht struikgewas zoals braam. Voedsel In de broedtijd vooral insecten, daarna vooral bessen en vruchten. Gedrag Leeft verscholen in struiken en ondergroei. De weinige wintervogels zitten vooral in tuinen met voer. Trek Zomergast, terug vanaf eind maart of begin april. Vertrekt van half augustus tot eind oktober, vooral in de tweede helft van september; overwintering in Nederland is schaars. KENNISPROFIEL Status en trend Voorkomen Zeer talrijke broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen. Aantal 370.000–620.000 broedparen (2018–2020); in de winter 100–300 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Neemt als broedvogel sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten en daarna vooral bessen en vruchten. Broeden Komvormig nest, vaak laag in dicht struikgewas. De eileg loopt van eind april tot eind juni, met een piek in mei en begin juni. Een of twee broedsels. Trek Vertrekt van half augustus tot eind oktober en keert vanaf eind maart of begin april terug. Overwintert vooral in Spanje, Marokko, Algerije en Zuid-Engeland.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Zwartkop\" → lijstrij sp059 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in gevarieerd bos met loofbomen, parken en grote, oude tuinen; de meeste broeden op de hogere gronden Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Gevarieerd loof- en gemengd bos met een ondergroei van struiken en bramen, vooral op de hogere gronden. Ook in parken en grote, oude tuinen."
+  },
+  "panel_text": "Zwartkop Sylvia atricapilla Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in gevarieerd bos met loofbomen, parken en grote, oude tuinen; de meeste broeden op de hogere gronden Leefgebied in detail In Nederland Gevarieerd loof- en gemengd bos met een ondergroei van struiken en bramen, vooral op de hogere gronden. Ook in parken en grote, oude tuinen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

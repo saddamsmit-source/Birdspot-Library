@@ -1,0 +1,68 @@
+{
+ "zip": "schermbewijs-b34-r1.zip",
+ "rondemap": "docs/catalogus/b34/r1",
+ "aantal": 12,
+ "hash": "sha256",
+ "bestanden": [
+  {
+   "pad": "na/sp046-kop-na-320.png",
+   "bytes": 221610,
+   "sha256": "6f9e4706140188051eb8bb3a22ba20ea00b26b88948ce3e83ffb323227fa853f"
+  },
+  {
+   "pad": "na/sp046-kop-na-390.png",
+   "bytes": 278788,
+   "sha256": "d63a40c578f214375202e2fd0ddc9a47969c502708cf8ad2995bb45b208207e9"
+  },
+  {
+   "pad": "na/sp046-lijstrij-na-320.png",
+   "bytes": 30281,
+   "sha256": "121ca76b47869ed97e7d527fe37e9544ccf2032f1a0f74455831dff0e3131241"
+  },
+  {
+   "pad": "na/sp046-lijstrij-na-390.png",
+   "bytes": 31355,
+   "sha256": "df748e8ffe8aadef85efffc2e550cf02ac95fc322b6dbd6987fde98fb2e1ef49"
+  },
+  {
+   "pad": "na/sp046-statustegel-na-320.png",
+   "bytes": 16064,
+   "sha256": "278ea2b256d35268916c52a011c7ce11dd73b44e51cf622d315752e3ecbdd0dd"
+  },
+  {
+   "pad": "na/sp046-statustegel-na-390.png",
+   "bytes": 15724,
+   "sha256": "b561ebb4bf07c232098887584581db5249ed0013a1fd06a076dfd266ac99872b"
+  },
+  {
+   "pad": "voor/sp046-kop-voor-320.png",
+   "bytes": 221610,
+   "sha256": "6f9e4706140188051eb8bb3a22ba20ea00b26b88948ce3e83ffb323227fa853f"
+  },
+  {
+   "pad": "voor/sp046-kop-voor-390.png",
+   "bytes": 278788,
+   "sha256": "d63a40c578f214375202e2fd0ddc9a47969c502708cf8ad2995bb45b208207e9"
+  },
+  {
+   "pad": "voor/sp046-lijstrij-voor-320.png",
+   "bytes": 23381,
+   "sha256": "87c75aeb343de3d0524a50b8505e3d417f8a1879d2182cb61596e8b0494cc40e"
+  },
+  {
+   "pad": "voor/sp046-lijstrij-voor-390.png",
+   "bytes": 26478,
+   "sha256": "d6dc4ecb4d05e6e7a1f10d25cf2296ae2e7dc96242909caae28863665f3fd70d"
+  },
+  {
+   "pad": "voor/sp046-statustegel-voor-320.png",
+   "bytes": 14748,
+   "sha256": "b631b871d484966d38b1207180879ffab77070b8873756da1aba81bcafc5ced5"
+  },
+  {
+   "pad": "voor/sp046-statustegel-voor-390.png",
+   "bytes": 15687,
+   "sha256": "04400f29dddf8b3f7a116392ca309412121bae135a7ad386d15bdab7a6a5a736"
+  }
+ ]
+}

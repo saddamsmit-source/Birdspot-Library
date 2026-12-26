@@ -1,0 +1,141 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp059",
+  "sp060",
+  "sp061",
+  "sp062"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp059",
+  "sp060",
+  "sp061",
+  "sp062"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp059",
+  "sp061",
+  "sp060",
+  "sp062"
+ ],
+ "profielvelden_per_soort": {
+  "sp059": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp061": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp060": [
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open",
+   "detail"
+  ],
+  "sp062": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_ZWARTKOP",
+  "VB_TUINFLUITER",
+  "VB_GRASMUS",
+  "VB_BRAAMSLUIPER",
+  "SOV_ZWARTKOP",
+  "SOV_GRASMUS",
+  "BZH_ZWARTKOP",
+  "BZH_GRASMUS",
+  "SOV_TUINFLUITER",
+  "SOV_BRAAMSLUIPER",
+  "BZH_TUINFLUITER",
+  "NABU_ZWARTKOP",
+  "NABU_TUINFLUITER",
+  "NABU_GRASMUS",
+  "NABU_BRAAMSLUIPER"
+ ],
+ "velden_per_soort": {
+  "sp059": [
+   "size",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp060": [
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources"
+  ],
+  "sp061": [
+   "size",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp062": [
+   "size",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources"
+  ]
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "sp086>sp121-320": {
+  "route": "soortkaart Grauwe Gans: knop \"Vergelijk met Kolgans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp121",
+  "eerste_suggestie": "Vergelijk met Kolgans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grauwe GansAnser anser",
+   "KolgansAnser albifrons"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grauwe Gans Anser anser Geen foto voor portret Kolgans Anser albifrons Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp121>sp086-320": {
+  "route": "soortkaart Kolgans: knop \"Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp086",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KolgansAnser albifrons",
+   "Grauwe GansAnser anser"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kolgans Anser albifrons i Grauwe Gans Anser anser Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp086>sp123-320": {
+  "route": "soortkaart Grauwe Gans: knop \"Vergelijk met Kolgans Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kleine Rietgans",
+  "eerste_suggestie_id": "sp121",
+  "eerste_suggestie": "Vergelijk met Kolgans Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp123",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Grauwe GansAnser anser",
+   "Kleine RietgansAnser brachyrhynchus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grauwe Gans Anser anser Geen foto voor portret Kleine Rietgans Anser brachyrhynchus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp123>sp086-320": {
+  "route": "soortkaart Kleine Rietgans: knop \"Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp086",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Kleine RietgansAnser brachyrhynchus",
+   "Grauwe GansAnser anser"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kleine Rietgans Anser brachyrhynchus i Grauwe Gans Anser anser Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp086>sp121-390": {
+  "route": "soortkaart Grauwe Gans: knop \"Vergelijk met Kolgans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp121",
+  "eerste_suggestie": "Vergelijk met Kolgans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grauwe GansAnser anser",
+   "KolgansAnser albifrons"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grauwe Gans Anser anser Geen foto voor portret Kolgans Anser albifrons Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kolgans Snavel en poten Stevige oranje tot roze snavel en meestal roze poten. Roze snavel, met witte kol bij adult; oranje poten. Buik Kan kleine donkere buikstreepjes hebben. Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp121>sp086-390": {
+  "route": "soortkaart Kolgans: knop \"Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp086",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KolgansAnser albifrons",
+   "Grauwe GansAnser anser"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Vergelijk leeftijden en meerdere kenmerken. Geen witte kol of buikstrepen is bij een jonge Kolgans geen uitsluitingskenmerk. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kolgans Anser albifrons i Grauwe Gans Anser anser Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kolgans Grauwe Gans Snavel en poten Roze snavel, met witte kol bij adult; oranje poten. Stevige oranje tot roze snavel en meestal roze poten. Buik Adult vaak opvallende zwarte dwarsstrepen; bij jongen ontbreken die. Kan kleine donkere buikstreepjes hebben. Bij jonge Kolganzen kunnen de typische kol en buikstrepen ontbreken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp086>sp123-390": {
+  "route": "soortkaart Grauwe Gans: knop \"Vergelijk met Kolgans Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kleine Rietgans",
+  "eerste_suggestie_id": "sp121",
+  "eerste_suggestie": "Vergelijk met Kolgans Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp123",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Grauwe GansAnser anser",
+   "Kleine RietgansAnser brachyrhynchus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grauwe Gans Anser anser Geen foto voor portret Kleine Rietgans Anser brachyrhynchus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grauwe Gans Kleine Rietgans Snavel Stevig, overwegend oranje of roze Kort en donker met een roze band Bouw Forser met langere hals Gedrongen met kortere hals en donkerdere kop Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp123>sp086-390": {
+  "route": "soortkaart Kleine Rietgans: knop \"Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp086",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grauwe Gans Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Kleine RietgansAnser brachyrhynchus",
+   "Grauwe GansAnser anser"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kleine Rietgans Anser brachyrhynchus i Grauwe Gans Anser anser Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kleine Rietgans Grauwe Gans Snavel Kort en donker met een roze band Stevig, overwegend oranje of roze Bouw Gedrongen met kortere hals en donkerdere kop Forser met langere hals Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

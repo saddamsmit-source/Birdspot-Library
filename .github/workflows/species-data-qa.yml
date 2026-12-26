@@ -68,6 +68,7 @@ jobs:
       - name: Month map gestures, source and return to species
         run: python tests/test_aviandra_month_map.py
       - name: Personal guide mobile QA
+        if: ${{ !cancelled() }}
         run: python tests/test_personal_guide.py
       - uses: actions/setup-node@v4
         with:

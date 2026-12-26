@@ -1,0 +1,158 @@
+{
+ "sp053>sp286-320": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": false,
+  "overflow": false,
+  "fouten": 0,
+  "rollen": [
+   {
+    "rol": "Portret",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Mannetje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Vrouwtje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "In vlucht",
+    "voor": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Juveniel",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   }
+  ]
+ },
+ "sp286>sp053-320": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": false,
+  "overflow": false,
+  "fouten": 0,
+  "rollen": [
+   {
+    "rol": "Portret",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Mannetje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Vrouwtje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "In vlucht",
+    "voor": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Juveniel",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   }
+  ]
+ },
+ "sp053>sp050-320": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": true,
+  "overflow": false,
+  "fouten": 0
+ },
+ "sp050>sp053-320": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": true,
+  "overflow": false,
+  "fouten": 0
+ },
+ "sp053>sp286-390": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": false,
+  "overflow": false,
+  "fouten": 0,
+  "rollen": [
+   {
+    "rol": "Portret",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Mannetje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Vrouwtje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "In vlucht",
+    "voor": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Juveniel",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   }
+  ]
+ },
+ "sp286>sp053-390": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": false,
+  "overflow": false,
+  "fouten": 0,
+  "rollen": [
+   {
+    "rol": "Portret",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Mannetje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Vrouwtje",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "In vlucht",
+    "voor": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   },
+   {
+    "rol": "Juveniel",
+    "voor": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "na": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+   }
+  ]
+ },
+ "sp053>sp050-390": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": true,
+  "overflow": false,
+  "fouten": 0
+ },
+ "sp050>sp053-390": {
+  "rollen_suggesties_navigatie_gelijk": true,
+  "tekst_gelijk": true,
+  "overflow": false,
+  "fouten": 0
+ }
+}

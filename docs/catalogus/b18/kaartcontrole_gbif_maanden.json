@@ -1,0 +1,181 @@
+{
+ "soort": "sp024 Corvus frugilegus",
+ "taxon": {
+  "gbif_key": 2482513,
+  "status": "ACCEPTED",
+  "naam": "Corvus frugilegus Linnaeus, 1758",
+  "bron": "api.gbif.org/v1/species/2482513 (opgeslagen kopie 2026-11-27)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-14"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 73,
+  "som": 5189,
+  "gbif_totaal": 5223,
+  "gbif_maandsom": 5223
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 509,
+   "band": [
+    479,
+    566
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 521,
+   "band": [
+    477,
+    585
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 604,
+   "band": [
+    571,
+    652
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 664,
+   "band": [
+    626,
+    719
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 573,
+   "band": [
+    527,
+    638
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 254,
+   "band": [
+    225,
+    294
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 234,
+   "band": [
+    200,
+    287
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 267,
+   "band": [
+    228,
+    309
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 373,
+   "band": [
+    334,
+    436
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 514,
+   "band": [
+    479,
+    578
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 385,
+   "band": [
+    336,
+    447
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 325,
+   "band": [
+    294,
+    399
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1295": {
+   "jaarrond": 606,
+   "gbif_nu": 588,
+   "verschil": 18,
+   "maandband": [
+    482,
+    482
+   ]
+  },
+  "786": {
+   "jaarrond": 388,
+   "gbif_nu": 395,
+   "verschil": -7,
+   "maandband": [
+    402,
+    402
+   ]
+  },
+  "1168": {
+   "jaarrond": 385,
+   "gbif_nu": 409,
+   "verschil": -24,
+   "maandband": [
+    385,
+    385
+   ]
+  },
+  "1488": {
+   "jaarrond": 270,
+   "gbif_nu": 264,
+   "verschil": 6,
+   "maandband": [
+    270,
+    270
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag zichtbaar (>=5 per vak) 5.189 tegen GBIF-totaal 5.223 (verschil 34: vakken onder de drempel en/of groei sinds de peildatum; niet te scheiden zonder vakdata). Steekproefvakken 1295 (+18), 786 (-7), 1168 (-24), 1488 (+6) wijken licht af: zelfde patroon als sp021/sp022 (vaktoewijzing bbox-zoekvraag tegen kaartgenerator). Geen datacorrectie; onder B01-8. Maandlaag per vak: 1295 telt 482 tegen 606 in de jaarlaag en 588 live (-124 t.o.v. jaarlaag), 786 telt 402 tegen 388; 1168 en 1488 gelijk aan de jaarlaag. Het maandtotaal sluit wel binnen de band, dus vaktoewijzing en geen tellingverlies is de waarschijnlijke verklaring; niet bewezen. Onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

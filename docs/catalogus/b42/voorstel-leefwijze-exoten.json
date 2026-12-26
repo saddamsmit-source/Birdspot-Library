@@ -1,0 +1,30 @@
+{
+ "sp087": {
+  "period": "Vooral april en mei",
+  "months": "apr-mei",
+  "nest": "Alleen of in kleine kolonies, van open nat grasland tot plassen aan de bosrand",
+  "eggs": "Meestal 4–6",
+  "incubation": "28–30 dagen",
+  "fledging": "40–50 dagen",
+  "broods": "1",
+  "diet": "Vooral gras en oogstresten op akkers.",
+  "behaviour": "Het gezin blijft minstens tot het volgende voorjaar bij elkaar. Van juni tot in augustus ruien grote groepen op open water.",
+  "migration": "De meeste vogels blijven het hele jaar. In de winter komen er vogels uit buurlanden bij.",
+  "voice": "Luide, toeterende roep.",
+  "fledgingLabel": "Vliegvlug na"
+ },
+ "sp088": {
+  "period": "Bijna het hele jaar mogelijk, vooral van eind maart tot eind mei",
+  "months": "mrt-mei",
+  "nest": "Vaak in een boomholte of onder struiken bij water, ook in oude nesten van reigers en roofvogels",
+  "eggs": "Meestal 6–9",
+  "incubation": "28–30 dagen",
+  "fledging": "65–70 dagen",
+  "broods": "1–2",
+  "diet": "Gras, kruiden, waterplanten en oogstresten, vooral mais.",
+  "behaviour": "Staat vaak opgericht. Groepen ruien van half mei tot eind juli op open water.",
+  "migration": "Blijft het hele jaar in Nederland, maar kan na de broedtijd ver rondzwerven.",
+  "voice": "Mannetje hees en herhaald; vrouwtje lager, harder en meer snaterend.",
+  "fledgingLabel": "Vliegvlug na"
+ }
+}

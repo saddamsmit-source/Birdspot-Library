@@ -1,0 +1,181 @@
+{
+ "soort": "sp027 Corvus corax",
+ "taxon": {
+  "gbif_key": 2482492,
+  "status": "ACCEPTED",
+  "naam": "Corvus corax Linnaeus, 1758",
+  "bron": "api.gbif.org/v1/species/2482492 (opgeslagen kopie 2026-12-04)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-15"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 55,
+  "som": 3937,
+  "gbif_totaal": 4003,
+  "gbif_maandsom": 4003
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 256,
+   "band": [
+    224,
+    302
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 274,
+   "band": [
+    247,
+    331
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 449,
+   "band": [
+    425,
+    491
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 586,
+   "band": [
+    562,
+    625
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 538,
+   "band": [
+    511,
+    601
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 223,
+   "band": [
+    197,
+    293
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 217,
+   "band": [
+    191,
+    263
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 269,
+   "band": [
+    244,
+    322
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 346,
+   "band": [
+    315,
+    408
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 327,
+   "band": [
+    296,
+    380
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 246,
+   "band": [
+    232,
+    310
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 272,
+   "band": [
+    250,
+    325
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1104": {
+   "jaarrond": 643,
+   "gbif_nu": 522,
+   "verschil_jaar_min_live": 121,
+   "maandband": [
+    650,
+    650
+   ]
+  },
+  "1039": {
+   "jaarrond": 452,
+   "gbif_nu": 365,
+   "verschil_jaar_min_live": 87,
+   "maandband": [
+    413,
+    413
+   ]
+  },
+  "1103": {
+   "jaarrond": 254,
+   "gbif_nu": 288,
+   "verschil_jaar_min_live": -34,
+   "maandband": [
+    290,
+    293
+   ]
+  },
+  "1168": {
+   "jaarrond": 232,
+   "gbif_nu": 426,
+   "verschil_jaar_min_live": -194,
+   "maandband": [
+    229,
+    232
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag 3.937 (>=5 per vak) tegen GBIF 4.003 (verschil 66: vakken onder de drempel en/of groei na de peildatum). Vakken: 1104 jaar 643 tegen live 522 (-121), 1039 452 tegen 365 (-87), 1103 254 tegen 288 (+34), 1168 232 tegen 426 (+194). Zelfde vakpatroon als sp021–sp026; totalen sluiten. Onder B01-8. Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

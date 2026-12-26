@@ -1,0 +1,12 @@
+{
+ "zip": "schermbewijs-b36.zip",
+ "zip_bytes": 46183574,
+ "zip_sha256": "94d3c8ccd7f1d0f9b4d441c239a18f130728c87d92f8be46e086f444170fcb78",
+ "bestanden": 224,
+ "bytes": 46117082,
+ "referentie": "werkbestanden vóór verwijdering",
+ "testzip": "OK",
+ "manifest_in_zip_gelijk_aan_los_manifest": true,
+ "resultaat": "identiek",
+ "png_buiten_zip_na_verwijdering": 0
+}

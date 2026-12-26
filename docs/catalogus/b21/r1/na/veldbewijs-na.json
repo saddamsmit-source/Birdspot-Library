@@ -1,0 +1,131 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Raaf Corvus corax · Common Raven Standvogel Broedvogel KRAAIEN Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zeer grote, geheel zwarte kraaiachtige met glans, ongeveer zo groot als een Buizerd. Zware, lange snavel die voor meer dan de helft bevederd is, en ruige keelveren. In vlucht: lange vleugels met ‘vingers’; de lange staart oogt vaak wig- of ruitvormig, maar houding en kijkhoek bepalen hoe duidelijk die vorm te zien is. Beoordeel de staart daarom samen met de lange vleugels, de zware snavel en, als die te horen is, de diepe roep. Zweeft op thermiek en maakt rolvluchten. Zonder vergelijkingsvogel is het formaat in vlucht lastig te schatten. Herkenningskenmerken Lengte ca. 55–70 cm Spanwijdte 115–130 cm Gewicht ca. 850–1550 g Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Jaarling Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Geheel zwart met groene, blauwe en paarse glans; snavel en poten zwart, iris donker. Zware, lange snavel, voor meer dan de helft bevederd. Ruige keelveren, vooral opvallend bij roepen en baltsen. Lange, wig- of ruitvormige staart. Mannetjes zijn gemiddeld iets groter. + Eigen foto · Volwassen",
+   "juv": "Juveniel Zwart zonder glans, bij goed licht met een bruine tint. Binnenkant van de bovensnavel roze, te zien bij een open snavel. Vleugels iets korter en verhoudingsgewijs breder. De staart is vaak korter en oogt vierkanter dan bij volwassen vogels; een aanvullend leeftijdskenmerk. + Eigen foto · Juveniel",
+   "jaarling": "Jaarling Eerste herfst tot tweede voorjaar: doffe, zwartbruine jeugdvleugel- en staartveren tegen vernieuwde, glanzend zwarte lichaamsveren en kleine en middelste vleugeldekveren; slag- en staartpennen versleten. Binnenkant van de bovensnavel nog deels roze. Beschreven bij vogels in de hand; aanvullend kenmerk. + Eigen foto · Jaarling",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Laag, hees en rollend “kroa” of “kronk”, vaak twee of drie keer herhaald; ook droge, klakkende geluiden. Dieper en voller dan het “kraa” van de Zwarte Kraai en vaak al van ver te horen. Een aanvullend kenmerk: bevestig de soort ook aan formaat, snavel en staart."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Geheel zwart met groene, blauwe en paarse glans; snavel en poten zwart, iris donker. Zware, lange snavel, voor meer dan de helft bevederd. Ruige keelveren, vooral opvallend bij roepen en baltsen. Lange, wig- of ruitvormige staart. Mannetjes zijn gemiddeld iets groter. + Eigen foto · Volwassen Juveniel Zwart zonder glans, bij goed licht met een bruine tint. Binnenkant van de bovensnavel roze, te zien bij een open snavel. Vleugels iets korter en verhoudingsgewijs breder. De staart is vaak korter en oogt vierkanter dan bij volwassen vogels; een aanvullend leeftijdskenmerk. + Eigen foto · Juveniel Jaarling Eerste herfst tot tweede voorjaar: doffe, zwartbruine jeugdvleugel- en staartveren tegen vernieuwde, glanzend zwarte lichaamsveren en kleine en middelste vleugeldekveren; slag- en staartpennen versleten. Binnenkant van de bovensnavel nog deels roze. Beschreven bij vogels in de hand; aanvullend kenmerk. + Eigen foto · Jaarling Eigen gidsfoto’s Zang en roep ZANG EN ROEP Laag, hees en rollend “kroa” of “kronk”, vaak twee of drie keer herhaald; ook droge, klakkende geluiden. Dieper en voller dan het “kraa” van de Zwarte Kraai en vaak al van ver te horen. Een aanvullend kenmerk: bevestig de soort ook aan formaat, snavel en staart. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Schaars Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN feb–mei Eieren 4–6 Broedduur 18–21 dagen Jongen in nest ca. 40 dagen Broedsels per jaar 1 Groot, breed en plat takkennest, vaak hoog in een boom (tot 30 m); in Nederland vooral in oude grove dennen, ook in douglassparren en op hoogspanningsmasten. Voedsel Alleseter met voorkeur voor eiwitrijk dierlijk voedsel: aas, gewervelde dieren tot konijnformaat, insecten, zaden en vruchten. Aas van jacht en wintersterfte is belangrijk om de winter door te komen. Legt voedselvoorraden aan. Gedrag Paren blijven levenslang samen en zijn in de broedtijd territoriaal; niet-broedende vogels leven in groepen en overnachten samen. Op voedselrijke plekken verzamelen zich soms tientallen Raven. Baltsvluchten met bijna volledige rollen; zweeft vaak hoog op thermiek. Trek Standvogel; foerageertochten tot zo’n 30 km. Niet-broedende vogels zwerven rond, maar worden zelden verder dan enkele tientallen kilometers van bekende broedgebieden gezien. Na vervolging begin twintigste eeuw als broedvogel verdwenen; tussen 1969 en 1992 zijn 196 Raven uitgezet, met de eerste broedgevallen in 1976.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Heide Bos Boerenland Kust Broedt vooral in mozaïeken van bos en heide en steeds vaker in kleine bossen in agrarisch gebied, bij voorkeur in oude grove dennen; foerageert op graslanden en kwelders, soms kilometers verderop. Eerst vooral op de Veluwe en de Utrechtse Heuvelrug, later ook in Flevoland, Noord- en Zuid-Holland en sterk toenemend in Drenthe; buiten de kerngebieden overal in lage dichtheid. Sovon schat de broedpopulatie op 240–280 paren (2024); geschat wintermaximum: 800–1.000 vogels (2012/13–2014/15)."
+  },
+  "panel_text": "Raaf Corvus corax Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Heide Bos Boerenland Kust Broedt vooral in mozaïeken van bos en heide en steeds vaker in kleine bossen in agrarisch gebied, bij voorkeur in oude grove dennen; foerageert op graslanden en kwelders, soms kilometers verderop. Eerst vooral op de Veluwe en de Utrechtse Heuvelrug, later ook in Flevoland, Noord- en Zuid-Holland en sterk toenemend in Drenthe; buiten de kerngebieden overal in lage dichtheid. Sovon schat de broedpopulatie op 240–280 paren (2024); geschat wintermaximum: 800–1.000 vogels (2012/13–2014/15). Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Raaf Corvus corax · Common Raven Standvogel Broedvogel KRAAIEN Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zeer grote, geheel zwarte kraaiachtige met glans, ongeveer zo groot als een Buizerd. Zware, lange snavel die voor meer dan de helft bevederd is, en ruige keelveren. In vlucht: lange vleugels met ‘vingers’; de lange staart oogt vaak wig- of ruitvormig, maar houding en kijkhoek bepalen hoe duidelijk die vorm te zien is. Beoordeel de staart daarom samen met de lange vleugels, de zware snavel en, als die te horen is, de diepe roep. Zweeft op thermiek en maakt rolvluchten. Zonder vergelijkingsvogel is het formaat in vlucht lastig te schatten. Herkenningskenmerken Lengte ca. 55–70 cm Spanwijdte 115–130 cm Gewicht ca. 850–1550 g Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Jaarling Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Geheel zwart met groene, blauwe en paarse glans; snavel en poten zwart, iris donker. Zware, lange snavel, voor meer dan de helft bevederd. Ruige keelveren, vooral opvallend bij roepen en baltsen. Lange, wig- of ruitvormige staart. Mannetjes zijn gemiddeld iets groter. + Eigen foto · Volwassen",
+   "juv": "Juveniel Zwart zonder glans, bij goed licht met een bruine tint. Binnenkant van de bovensnavel roze, te zien bij een open snavel. Vleugels iets korter en verhoudingsgewijs breder. De staart is vaak korter en oogt vierkanter dan bij volwassen vogels; een aanvullend leeftijdskenmerk. + Eigen foto · Juveniel",
+   "jaarling": "Jaarling Eerste herfst tot tweede voorjaar: doffe, zwartbruine jeugdvleugel- en staartveren tegen vernieuwde, glanzend zwarte lichaamsveren en kleine en middelste vleugeldekveren; slag- en staartpennen versleten. Binnenkant van de bovensnavel nog deels roze. Beschreven bij vogels in de hand; aanvullend kenmerk. + Eigen foto · Jaarling",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Laag, hees en rollend “kroa” of “kronk”, vaak twee of drie keer herhaald; ook droge, klakkende geluiden. Dieper en voller dan het “kraa” van de Zwarte Kraai en vaak al van ver te horen. Een aanvullend kenmerk: bevestig de soort ook aan formaat, snavel en staart."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Geheel zwart met groene, blauwe en paarse glans; snavel en poten zwart, iris donker. Zware, lange snavel, voor meer dan de helft bevederd. Ruige keelveren, vooral opvallend bij roepen en baltsen. Lange, wig- of ruitvormige staart. Mannetjes zijn gemiddeld iets groter. + Eigen foto · Volwassen Juveniel Zwart zonder glans, bij goed licht met een bruine tint. Binnenkant van de bovensnavel roze, te zien bij een open snavel. Vleugels iets korter en verhoudingsgewijs breder. De staart is vaak korter en oogt vierkanter dan bij volwassen vogels; een aanvullend leeftijdskenmerk. + Eigen foto · Juveniel Jaarling Eerste herfst tot tweede voorjaar: doffe, zwartbruine jeugdvleugel- en staartveren tegen vernieuwde, glanzend zwarte lichaamsveren en kleine en middelste vleugeldekveren; slag- en staartpennen versleten. Binnenkant van de bovensnavel nog deels roze. Beschreven bij vogels in de hand; aanvullend kenmerk. + Eigen foto · Jaarling Eigen gidsfoto’s Zang en roep ZANG EN ROEP Laag, hees en rollend “kroa” of “kronk”, vaak twee of drie keer herhaald; ook droge, klakkende geluiden. Dieper en voller dan het “kraa” van de Zwarte Kraai en vaak al van ver te horen. Een aanvullend kenmerk: bevestig de soort ook aan formaat, snavel en staart. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Schaars Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN feb–mei Eieren 4–6 Broedduur 18–21 dagen Jongen in nest ca. 40 dagen Broedsels per jaar 1 Groot, breed en plat takkennest, vaak hoog in een boom (tot 30 m); in Nederland vooral in oude grove dennen, ook in douglassparren en op hoogspanningsmasten. Voedsel Alleseter met voorkeur voor eiwitrijk dierlijk voedsel: aas, gewervelde dieren tot konijnformaat, insecten, zaden en vruchten. Aas van jacht en wintersterfte is belangrijk om de winter door te komen. Legt voedselvoorraden aan. Gedrag Paren blijven levenslang samen en zijn in de broedtijd territoriaal; niet-broedende vogels leven in groepen en overnachten samen. Op voedselrijke plekken verzamelen zich soms tientallen Raven. Baltsvluchten met bijna volledige rollen; zweeft vaak hoog op thermiek. Trek Standvogel; foerageertochten tot zo’n 30 km. Niet-broedende vogels zwerven rond, maar worden zelden verder dan enkele tientallen kilometers van bekende broedgebieden gezien. Na vervolging begin twintigste eeuw als broedvogel verdwenen; tussen 1969 en 1992 zijn 196 Raven uitgezet, met de eerste broedgevallen in 1976.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Raaf\" → lijstrij sp027 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Heide Bos Boerenland Kust Broedt vooral in mozaïeken van bos en heide en steeds vaker in kleine bossen in agrarisch gebied, bij voorkeur in oude grove dennen; foerageert op graslanden en kwelders, soms kilometers verderop. Eerst vooral op de Veluwe en de Utrechtse Heuvelrug, later ook in Flevoland, Noord- en Zuid-Holland en sterk toenemend in Drenthe; buiten de kerngebieden overal in lage dichtheid. Sovon schat de broedpopulatie op 240–280 paren (2024); geschat wintermaximum: 800–1.000 vogels (2012/13–2014/15)."
+  },
+  "panel_text": "Raaf Corvus corax Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Heide Bos Boerenland Kust Broedt vooral in mozaïeken van bos en heide en steeds vaker in kleine bossen in agrarisch gebied, bij voorkeur in oude grove dennen; foerageert op graslanden en kwelders, soms kilometers verderop. Eerst vooral op de Veluwe en de Utrechtse Heuvelrug, later ook in Flevoland, Noord- en Zuid-Holland en sterk toenemend in Drenthe; buiten de kerngebieden overal in lage dichtheid. Sovon schat de broedpopulatie op 240–280 paren (2024); geschat wintermaximum: 800–1.000 vogels (2012/13–2014/15). Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

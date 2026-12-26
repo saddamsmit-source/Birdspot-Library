@@ -1,0 +1,240 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 55–65 cm Spanwijdte 88–106 cm Gewicht Ca. 450 g Broedperiode mei – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 55–65 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 88–106 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht Ca. 450 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jun",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Kleine Zilverreiger Egretta garzetta · Little Egret Standvogel Broedvogel 1 / 5 REIGERS Volwassen Juveniel Broedkleed Winterkleed In vlucht Volwassen Volwassen Kleine Zilverreiger loopt van opzij langs open water, met een donkere snavel, donkere poten en geelgroene tenen. Meer kenmerken Foto ontbreekt Vergelijk met Grote Zilverreiger Foto’s en geluid Zang en roep Vluchtroep Positie in opname 3D bekijken Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke witte reiger met een fijne donkere snavel. Gele tenen aan donkere poten en een relatief korte hals helpen bij herkenning. Herkenningskenmerken Lengte ca. 55–65 cm Spanwijdte 88–106 cm Gewicht Ca. 450 g Broedperiode mei – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Wit met een slanke donkere snavel en meestal felgele tenen aan zwarte poten. Volwassen · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Wit, zonder lange sierveren. De poten en tenen kunnen doffer en groener zijn dan bij volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Twee lange, smalle sierveren in de nek. Ook lange, losse veren op borst en rug. Broedkleed · Naar foto + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Wit met een donkere snavel en gele tenen. De lange nekveren ontbreken. De gele tenen steken af tegen donkere poten. De lange nekveren ontbreken. Winterkleed · Naar foto + Eigen foto · Winterkleed",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Bij volwassen vogels vallen de gele tenen op, vooral op een open oever of tijdens de vlucht. Fijne, doorgaans donkere dolksnavel. Duidelijk kleiner en fijner gebouwd dan Grote Zilverreiger. Let op Tenen kunnen onder water of in modder verborgen zijn. Bekijk dan de hals, de snavelbouw en de grootte samen. Kritische determinatieverschillen 1 Tenen, hals en snavel Helpt Waar kijken Bekijk een vogel op een ondiepe oever of in vrije vlucht. Deze soort Kleiner en fijner gebouwd, met gele tenen en doorgaans donkere snavel. Grote Zilverreiger Veel groter met langere hals en donkere tenen. De snavel is meestal geel buiten het broedkleed. Bruikbaar als Gebruik verschillende kenmerken bij een goede kijkhoek. Uitzonderingen Grote Zilverreiger kan tijdelijk een donkere snavel hebben. Water kan de tenen verbergen. Maakt sterker In vlucht kunnen de tenen en lichaamsverhoudingen goed zichtbaar zijn. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed In broedkleed kunnen twee smalle, lange kopveren en lossere sierveren zichtbaar zijn. Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels hebben geen lange sierveren. Hun poten en tenen kunnen doffer of groener ogen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Wit met een slanke donkere snavel en meestal felgele tenen aan zwarte poten. Volwassen · Naar foto + Eigen foto · Volwassen Juveniel Wit, zonder lange sierveren. De poten en tenen kunnen doffer en groener zijn dan bij volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel Broedkleed voorjaar en zomer Twee lange, smalle sierveren in de nek. Ook lange, losse veren op borst en rug. Broedkleed · Naar foto + Eigen foto · Broedkleed Winterkleed najaar en winter Wit met een donkere snavel en gele tenen. De lange nekveren ontbreken. De gele tenen steken af tegen donkere poten. De lange nekveren ontbreken. Winterkleed · Naar foto + Eigen foto · Winterkleed In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Bij volwassen vogels vallen de gele tenen op, vooral op een open oever of tijdens de vlucht. Fijne, doorgaans donkere dolksnavel. Duidelijk kleiner en fijner gebouwd dan Grote Zilverreiger. Let op Tenen kunnen onder water of in modder verborgen zijn. Bekijk dan de hals, de snavelbouw en de grootte samen. Kritische determinatieverschillen 1 Tenen, hals en snavel Helpt Waar kijken Bekijk een vogel op een ondiepe oever of in vrije vlucht. Deze soort Kleiner en fijner gebouwd, met gele tenen en doorgaans donkere snavel. Grote Zilverreiger Veel groter met langere hals en donkere tenen. De snavel is meestal geel buiten het broedkleed. Bruikbaar als Gebruik verschillende kenmerken bij een goede kijkhoek. Uitzonderingen Grote Zilverreiger kan tijdelijk een donkere snavel hebben. Water kan de tenen verbergen. Maakt sterker In vlucht kunnen de tenen en lichaamsverhoudingen goed zichtbaar zijn. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed In broedkleed kunnen twee smalle, lange kopveren en lossere sierveren zichtbaar zijn. Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels hebben geen lange sierveren. Hun poten en tenen kunnen doffer of groener ogen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Schaarse Nederlandse broedvogel. De aantallen pieken tussen augustus en oktober. In milde winters blijven vogels in Nederland; langdurige vorst kan veel sterfte veroorzaken. Aantal 130–150 broedparen (2025); in de winter 370–560 vogels en in september 600–830 doortrekkers (2016/17–2020/21). Rode Lijst: gevoelig. Trend Broedvogels: sinds 1980 een toename van meer dan 5% per jaar, in de laatste twaalf jaar minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen aantoonbare trend.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen en ook amfibieën en waterinsecten. Aan zee zoekt hij ook garnalen en kleine kreeftachtigen. Broeden Nestelt vaak in kolonies, in struiken of bomen, soms in riet of op de grond. De eileg valt in mei en juni; één broedsel van meestal 3–5 eieren. Trek Trekt vaak overdag in kleine groepen. De meeste vogels overwinteren zuidelijker.",
+   "broeden_periode": "Mei en juni",
+   "broeden_tegels": "Eieren 3–5 Broedduur 21–25 dagen Jongen vliegvlug na 40–45 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Schaars Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Mei en juni Eieren 3–5 Broedduur 21–25 dagen Jongen vliegvlug na 40–45 dagen Broedsels per jaar 1 Takkennest in struik of boom, soms op de grond of in riet. Vaak in een gemengde kolonie. Voedsel Vooral kleine vis. Ook amfibieën, waterinsecten en kleine kreeftachtigen. Gedrag Foerageert actief in ondiep water en rent soms achter een prooi aan. Beide ouders broeden. Trek Een deel van de Nederlandse vogels trekt weg. Andere blijven, vooral bij zacht winterweer. De meeste waarnemingen vallen in de nazomer en het vroege najaar. KENNISPROFIEL Status en trend Voorkomen Schaarse Nederlandse broedvogel. De aantallen pieken tussen augustus en oktober. In milde winters blijven vogels in Nederland; langdurige vorst kan veel sterfte veroorzaken. Aantal 130–150 broedparen (2025); in de winter 370–560 vogels en in september 600–830 doortrekkers (2016/17–2020/21). Rode Lijst: gevoelig. Trend Broedvogels: sinds 1980 een toename van meer dan 5% per jaar, in de laatste twaalf jaar minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen aantoonbare trend. Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen en ook amfibieën en waterinsecten. Aan zee zoekt hij ook garnalen en kleine kreeftachtigen. Broeden Nestelt vaak in kolonies, in struiken of bomen, soms in riet of op de grond. De eileg valt in mei en juni; één broedsel van meestal 3–5 eieren. Trek Trekt vaak overdag in kleine groepen. De meeste vogels overwinteren zuidelijker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Kust Moeras Rivieren Vooral de Zuidwestelijke Delta en de Wadden. Zoekt voedsel in ondiep zoet of zout water, ook in geulen en prielen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Ondiep zoet en zout water, onder meer moerasoevers, sloten, geulen en prielen. In Nederland vooral in de Delta en op de Wadden."
+  },
+  "panel_text": "Kleine Zilverreiger Egretta garzetta Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Kust Moeras Rivieren Vooral de Zuidwestelijke Delta en de Wadden. Zoekt voedsel in ondiep zoet of zout water, ook in geulen en prielen. Leefgebied in detail In Nederland Ondiep zoet en zout water, onder meer moerasoevers, sloten, geulen en prielen. In Nederland vooral in de Delta en op de Wadden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 55–65 cm Spanwijdte 88–106 cm Gewicht Ca. 450 g Broedperiode mei – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 55–65 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 88–106 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht Ca. 450 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jun",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Kleine Zilverreiger Egretta garzetta · Little Egret Standvogel Broedvogel 1 / 5 REIGERS Volwassen Juveniel Broedkleed Winterkleed In vlucht Volwassen Volwassen Kleine Zilverreiger loopt van opzij langs open water, met een donkere snavel, donkere poten en geelgroene tenen. Meer kenmerken Foto ontbreekt Vergelijk met Grote Zilverreiger Foto’s en geluid Zang en roep Vluchtroep Positie in opname 3D bekijken Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke witte reiger met een fijne donkere snavel. Gele tenen aan donkere poten en een relatief korte hals helpen bij herkenning. Herkenningskenmerken Lengte ca. 55–65 cm Spanwijdte 88–106 cm Gewicht Ca. 450 g Broedperiode mei – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture",
+    "IMG"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Wit met een slanke donkere snavel en meestal felgele tenen aan zwarte poten. Volwassen · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Wit, zonder lange sierveren. De poten en tenen kunnen doffer en groener zijn dan bij volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Twee lange, smalle sierveren in de nek. Ook lange, losse veren op borst en rug. Broedkleed · Naar foto + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Wit met een donkere snavel en gele tenen. De lange nekveren ontbreken. De gele tenen steken af tegen donkere poten. De lange nekveren ontbreken. Winterkleed · Naar foto + Eigen foto · Winterkleed",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Bij volwassen vogels vallen de gele tenen op, vooral op een open oever of tijdens de vlucht. Fijne, doorgaans donkere dolksnavel. Duidelijk kleiner en fijner gebouwd dan Grote Zilverreiger. Let op Tenen kunnen onder water of in modder verborgen zijn. Bekijk dan de hals, de snavelbouw en de grootte samen. Kritische determinatieverschillen 1 Tenen, hals en snavel Helpt Waar kijken Bekijk een vogel op een ondiepe oever of in vrije vlucht. Deze soort Kleiner en fijner gebouwd, met gele tenen en doorgaans donkere snavel. Grote Zilverreiger Veel groter met langere hals en donkere tenen. De snavel is meestal geel buiten het broedkleed. Bruikbaar als Gebruik verschillende kenmerken bij een goede kijkhoek. Uitzonderingen Grote Zilverreiger kan tijdelijk een donkere snavel hebben. Water kan de tenen verbergen. Maakt sterker In vlucht kunnen de tenen en lichaamsverhoudingen goed zichtbaar zijn. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed In broedkleed kunnen twee smalle, lange kopveren en lossere sierveren zichtbaar zijn. Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels hebben geen lange sierveren. Hun poten en tenen kunnen doffer of groener ogen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Wit met een slanke donkere snavel en meestal felgele tenen aan zwarte poten. Volwassen · Naar foto + Eigen foto · Volwassen Juveniel Wit, zonder lange sierveren. De poten en tenen kunnen doffer en groener zijn dan bij volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel Broedkleed voorjaar en zomer Twee lange, smalle sierveren in de nek. Ook lange, losse veren op borst en rug. Broedkleed · Naar foto + Eigen foto · Broedkleed Winterkleed najaar en winter Wit met een donkere snavel en gele tenen. De lange nekveren ontbreken. De gele tenen steken af tegen donkere poten. De lange nekveren ontbreken. Winterkleed · Naar foto + Eigen foto · Winterkleed In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Bij volwassen vogels vallen de gele tenen op, vooral op een open oever of tijdens de vlucht. Fijne, doorgaans donkere dolksnavel. Duidelijk kleiner en fijner gebouwd dan Grote Zilverreiger. Let op Tenen kunnen onder water of in modder verborgen zijn. Bekijk dan de hals, de snavelbouw en de grootte samen. Kritische determinatieverschillen 1 Tenen, hals en snavel Helpt Waar kijken Bekijk een vogel op een ondiepe oever of in vrije vlucht. Deze soort Kleiner en fijner gebouwd, met gele tenen en doorgaans donkere snavel. Grote Zilverreiger Veel groter met langere hals en donkere tenen. De snavel is meestal geel buiten het broedkleed. Bruikbaar als Gebruik verschillende kenmerken bij een goede kijkhoek. Uitzonderingen Grote Zilverreiger kan tijdelijk een donkere snavel hebben. Water kan de tenen verbergen. Maakt sterker In vlucht kunnen de tenen en lichaamsverhoudingen goed zichtbaar zijn. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed In broedkleed kunnen twee smalle, lange kopveren en lossere sierveren zichtbaar zijn. Mannetje, vrouwtje en juveniel Leeftijd Jonge vogels hebben geen lange sierveren. Hun poten en tenen kunnen doffer of groener ogen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Schaarse Nederlandse broedvogel. De aantallen pieken tussen augustus en oktober. In milde winters blijven vogels in Nederland; langdurige vorst kan veel sterfte veroorzaken. Aantal 130–150 broedparen (2025); in de winter 370–560 vogels en in september 600–830 doortrekkers (2016/17–2020/21). Rode Lijst: gevoelig. Trend Broedvogels: sinds 1980 een toename van meer dan 5% per jaar, in de laatste twaalf jaar minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen aantoonbare trend.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen en ook amfibieën en waterinsecten. Aan zee zoekt hij ook garnalen en kleine kreeftachtigen. Broeden Nestelt vaak in kolonies, in struiken of bomen, soms in riet of op de grond. De eileg valt in mei en juni; één broedsel van meestal 3–5 eieren. Trek Trekt vaak overdag in kleine groepen. De meeste vogels overwinteren zuidelijker.",
+   "broeden_periode": "Mei en juni",
+   "broeden_tegels": "Eieren 3–5 Broedduur 21–25 dagen Jongen vliegvlug na 40–45 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Schaars Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Mei en juni Eieren 3–5 Broedduur 21–25 dagen Jongen vliegvlug na 40–45 dagen Broedsels per jaar 1 Takkennest in struik of boom, soms op de grond of in riet. Vaak in een gemengde kolonie. Voedsel Vooral kleine vis. Ook amfibieën, waterinsecten en kleine kreeftachtigen. Gedrag Foerageert actief in ondiep water en rent soms achter een prooi aan. Beide ouders broeden. Trek Een deel van de Nederlandse vogels trekt weg. Andere blijven, vooral bij zacht winterweer. De meeste waarnemingen vallen in de nazomer en het vroege najaar. KENNISPROFIEL Status en trend Voorkomen Schaarse Nederlandse broedvogel. De aantallen pieken tussen augustus en oktober. In milde winters blijven vogels in Nederland; langdurige vorst kan veel sterfte veroorzaken. Aantal 130–150 broedparen (2025); in de winter 370–560 vogels en in september 600–830 doortrekkers (2016/17–2020/21). Rode Lijst: gevoelig. Trend Broedvogels: sinds 1980 een toename van meer dan 5% per jaar, in de laatste twaalf jaar minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen aantoonbare trend. Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen en ook amfibieën en waterinsecten. Aan zee zoekt hij ook garnalen en kleine kreeftachtigen. Broeden Nestelt vaak in kolonies, in struiken of bomen, soms in riet of op de grond. De eileg valt in mei en juni; één broedsel van meestal 3–5 eieren. Trek Trekt vaak overdag in kleine groepen. De meeste vogels overwinteren zuidelijker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Kleine Zilverreiger\" → lijstrij sp082 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Kust Moeras Rivieren Vooral de Zuidwestelijke Delta en de Wadden. Zoekt voedsel in ondiep zoet of zout water, ook in geulen en prielen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Ondiep zoet en zout water, onder meer moerasoevers, sloten, geulen en prielen. In Nederland vooral in de Delta en op de Wadden."
+  },
+  "panel_text": "Kleine Zilverreiger Egretta garzetta Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Kust Moeras Rivieren Vooral de Zuidwestelijke Delta en de Wadden. Zoekt voedsel in ondiep zoet of zout water, ook in geulen en prielen. Leefgebied in detail In Nederland Ondiep zoet en zout water, onder meer moerasoevers, sloten, geulen en prielen. In Nederland vooral in de Delta en op de Wadden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

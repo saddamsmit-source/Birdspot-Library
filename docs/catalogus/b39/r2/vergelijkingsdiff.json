@@ -1,0 +1,20 @@
+{
+ "blokken_voor": 211,
+ "blokken_na": 211,
+ "labels_gelijk": true,
+ "wijzigingen": [
+  {
+   "blok": "Witte en Gele Kwikstaart · jonge vogels",
+   "veld": "birds[1].marks",
+   "soort": "sp069",
+   "voor": "Jonge Gele Kwikstaart: vaak weinig geel, lichte vleugelstrepen en onregelmatige donkere bovenborsttekening.",
+   "na": "Jonge Gele Kwikstaart: lichte vleugelstrepen en onregelmatige donkere bovenborsttekening. Onvolwassen vogels in het najaar kunnen weinig of geen geel tonen."
+  },
+  {
+   "blok": "Witte en Gele Kwikstaart · jonge vogels",
+   "veld": "rows[2] 'Zekerheid' kolom 1 (sp069)",
+   "voor": "Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit",
+   "na": "Gebruik vleugelstrepen én roep; weinig of geen geel past ook bij onvolwassen vogels in het najaar"
+  }
+ ]
+}

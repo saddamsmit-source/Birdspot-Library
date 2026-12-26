@@ -24,6 +24,23 @@ def shown_between_bars(locator):
     }''')
 
 
+def settled_top(page, locator, height=None):
+    """Return the top once the card layout is complete and unchanged for three frames.
+
+    The app focuses the entry first and corrects its scroll position in the next frames,
+    while late card details still change the height. Position is not judged here.
+    """
+    page.wait_for_function('''([element, height]) => {
+      const sheet = element.closest('.sheet');
+      const now = {top: element.getBoundingClientRect().top, height: sheet.scrollHeight};
+      const last = window.__settled;
+      const same = last?.element === element && last.top === now.top && last.height === now.height;
+      window.__settled = {element, ...now, frames: same ? last.frames + 1 : 0};
+      return window.__settled.frames >= 3 && (height === null || now.height === height);
+    }''', arg=[locator.element_handle(), height], polling='raf')
+    return locator.evaluate('el => el.getBoundingClientRect().top')
+
+
 def drag_slider(page, slider, start_fraction, end_fraction):
     box = slider.bounding_box()
     start = box['x'] + 8 + start_fraction * (box['width'] - 16)
@@ -97,13 +114,14 @@ def verify_month_and_return(page, origin, width):
     bird.get_by_role('tab',name='Herkenning',exact=True).click()
     photo = bird.get_by_role('button',name='Vogelfotografie',exact=True)
     photo.scroll_into_view_if_needed()
-    offset = photo.evaluate('el => el.getBoundingClientRect().top')
+    offset = settled_top(page, photo)
+    height = photo.evaluate("el => el.closest('.sheet').scrollHeight")
     photo.click()
     expect(page.get_by_role('tab',name='Tips & tricks')).to_be_visible()
     page.locator('.photography__back').click()
     expect(photo).to_be_focused()
     expect(bird.get_by_role('tab',name='Herkenning',exact=True)).to_have_attribute('aria-selected','true')
-    assert abs(photo.evaluate('el => el.getBoundingClientRect().top') - offset) <= 2
+    assert abs(settled_top(page, photo, height) - offset) <= 2
     bird.get_by_role('tab',name='Waar',exact=True).click()
     expect(slider).to_have_attribute('aria-valuetext','februari')
     expect(chart).to_have_attribute('viewBox', panned)

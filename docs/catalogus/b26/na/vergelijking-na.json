@@ -1,0 +1,206 @@
+{
+ "sp032>sp031-320": {
+  "route": "soortkaart Glanskop: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GlanskopPoecile palustris",
+   "MatkopPoecile montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Luister buiten naar een duidelijke contactroep. De gidsopnamen zijn zangvoorbeelden, geen afzonderlijke contactroepen. Beoordeel de bovensnavelbasis alleen bij scherp zijaanzicht en goed licht; gebruik het vleugelveld als extra aanwijzing. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Kenmerk Kleine mees met donkere kruin. Lijkt sterk op Glanskop. Kenmerk In vlucht zijn de kleine verschillen met Matkop lastig te zien. Een licht vleugelveld is vaak bruikbaar bij goed zicht. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Matkop Kap Ook dof bij jonge vogels. Dof bij jonge vogels. Snavelhoeken De lichte hoek is subtieler zichtbaar door de schaduw. De lichte hoeken vallen op in dit beeld. De doffe kap en lichte snavelhoeken kunnen bij beide soorten voorkomen. Luister bij twijfel naar de roep of laat de soort open. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp031>sp032-320": {
+  "route": "soortkaart Matkop: knop \"Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp032",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MatkopPoecile montanus",
+   "GlanskopPoecile palustris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Luister buiten naar een duidelijke contactroep. De gidsopnamen zijn zangvoorbeelden, geen afzonderlijke contactroepen. Beoordeel de bovensnavelbasis alleen bij scherp zijaanzicht en goed licht; gebruik het vleugelveld als extra aanwijzing. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Kenmerk Lijkt sterk op Glanskop. Kleine mees met donkere kruin. Kenmerk Een licht vleugelveld is vaak bruikbaar bij goed zicht. In vlucht zijn de kleine verschillen met Matkop lastig te zien. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Glanskop Kap Dof bij jonge vogels. Ook dof bij jonge vogels. Snavelhoeken De lichte hoeken vallen op in dit beeld. De lichte hoek is subtieler zichtbaar door de schaduw. De doffe kap en lichte snavelhoeken kunnen bij beide soorten voorkomen. Luister bij twijfel naar de roep of laat de soort open. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp032>sp031-390": {
+  "route": "soortkaart Glanskop: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GlanskopPoecile palustris",
+   "MatkopPoecile montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Luister buiten naar een duidelijke contactroep. De gidsopnamen zijn zangvoorbeelden, geen afzonderlijke contactroepen. Beoordeel de bovensnavelbasis alleen bij scherp zijaanzicht en goed licht; gebruik het vleugelveld als extra aanwijzing. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Bovensnavelbasis Vaak een lichte vlek aan de basis Meestal geheel donker Gevouwen vleugel Meestal vrij egaal Vaak een licht vleugelveld Contactroep Kort, explosief en dalend Nasaal en langgerekt Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Matkop Kenmerk Kleine mees met donkere kruin. Lijkt sterk op Glanskop. Kenmerk In vlucht zijn de kleine verschillen met Matkop lastig te zien. Een licht vleugelveld is vaak bruikbaar bij goed zicht. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Matkop Kap Ook dof bij jonge vogels. Dof bij jonge vogels. Snavelhoeken De lichte hoek is subtieler zichtbaar door de schaduw. De lichte hoeken vallen op in dit beeld. De doffe kap en lichte snavelhoeken kunnen bij beide soorten voorkomen. Luister bij twijfel naar de roep of laat de soort open. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp031>sp032-390": {
+  "route": "soortkaart Matkop: knop \"Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp032",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MatkopPoecile montanus",
+   "GlanskopPoecile palustris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Luister buiten naar een duidelijke contactroep. De gidsopnamen zijn zangvoorbeelden, geen afzonderlijke contactroepen. Beoordeel de bovensnavelbasis alleen bij scherp zijaanzicht en goed licht; gebruik het vleugelveld als extra aanwijzing. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Bovensnavelbasis Meestal geheel donker Vaak een lichte vlek aan de basis Gevouwen vleugel Vaak een licht vleugelveld Meestal vrij egaal Contactroep Nasaal en langgerekt Kort, explosief en dalend Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Glanskop Kenmerk Lijkt sterk op Glanskop. Kleine mees met donkere kruin. Kenmerk Een licht vleugelveld is vaak bruikbaar bij goed zicht. In vlucht zijn de kleine verschillen met Matkop lastig te zien. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Glanskop Kap Dof bij jonge vogels. Ook dof bij jonge vogels. Snavelhoeken De lichte hoeken vallen op in dit beeld. De lichte hoek is subtieler zichtbaar door de schaduw. De doffe kap en lichte snavelhoeken kunnen bij beide soorten voorkomen. Luister bij twijfel naar de roep of laat de soort open. Matkop en Glanskop lijken sterk op elkaar. Roep en meerdere kenmerken samen geven het beste onderscheid. Bekijk de snavelbasis en luister naar de roep. Kapglans op zichzelf helpt onvoldoende. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,674 @@
+{
+ "sp043>sp044-320": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\"",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "RingmusPasser montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Ringmus Kruin Grijs bij mannetje, bruin bij vrouwtje Kastanjebruin bij volwassen vogels Wang Zonder losse donkere wangvlek Donkere vlek op lichte wang Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Ringmus Wang Geen afzonderlijke zwarte wangvlek Zwarte wangvlek op lichte wang Kruin Licht- tot grijzerbruin Duidelijk kastanjebruin Nek Geen gesloten witte nekring Lichte nekring Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Kenmerk De man op de foto heeft een grijze kruin en een zwarte bef. Roodbruine kruin en een zwarte vlek op de lichte wang. Kijk bij een goed zicht op de kop eerst naar de kruin en de wang. Bij de Huismus op de foto ontbreekt een losse wangvlek. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Wang Geen kenmerkende losse zwarte wangvlek Kan minder opvallend zijn dan bij adult Kruin Overwegend lichtbruin Bruin; koptekening ontwikkelt zich Ondersteuning Let ook op snavelbasis en oudervogels Let ook op nekring en contactroep Een juveniel met weinig contrast is niet uitsluitend op de wangvlek vast te stellen. Dit paar is een hulpmiddel, geen zelfstandig zekere determinatie. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Kruin Grijs bij mannetje, bruin bij vrouwtje Kastanjebruin bij volwassen vogels Wang Zonder losse donkere wangvlek Donkere vlek op lichte wang Kijk bij een jonge Ringmus ook naar kruin en nekrand. De wangvlek kan dan veel minder opvallen. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Wang Geen afzonderlijke zwarte wangvlek Zwarte wangvlek op lichte wang Kruin Licht- tot grijzerbruin Duidelijk kastanjebruin Nek Geen gesloten witte nekring Lichte nekring De Ringmus op de foto is niet op uiterlijk als mannetje of vrouwtje te bepalen. Vergelijk de zwarte wangvlek en het kopprofiel. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp044>sp043-320": {
+  "route": "soortkaart Ringmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RingmusPasser montanus",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Huismus Kruin Kastanjebruin bij volwassen vogels Grijs bij mannetje, bruin bij vrouwtje Wang Donkere vlek op lichte wang Zonder losse donkere wangvlek Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Huismus Wang Zwarte wangvlek op lichte wang Geen afzonderlijke zwarte wangvlek Kruin Duidelijk kastanjebruin Licht- tot grijzerbruin Nek Lichte nekring Geen gesloten witte nekring Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Kenmerk Roodbruine kruin en een zwarte vlek op de lichte wang. De man op de foto heeft een grijze kruin en een zwarte bef. Kijk bij een goed zicht op de kop eerst naar de kruin en de wang. Bij de Huismus op de foto ontbreekt een losse wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Wang Kan minder opvallend zijn dan bij adult Geen kenmerkende losse zwarte wangvlek Kruin Bruin; koptekening ontwikkelt zich Overwegend lichtbruin Ondersteuning Let ook op nekring en contactroep Let ook op snavelbasis en oudervogels Een juveniel met weinig contrast is niet uitsluitend op de wangvlek vast te stellen. Dit paar is een hulpmiddel, geen zelfstandig zekere determinatie. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Kruin en wang",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Kruin Kastanjebruin bij volwassen vogels Grijs bij mannetje, bruin bij vrouwtje Wang Donkere vlek op lichte wang Zonder losse donkere wangvlek Kijk bij een jonge Ringmus ook naar kruin en nekrand. De wangvlek kan dan veel minder opvallen. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 3
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Wang Zwarte wangvlek op lichte wang Geen afzonderlijke zwarte wangvlek Kruin Duidelijk kastanjebruin Licht- tot grijzerbruin Nek Lichte nekring Geen gesloten witte nekring De Ringmus op de foto is niet op uiterlijk als mannetje of vrouwtje te bepalen. Vergelijk de zwarte wangvlek en het kopprofiel. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp035-320": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp043-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp054-320": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp043-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp044-390": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\"",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "RingmusPasser montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Ringmus Kruin Grijs bij mannetje, bruin bij vrouwtje Kastanjebruin bij volwassen vogels Wang Zonder losse donkere wangvlek Donkere vlek op lichte wang Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Ringmus Wang Geen afzonderlijke zwarte wangvlek Zwarte wangvlek op lichte wang Kruin Licht- tot grijzerbruin Duidelijk kastanjebruin Nek Geen gesloten witte nekring Lichte nekring Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Kenmerk De man op de foto heeft een grijze kruin en een zwarte bef. Roodbruine kruin en een zwarte vlek op de lichte wang. Kijk bij een goed zicht op de kop eerst naar de kruin en de wang. Bij de Huismus op de foto ontbreekt een losse wangvlek. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Wang Geen kenmerkende losse zwarte wangvlek Kan minder opvallend zijn dan bij adult Kruin Overwegend lichtbruin Bruin; koptekening ontwikkelt zich Ondersteuning Let ook op snavelbasis en oudervogels Let ook op nekring en contactroep Een juveniel met weinig contrast is niet uitsluitend op de wangvlek vast te stellen. Dit paar is een hulpmiddel, geen zelfstandig zekere determinatie. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Kruin Grijs bij mannetje, bruin bij vrouwtje Kastanjebruin bij volwassen vogels Wang Zonder losse donkere wangvlek Donkere vlek op lichte wang Kijk bij een jonge Ringmus ook naar kruin en nekrand. De wangvlek kan dan veel minder opvallen. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Ringmus Wang Geen afzonderlijke zwarte wangvlek Zwarte wangvlek op lichte wang Kruin Licht- tot grijzerbruin Duidelijk kastanjebruin Nek Geen gesloten witte nekring Lichte nekring De Ringmus op de foto is niet op uiterlijk als mannetje of vrouwtje te bepalen. Vergelijk de zwarte wangvlek en het kopprofiel. Vergelijk de kruin en de afzonderlijke wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp044>sp043-390": {
+  "route": "soortkaart Ringmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RingmusPasser montanus",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Huismus Kruin Kastanjebruin bij volwassen vogels Grijs bij mannetje, bruin bij vrouwtje Wang Donkere vlek op lichte wang Zonder losse donkere wangvlek Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Huismus Wang Zwarte wangvlek op lichte wang Geen afzonderlijke zwarte wangvlek Kruin Duidelijk kastanjebruin Licht- tot grijzerbruin Nek Lichte nekring Geen gesloten witte nekring Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Kenmerk Roodbruine kruin en een zwarte vlek op de lichte wang. De man op de foto heeft een grijze kruin en een zwarte bef. Kijk bij een goed zicht op de kop eerst naar de kruin en de wang. Bij de Huismus op de foto ontbreekt een losse wangvlek. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Wang Kan minder opvallend zijn dan bij adult Geen kenmerkende losse zwarte wangvlek Kruin Bruin; koptekening ontwikkelt zich Overwegend lichtbruin Ondersteuning Let ook op nekring en contactroep Let ook op snavelbasis en oudervogels Een juveniel met weinig contrast is niet uitsluitend op de wangvlek vast te stellen. Dit paar is een hulpmiddel, geen zelfstandig zekere determinatie. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Kruin en wang",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Kruin Kastanjebruin bij volwassen vogels Grijs bij mannetje, bruin bij vrouwtje Wang Donkere vlek op lichte wang Zonder losse donkere wangvlek Kijk bij een jonge Ringmus ook naar kruin en nekrand. De wangvlek kan dan veel minder opvallen. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 3
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Huismus Wang Zwarte wangvlek op lichte wang Geen afzonderlijke zwarte wangvlek Kruin Duidelijk kastanjebruin Licht- tot grijzerbruin Nek Lichte nekring Geen gesloten witte nekring De Ringmus op de foto is niet op uiterlijk als mannetje of vrouwtje te bepalen. Vergelijk de zwarte wangvlek en het kopprofiel. Beide zijn bruine mussen. Controleer de wangvlek en kruin, vooral in groepen. Vergelijk de kruin en de afzonderlijke wangvlek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp035-390": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Vink Gevouwen vleugel Lichte vleugelstreep, vaak weinig opvallend Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp043-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Lichte vleugelstreep, vaak weinig opvallend Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp054-390": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp043-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp028"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp028"
+ ],
+ "kennisprofielen_gelijk": true,
+ "kennisprofielen_gewijzigd": [],
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp028_suggesties_voor": [],
+ "sp028_suggesties": [],
+ "velden_gewijzigd": [
+  "guideReview"
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "sp049>sp046-320": {
+  "route": "soortkaart Grote Lijster: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote LijsterTurdus viscivorus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Grote Lijster Turdus viscivorus Geen foto voor mannetje Zanglijster Turdus philomelos Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp049-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\"",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "Grote LijsterTurdus viscivorus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Zanglijster Turdus philomelos Geen foto voor mannetje Grote Lijster Turdus viscivorus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp049>sp046-390": {
+  "route": "soortkaart Grote Lijster: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote LijsterTurdus viscivorus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Grote Lijster Turdus viscivorus Geen foto voor mannetje Zanglijster Turdus philomelos Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp049-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\"",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "Grote LijsterTurdus viscivorus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Zanglijster Turdus philomelos Geen foto voor mannetje Grote Lijster Turdus viscivorus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

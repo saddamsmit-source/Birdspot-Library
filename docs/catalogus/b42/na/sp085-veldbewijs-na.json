@@ -1,0 +1,215 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 55–65 cm Spanwijdte 90–100 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 55–65 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 90–100 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Kwak Nycticorax nycticorax · Black-crowned Night Heron Zomergast Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Kwak — Volwassen vogel aan het water met gedrongen bouw, zwarte kruin, grijze vleugel en rood oog. Meer kenmerken Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Gedrongen reiger met korte hals, stevige snavel en brede vleugels. Leeftijd verandert het uiterlijk sterk. Herkenningskenmerken Lengte ca. 55–65 cm Spanwijdte 90–100 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Zwarte kruin en rug, grijze vleugels, licht gezicht en rood oog. Dunne witte nekveren in prachtkleed. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruine rug met lichte druppelvlekken, gestreepte onderzijde en een gelige snavel. De volwassen vogel is grijs en zwart. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Gedrongen reiger met een korte hals en stevige snavel. Volwassen vogels zijn grijs, zwart en wit; jonge vogels bruin met lichte druppelvlekken. Volwassen vogel met zwarte kruin en rug, grijze vleugels en rood oog. Jonge vogel met lichte druppelvlekken op bruine bovendelen en een donker gevlekte onderzijde. Compacte bouw en relatief korte, stevige snavel. Let op Jonge Kwakken verschillen sterk van volwassen vogels. Gebruik vleugelpatroon en lichaamsbouw samen; een bruine kleur alleen bepaalt de soort niet. Kritische determinatieverschillen 1 Jonge vleugel en bouw Helpt Waar kijken Bekijk rug en vleugel van opzij. Deze soort Bruine vleugel met losse lichte druppelvlekken, compacte bouw. Blauwe Reiger, Purperreiger Jonge Blauwe Reiger is overwegend grijzer; jonge Purperreiger slanker met lichte veerranden. Bruikbaar als Goed zicht op de dekveren; vergelijk vogels van een passende leeftijd. Uitzonderingen Een ingetrokken hals kan ook een grotere reiger compact doen lijken. Maakt sterker Gebruik snavelvorm en koptekening als extra kenmerken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben een vergelijkbaar verenkleed; een veldfoto bewijst het geslacht niet. Leeftijd Onvolwassen vogels kunnen na het juveniele kleed nog een valer, gedeeltelijk bruin patroon houden.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Zwarte kruin en rug, grijze vleugels, licht gezicht en rood oog. Dunne witte nekveren in prachtkleed. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruine rug met lichte druppelvlekken, gestreepte onderzijde en een gelige snavel. De volwassen vogel is grijs en zwart. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Gedrongen reiger met een korte hals en stevige snavel. Volwassen vogels zijn grijs, zwart en wit; jonge vogels bruin met lichte druppelvlekken. Volwassen vogel met zwarte kruin en rug, grijze vleugels en rood oog. Jonge vogel met lichte druppelvlekken op bruine bovendelen en een donker gevlekte onderzijde. Compacte bouw en relatief korte, stevige snavel. Let op Jonge Kwakken verschillen sterk van volwassen vogels. Gebruik vleugelpatroon en lichaamsbouw samen; een bruine kleur alleen bepaalt de soort niet. Kritische determinatieverschillen 1 Jonge vleugel en bouw Helpt Waar kijken Bekijk rug en vleugel van opzij. Deze soort Bruine vleugel met losse lichte druppelvlekken, compacte bouw. Blauwe Reiger, Purperreiger Jonge Blauwe Reiger is overwegend grijzer; jonge Purperreiger slanker met lichte veerranden. Bruikbaar als Goed zicht op de dekveren; vergelijk vogels van een passende leeftijd. Uitzonderingen Een ingetrokken hals kan ook een grotere reiger compact doen lijken. Maakt sterker Gebruik snavelvorm en koptekening als extra kenmerken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben een vergelijkbaar verenkleed; een veldfoto bewijst het geslacht niet. Leeftijd Onvolwassen vogels kunnen na het juveniele kleed nog een valer, gedeeltelijk bruin patroon houden. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend In Nederland spelen ontsnapte of losgelaten vogels en hun nakomelingen een grote rol in de broedpopulatie. Een waarneming bewijst geen wilde herkomst of lokaal broedgeval. Aantal 60–65 broedparen (2025); in de winter 30–50 vogels (2012/13–2014/15). Rode Lijst: ernstig bedreigd. Trend De broedpopulatie neemt sinds 1989 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Het gaat vooral om nakomelingen van losgelaten of ontsnapte vogels, dus niet om groei van alleen wilde vogels.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt veel voedsel in de schemering en nacht en eet uiteenlopende kleine waterdieren. Broeden Nestelt in dichte wilgenbosjes, in Nederland vaak alleen of in een gemengde reigerkolonie. Eén broedsel van meestal 5 eieren. Jongen vliegen na 40–50 dagen. Trek Een deel trekt weg. In april, mei en vooral juli en augustus duiken vogels op buiten de bekende broedgebieden; in de nazomer waarschijnlijk Franse vogels.",
+   "broeden_periode": "April tot in juni",
+   "broeden_tegels": "Eieren Meestal 5 Broedduur 21–22 dagen Vliegvlug na 40–50 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast, enkele tientallen overwinteren Hoe vaak Zeldzaam Broeden Broedt hier Rode Lijst Ernstig bedreigd broedvogels 2016 BROEDEN April tot in juni Eieren Meestal 5 Broedduur 21–22 dagen Vliegvlug na 40–50 dagen Broedsels per jaar 1 Vaak gemengde kolonies bij water. Voedsel Vis, amfibieën en uiteenlopende kleine waterdieren. Gedrag Zoekt vooral in de schemering en nacht voedsel. Vangt prooi stilstaand of wadend met een snelle uitval. Jongen verlaten het nest na ongeveer 20 tot 25 dagen en kunnen dan nog niet vliegen. Trek Europese vogels trekken naar Afrika; vrij vliegende dierentuinvogels bemoeilijken het patroon. KENNISPROFIEL Status en trend In Nederland spelen ontsnapte of losgelaten vogels en hun nakomelingen een grote rol in de broedpopulatie. Een waarneming bewijst geen wilde herkomst of lokaal broedgeval. Aantal 60–65 broedparen (2025); in de winter 30–50 vogels (2012/13–2014/15). Rode Lijst: ernstig bedreigd. Trend De broedpopulatie neemt sinds 1989 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Het gaat vooral om nakomelingen van losgelaten of ontsnapte vogels, dus niet om groei van alleen wilde vogels. Voedsel, broeden en trek Voedsel Zoekt veel voedsel in de schemering en nacht en eet uiteenlopende kleine waterdieren. Broeden Nestelt in dichte wilgenbosjes, in Nederland vaak alleen of in een gemengde reigerkolonie. Eén broedsel van meestal 5 eieren. Jongen vliegen na 40–50 dagen. Trek Een deel trekt weg. In april, mei en vooral juli en augustus duiken vogels op buiten de bekende broedgebieden; in de nazomer waarschijnlijk Franse vogels.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Rietland Rivieren Begroeide oevers bij ondiepe plassen en rivieren. Vrij vliegende dierentuinvogels kunnen het voorkomen vertroebelen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Begroeide oevers bij ondiepe plassen, rivieren en moerassen."
+  },
+  "panel_text": "Kwak Nycticorax nycticorax Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Rietland Rivieren Begroeide oevers bij ondiepe plassen en rivieren. Vrij vliegende dierentuinvogels kunnen het voorkomen vertroebelen. Leefgebied in detail In Nederland Begroeide oevers bij ondiepe plassen, rivieren en moerassen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 55–65 cm Spanwijdte 90–100 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 55–65 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 90–100 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Kwak Nycticorax nycticorax · Black-crowned Night Heron Zomergast Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Kwak — Volwassen vogel aan het water met gedrongen bouw, zwarte kruin, grijze vleugel en rood oog. Meer kenmerken Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Gedrongen reiger met korte hals, stevige snavel en brede vleugels. Leeftijd verandert het uiterlijk sterk. Herkenningskenmerken Lengte ca. 55–65 cm Spanwijdte 90–100 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Zwarte kruin en rug, grijze vleugels, licht gezicht en rood oog. Dunne witte nekveren in prachtkleed. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruine rug met lichte druppelvlekken, gestreepte onderzijde en een gelige snavel. De volwassen vogel is grijs en zwart. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Gedrongen reiger met een korte hals en stevige snavel. Volwassen vogels zijn grijs, zwart en wit; jonge vogels bruin met lichte druppelvlekken. Volwassen vogel met zwarte kruin en rug, grijze vleugels en rood oog. Jonge vogel met lichte druppelvlekken op bruine bovendelen en een donker gevlekte onderzijde. Compacte bouw en relatief korte, stevige snavel. Let op Jonge Kwakken verschillen sterk van volwassen vogels. Gebruik vleugelpatroon en lichaamsbouw samen; een bruine kleur alleen bepaalt de soort niet. Kritische determinatieverschillen 1 Jonge vleugel en bouw Helpt Waar kijken Bekijk rug en vleugel van opzij. Deze soort Bruine vleugel met losse lichte druppelvlekken, compacte bouw. Blauwe Reiger, Purperreiger Jonge Blauwe Reiger is overwegend grijzer; jonge Purperreiger slanker met lichte veerranden. Bruikbaar als Goed zicht op de dekveren; vergelijk vogels van een passende leeftijd. Uitzonderingen Een ingetrokken hals kan ook een grotere reiger compact doen lijken. Maakt sterker Gebruik snavelvorm en koptekening als extra kenmerken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben een vergelijkbaar verenkleed; een veldfoto bewijst het geslacht niet. Leeftijd Onvolwassen vogels kunnen na het juveniele kleed nog een valer, gedeeltelijk bruin patroon houden.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Zwarte kruin en rug, grijze vleugels, licht gezicht en rood oog. Dunne witte nekveren in prachtkleed. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruine rug met lichte druppelvlekken, gestreepte onderzijde en een gelige snavel. De volwassen vogel is grijs en zwart. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Gedrongen reiger met een korte hals en stevige snavel. Volwassen vogels zijn grijs, zwart en wit; jonge vogels bruin met lichte druppelvlekken. Volwassen vogel met zwarte kruin en rug, grijze vleugels en rood oog. Jonge vogel met lichte druppelvlekken op bruine bovendelen en een donker gevlekte onderzijde. Compacte bouw en relatief korte, stevige snavel. Let op Jonge Kwakken verschillen sterk van volwassen vogels. Gebruik vleugelpatroon en lichaamsbouw samen; een bruine kleur alleen bepaalt de soort niet. Kritische determinatieverschillen 1 Jonge vleugel en bouw Helpt Waar kijken Bekijk rug en vleugel van opzij. Deze soort Bruine vleugel met losse lichte druppelvlekken, compacte bouw. Blauwe Reiger, Purperreiger Jonge Blauwe Reiger is overwegend grijzer; jonge Purperreiger slanker met lichte veerranden. Bruikbaar als Goed zicht op de dekveren; vergelijk vogels van een passende leeftijd. Uitzonderingen Een ingetrokken hals kan ook een grotere reiger compact doen lijken. Maakt sterker Gebruik snavelvorm en koptekening als extra kenmerken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben een vergelijkbaar verenkleed; een veldfoto bewijst het geslacht niet. Leeftijd Onvolwassen vogels kunnen na het juveniele kleed nog een valer, gedeeltelijk bruin patroon houden. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend In Nederland spelen ontsnapte of losgelaten vogels en hun nakomelingen een grote rol in de broedpopulatie. Een waarneming bewijst geen wilde herkomst of lokaal broedgeval. Aantal 60–65 broedparen (2025); in de winter 30–50 vogels (2012/13–2014/15). Rode Lijst: ernstig bedreigd. Trend De broedpopulatie neemt sinds 1989 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Het gaat vooral om nakomelingen van losgelaten of ontsnapte vogels, dus niet om groei van alleen wilde vogels.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt veel voedsel in de schemering en nacht en eet uiteenlopende kleine waterdieren. Broeden Nestelt in dichte wilgenbosjes, in Nederland vaak alleen of in een gemengde reigerkolonie. Eén broedsel van meestal 5 eieren. Jongen vliegen na 40–50 dagen. Trek Een deel trekt weg. In april, mei en vooral juli en augustus duiken vogels op buiten de bekende broedgebieden; in de nazomer waarschijnlijk Franse vogels.",
+   "broeden_periode": "April tot in juni",
+   "broeden_tegels": "Eieren Meestal 5 Broedduur 21–22 dagen Vliegvlug na 40–50 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast, enkele tientallen overwinteren Hoe vaak Zeldzaam Broeden Broedt hier Rode Lijst Ernstig bedreigd broedvogels 2016 BROEDEN April tot in juni Eieren Meestal 5 Broedduur 21–22 dagen Vliegvlug na 40–50 dagen Broedsels per jaar 1 Vaak gemengde kolonies bij water. Voedsel Vis, amfibieën en uiteenlopende kleine waterdieren. Gedrag Zoekt vooral in de schemering en nacht voedsel. Vangt prooi stilstaand of wadend met een snelle uitval. Jongen verlaten het nest na ongeveer 20 tot 25 dagen en kunnen dan nog niet vliegen. Trek Europese vogels trekken naar Afrika; vrij vliegende dierentuinvogels bemoeilijken het patroon. KENNISPROFIEL Status en trend In Nederland spelen ontsnapte of losgelaten vogels en hun nakomelingen een grote rol in de broedpopulatie. Een waarneming bewijst geen wilde herkomst of lokaal broedgeval. Aantal 60–65 broedparen (2025); in de winter 30–50 vogels (2012/13–2014/15). Rode Lijst: ernstig bedreigd. Trend De broedpopulatie neemt sinds 1989 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Het gaat vooral om nakomelingen van losgelaten of ontsnapte vogels, dus niet om groei van alleen wilde vogels. Voedsel, broeden en trek Voedsel Zoekt veel voedsel in de schemering en nacht en eet uiteenlopende kleine waterdieren. Broeden Nestelt in dichte wilgenbosjes, in Nederland vaak alleen of in een gemengde reigerkolonie. Eén broedsel van meestal 5 eieren. Jongen vliegen na 40–50 dagen. Trek Een deel trekt weg. In april, mei en vooral juli en augustus duiken vogels op buiten de bekende broedgebieden; in de nazomer waarschijnlijk Franse vogels.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Kwak\" → lijstrij sp085 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Rietland Rivieren Begroeide oevers bij ondiepe plassen en rivieren. Vrij vliegende dierentuinvogels kunnen het voorkomen vertroebelen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Begroeide oevers bij ondiepe plassen, rivieren en moerassen."
+  },
+  "panel_text": "Kwak Nycticorax nycticorax Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Rietland Rivieren Begroeide oevers bij ondiepe plassen en rivieren. Vrij vliegende dierentuinvogels kunnen het voorkomen vertroebelen. Leefgebied in detail In Nederland Begroeide oevers bij ondiepe plassen, rivieren en moerassen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

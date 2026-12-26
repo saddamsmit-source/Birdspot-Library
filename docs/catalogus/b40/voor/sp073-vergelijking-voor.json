@@ -1,0 +1,210 @@
+{
+ "sp073>sp072-320": {
+  "route": "soortkaart Boompieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoompieperAnthus trivialis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boompieper Anthus trivialis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp073-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "BoompieperAnthus trivialis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Boompieper Anthus trivialis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp073>sp072-390": {
+  "route": "soortkaart Boompieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoompieperAnthus trivialis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boompieper Anthus trivialis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp073-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "BoompieperAnthus trivialis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Boompieper Anthus trivialis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

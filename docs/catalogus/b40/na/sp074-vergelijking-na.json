@@ -1,0 +1,228 @@
+{
+ "sp074>sp072-320": {
+  "route": "soortkaart Waterpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterpieperAnthus spinoletta",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterpieper Anthus spinoletta i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp074-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "WaterpieperAnthus spinoletta"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Waterpieper Anthus spinoletta Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp074>sp072-390": {
+  "route": "soortkaart Waterpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterpieperAnthus spinoletta",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterpieper Anthus spinoletta i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp074-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "WaterpieperAnthus spinoletta"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Waterpieper Anthus spinoletta Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

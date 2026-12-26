@@ -1,0 +1,906 @@
+{
+ "sp072>sp073-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "BoompieperAnthus trivialis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Boompieper Anthus trivialis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp073>sp072-320": {
+  "route": "soortkaart Boompieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoompieperAnthus trivialis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boompieper Anthus trivialis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp070-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Veldleeuwerik",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Zangvlucht Kortere zangvlucht met een reeks hoge, aflopende tonen Langdurig, hoog en zeer gevarieerd Vleugel Slanker vliegbeeld met zichtbare vleugelstrepen Relatief brede vleugel en smalle lichte vleugelachterrand Staart Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Witte buitenste staartpennen bij goed zicht Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp072-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Graspieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Zangvlucht Langdurig, hoog en zeer gevarieerd Kortere zangvlucht met een reeks hoge, aflopende tonen Vleugel Relatief brede vleugel en smalle lichte vleugelachterrand Slanker vliegbeeld met zichtbare vleugelstrepen Staart Witte buitenste staartpennen bij goed zicht Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp074-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "WaterpieperAnthus spinoletta"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Waterpieper Anthus spinoletta Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp074>sp072-320": {
+  "route": "soortkaart Waterpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterpieperAnthus spinoletta",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterpieper Anthus spinoletta i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp294-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Oeverpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "OeverpieperAnthus petrosus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Oeverpieper Anthus petrosus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp294>sp072-320": {
+  "route": "soortkaart Oeverpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "OeverpieperAnthus petrosus",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Oeverpieper Anthus petrosus i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp073-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "BoompieperAnthus trivialis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Boompieper Anthus trivialis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Boompieper Flanken Strepen ongeveer even breed als op de borst Strepen duidelijk fijner dan op de borst Achternagel Doorgaans langer Doorgaans korter De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp073>sp072-390": {
+  "route": "soortkaart Boompieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoompieperAnthus trivialis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer Begin bij de flankstreping. Een scherpe zijfoto kan de nagel tonen. Bij twijfel helpt een duidelijke roep of zang. De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boompieper Anthus trivialis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boompieper Graspieper Flanken Strepen duidelijk fijner dan op de borst Strepen ongeveer even breed als op de borst Achternagel Doorgaans korter Doorgaans langer De flankstrepen van Boompieper zijn fijner dan zijn borststrepen. Vergelijk ook de roep. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp070-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Veldleeuwerik",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Zangvlucht Kortere zangvlucht met een reeks hoge, aflopende tonen Langdurig, hoog en zeer gevarieerd Vleugel Slanker vliegbeeld met zichtbare vleugelstrepen Relatief brede vleugel en smalle lichte vleugelachterrand Staart Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Witte buitenste staartpennen bij goed zicht Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp072-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Graspieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Zangvlucht Langdurig, hoog en zeer gevarieerd Kortere zangvlucht met een reeks hoge, aflopende tonen Vleugel Relatief brede vleugel en smalle lichte vleugelachterrand Slanker vliegbeeld met zichtbare vleugelstrepen Staart Witte buitenste staartpennen bij goed zicht Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp074-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "WaterpieperAnthus spinoletta"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Waterpieper Anthus spinoletta Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Waterpieper Wenkbrauw Weinig oogstreep, wel oogring Duidelijke witte wenkbrauwstreep Leefgebied Open grasland, heide, duinen Natte uiterwaarden en oevers, zoet water Seizoen Jaarrond, pieken april en oktober Oktober tot half april Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp074>sp072-390": {
+  "route": "soortkaart Waterpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterpieperAnthus spinoletta",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterpieper Anthus spinoletta i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterpieper Graspieper Wenkbrauw Duidelijke witte wenkbrauwstreep Weinig oogstreep, wel oogring Leefgebied Natte uiterwaarden en oevers, zoet water Open grasland, heide, duinen Seizoen Oktober tot half april Jaarrond, pieken april en oktober Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp294-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Oeverpieper",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "OeverpieperAnthus petrosus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis Geen foto voor portret Oeverpieper Anthus petrosus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Oeverpieper Contrast Lichter, scherp gestreept Donker, weinig contrast Buitenste staartpennen Wit Grijswit Leefgebied Open grasland, heide, duinen Kust: kwelders, pieren, dijken Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp294>sp072-390": {
+  "route": "soortkaart Oeverpieper: knop \"Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp072",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "OeverpieperAnthus petrosus",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Oeverpieper Anthus petrosus i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Oeverpieper Graspieper Contrast Donker, weinig contrast Lichter, scherp gestreept Buitenste staartpennen Grijswit Wit Leefgebied Kust: kwelders, pieren, dijken Open grasland, heide, duinen Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

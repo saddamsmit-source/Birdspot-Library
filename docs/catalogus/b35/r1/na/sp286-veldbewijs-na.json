@@ -1,0 +1,143 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 12–14 cm Spanwijdte 21–24 cm Gewicht 15–25 g Broedperiode mei – jul",
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Paapje Saxicola rubetra · Whinchat Doortrekker Broedvogel VLIEGENVANGERS Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Tapuitachtig vogeltje met brede witte wenkbrauw; zit op paaltjes en stengels. Herkenningskenmerken Lengte 12–14 cm Spanwijdte 21–24 cm Gewicht 15–25 g Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Bruin gestreepte rug; brede witte wenkbrauw; donkere wang; oranje keel en borst; witte staartbasis + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Doffer met beige wenkbrauw + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Gestippeld + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Kort \"tjuu-tek-tek\""
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Bruin gestreepte rug; brede witte wenkbrauw; donkere wang; oranje keel en borst; witte staartbasis + Eigen foto · Mannetje Vrouwtje Doffer met beige wenkbrauw + Eigen foto · Vrouwtje Juveniel Gestippeld + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Kort \"tjuu-tek-tek\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 5–6 Broedduur 12–14 dagen Jongen in nest 12–14 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Doortrekker ook zomergast Hoe vaak Schaars Broeden Broedt hier Rode Lijst Bedreigd broedvogels 2016 BROEDEN mei–jul Eieren 5–6 Broedduur 12–14 dagen Jongen in nest 12–14 dagen Broedsels per jaar 1 Komnest verstopt in een graspol Voedsel Insecten en spinnen Gedrag Zit op een hoge stengel of paaltje in bloemrijk grasland Trek Doortrekker (apr–mei, aug–sep); bijna verdwenen als broedvogel",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Polder Heide Boerenland Doortrekker; kleine broedpopulatie in Drenthe en Friesland in bloemrijke graslanden; Rode Lijst bedreigd"
+  },
+  "panel_text": "Paapje Saxicola rubetra Doortrekker Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Polder Heide Boerenland Doortrekker; kleine broedpopulatie in Drenthe en Friesland in bloemrijke graslanden; Rode Lijst bedreigd Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 12–14 cm Spanwijdte 21–24 cm Gewicht 15–25 g Broedperiode mei – jul",
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Paapje Saxicola rubetra · Whinchat Doortrekker Broedvogel VLIEGENVANGERS Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Tapuitachtig vogeltje met brede witte wenkbrauw; zit op paaltjes en stengels. Herkenningskenmerken Lengte 12–14 cm Spanwijdte 21–24 cm Gewicht 15–25 g Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Bruin gestreepte rug; brede witte wenkbrauw; donkere wang; oranje keel en borst; witte staartbasis + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Doffer met beige wenkbrauw + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Gestippeld + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Kort \"tjuu-tek-tek\""
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Bruin gestreepte rug; brede witte wenkbrauw; donkere wang; oranje keel en borst; witte staartbasis + Eigen foto · Mannetje Vrouwtje Doffer met beige wenkbrauw + Eigen foto · Vrouwtje Juveniel Gestippeld + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Kort \"tjuu-tek-tek\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 5–6 Broedduur 12–14 dagen Jongen in nest 12–14 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Doortrekker ook zomergast Hoe vaak Schaars Broeden Broedt hier Rode Lijst Bedreigd broedvogels 2016 BROEDEN mei–jul Eieren 5–6 Broedduur 12–14 dagen Jongen in nest 12–14 dagen Broedsels per jaar 1 Komnest verstopt in een graspol Voedsel Insecten en spinnen Gedrag Zit op een hoge stengel of paaltje in bloemrijk grasland Trek Doortrekker (apr–mei, aug–sep); bijna verdwenen als broedvogel",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Paapje\" → lijstrij sp286 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Polder Heide Boerenland Doortrekker; kleine broedpopulatie in Drenthe en Friesland in bloemrijke graslanden; Rode Lijst bedreigd"
+  },
+  "panel_text": "Paapje Saxicola rubetra Doortrekker Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Polder Heide Boerenland Doortrekker; kleine broedpopulatie in Drenthe en Friesland in bloemrijke graslanden; Rode Lijst bedreigd Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

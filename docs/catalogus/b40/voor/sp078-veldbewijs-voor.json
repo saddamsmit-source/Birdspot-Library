@@ -1,0 +1,222 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 35–45 cm Spanwijdte 70–80 cm Broedperiode maa – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 35–45 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 70–80 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – jul",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Meerkoet Fulica atra · Common Coot Standvogel Broedvogel 1 / 4 RALLEN Portret Juveniel In vlucht Donsjong Portret Meerkoet — Zwemmende meerkoet met donker verenkleed, witte snavel en witte bles. Meer kenmerken Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid Zang en roep Nachtelijke vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Roetgrijze watervogel met zwarte kop, witte snavel en wit voorhoofdsschild. Een rode iris bij volwassen vogels. Herkenningskenmerken Lengte ca. 35–45 cm Spanwijdte 70–80 cm Broedperiode maa – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Witte snavel en bles contrasteren met het donkere lichaam. Het kleed geeft geen zekere geslachtsbepaling. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Oudere jongen hebben een grijsbruin kleed, lichte wangen en keel en een klein voorhoofdsschild. Het rood-oranje donsjong staat bij Overige herkenningsfoto’s. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Donsjong · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Roetgrijze watervogel met een zwarte kop en bij volwassen vogels een witte snavel en wit voorhoofdsschild. Volwassen vogels hebben een witte snavel en wit voorhoofdsschild. Zwarte kop, roetgrijs lichaam en bij volwassen vogels een rode iris. Oudere jongen zijn grijsbruin met lichte delen aan de kop en een klein grijs voorhoofdsschild. Let op De vergelijking op snavel- en schildkleur geldt voor volwassen vogels. Jonge Meerkoeten en Waterhoentjes zijn minder uitgesproken gekleurd. Kritische determinatieverschillen 1 Snavel en voorhoofdsschild Helpt Waar kijken Van voren of opzij bij een volwassen vogel Deze soort Witte snavel en wit voorhoofdsschild, met een donker lichaam. Waterhoen Waterhoen heeft een rode snavel met een gele punt, een rood voorhoofdsschild en witte flanktekening. Bruikbaar als Bekijk de snavel en het voorhoofd in voldoende licht. Uitzonderingen Bij een juveniele Meerkoet is het schild klein en grijs. Ook jonge Waterhoentjes missen de volwassen snavelkleur. Maakt sterker Kijk bij Waterhoen ook naar de witte flanktekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong op de juvenielenfoto toont lichte wangen en keel en een klein voorhoofdsschild. Later worden snavel en schild wit. Geslacht De geslachten hebben gelijk verenkleed. De grootte van het voorhoofdsschild overlapt.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Nachtelijke vluchtroep Nachtelijke vluchtroep · Finland i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Witte snavel en bles contrasteren met het donkere lichaam. Het kleed geeft geen zekere geslachtsbepaling. Portret · Naar foto + Eigen foto · Volwassen Juveniel Oudere jongen hebben een grijsbruin kleed, lichte wangen en keel en een klein voorhoofdsschild. Het rood-oranje donsjong staat bij Overige herkenningsfoto’s. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Donsjong · Naar foto Meer kenmerken Roetgrijze watervogel met een zwarte kop en bij volwassen vogels een witte snavel en wit voorhoofdsschild. Volwassen vogels hebben een witte snavel en wit voorhoofdsschild. Zwarte kop, roetgrijs lichaam en bij volwassen vogels een rode iris. Oudere jongen zijn grijsbruin met lichte delen aan de kop en een klein grijs voorhoofdsschild. Let op De vergelijking op snavel- en schildkleur geldt voor volwassen vogels. Jonge Meerkoeten en Waterhoentjes zijn minder uitgesproken gekleurd. Kritische determinatieverschillen 1 Snavel en voorhoofdsschild Helpt Waar kijken Van voren of opzij bij een volwassen vogel Deze soort Witte snavel en wit voorhoofdsschild, met een donker lichaam. Waterhoen Waterhoen heeft een rode snavel met een gele punt, een rood voorhoofdsschild en witte flanktekening. Bruikbaar als Bekijk de snavel en het voorhoofd in voldoende licht. Uitzonderingen Bij een juveniele Meerkoet is het schild klein en grijs. Ook jonge Waterhoentjes missen de volwassen snavelkleur. Maakt sterker Kijk bij Waterhoen ook naar de witte flanktekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong op de juvenielenfoto toont lichte wangen en keel en een klein voorhoofdsschild. Later worden snavel en schild wit. Geslacht De geslachten hebben gelijk verenkleed. De grootte van het voorhoofdsschild overlapt. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Nachtelijke vluchtroep Nachtelijke vluchtroep · Finland i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig als broedvogel en wintergast. Ook Meerkoeten uit noordoostelijke streken overwinteren in Nederland. Trend De Nederlandse broedpopulatie nam in de laatste twaalf jaar toe; vanaf 1990 is geen significante verandering vastgesteld. Bij getelde watervogels is over de laatste twaalf jaar geen significante verandering vastgesteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet vooral waterplanten en ook gras en kleine waterdieren. Duikt geregeld om voedsel te zoeken.",
+   "broeden_periode": "mrt–jul",
+   "broeden_tegels": "Eieren Meestal 5–10 Broedduur 21–25 dagen Vliegvlug na Ongeveer 56 dagen Broedsels per jaar Meestal 1; soms 2; vervangende legsels mogelijk"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–jul Eieren Meestal 5–10 Broedduur 21–25 dagen Vliegvlug na Ongeveer 56 dagen Broedsels per jaar Meestal 1; soms 2; vervangende legsels mogelijk Platform van planten aan of op het water. Voedsel Waterplanten, gras en kleine waterdieren. Gedrag Duikt met een sprongetje; verdedigt broedterritorium fel. Trek Veel Nederlandse vogels blijven; winteraanvulling uit noordoostelijk Europa. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig als broedvogel en wintergast. Ook Meerkoeten uit noordoostelijke streken overwinteren in Nederland. Trend De Nederlandse broedpopulatie nam in de laatste twaalf jaar toe; vanaf 1990 is geen significante verandering vastgesteld. Bij getelde watervogels is over de laatste twaalf jaar geen significante verandering vastgesteld. Voedsel, broeden en trek Voedsel Eet vooral waterplanten en ook gras en kleine waterdieren. Duikt geregeld om voedsel te zoeken.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Stad en dorp Zoet water met oeverplanten, van parken tot grote meren. In de winter ook groepen op aangrenzend grasland. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Zoet water, vaak met oevervegetatie. In de winter ook in groepen op grasland in de omgeving van water."
+  },
+  "panel_text": "Meerkoet Fulica atra Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Stad en dorp Zoet water met oeverplanten, van parken tot grote meren. In de winter ook groepen op aangrenzend grasland. Leefgebied in detail In Nederland Zoet water, vaak met oevervegetatie. In de winter ook in groepen op grasland in de omgeving van water. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 35–45 cm Spanwijdte 70–80 cm Broedperiode maa – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 35–45 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 70–80 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – jul",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Meerkoet Fulica atra · Common Coot Standvogel Broedvogel 1 / 4 RALLEN Portret Juveniel In vlucht Donsjong Portret Meerkoet — Zwemmende meerkoet met donker verenkleed, witte snavel en witte bles. Meer kenmerken Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid Zang en roep Nachtelijke vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Roetgrijze watervogel met zwarte kop, witte snavel en wit voorhoofdsschild. Een rode iris bij volwassen vogels. Herkenningskenmerken Lengte ca. 35–45 cm Spanwijdte 70–80 cm Broedperiode maa – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture",
+    "IMG"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Witte snavel en bles contrasteren met het donkere lichaam. Het kleed geeft geen zekere geslachtsbepaling. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Oudere jongen hebben een grijsbruin kleed, lichte wangen en keel en een klein voorhoofdsschild. Het rood-oranje donsjong staat bij Overige herkenningsfoto’s. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Donsjong · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Roetgrijze watervogel met een zwarte kop en bij volwassen vogels een witte snavel en wit voorhoofdsschild. Volwassen vogels hebben een witte snavel en wit voorhoofdsschild. Zwarte kop, roetgrijs lichaam en bij volwassen vogels een rode iris. Oudere jongen zijn grijsbruin met lichte delen aan de kop en een klein grijs voorhoofdsschild. Let op De vergelijking op snavel- en schildkleur geldt voor volwassen vogels. Jonge Meerkoeten en Waterhoentjes zijn minder uitgesproken gekleurd. Kritische determinatieverschillen 1 Snavel en voorhoofdsschild Helpt Waar kijken Van voren of opzij bij een volwassen vogel Deze soort Witte snavel en wit voorhoofdsschild, met een donker lichaam. Waterhoen Waterhoen heeft een rode snavel met een gele punt, een rood voorhoofdsschild en witte flanktekening. Bruikbaar als Bekijk de snavel en het voorhoofd in voldoende licht. Uitzonderingen Bij een juveniele Meerkoet is het schild klein en grijs. Ook jonge Waterhoentjes missen de volwassen snavelkleur. Maakt sterker Kijk bij Waterhoen ook naar de witte flanktekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong op de juvenielenfoto toont lichte wangen en keel en een klein voorhoofdsschild. Later worden snavel en schild wit. Geslacht De geslachten hebben gelijk verenkleed. De grootte van het voorhoofdsschild overlapt.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Nachtelijke vluchtroep Nachtelijke vluchtroep · Finland i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Witte snavel en bles contrasteren met het donkere lichaam. Het kleed geeft geen zekere geslachtsbepaling. Portret · Naar foto + Eigen foto · Volwassen Juveniel Oudere jongen hebben een grijsbruin kleed, lichte wangen en keel en een klein voorhoofdsschild. Het rood-oranje donsjong staat bij Overige herkenningsfoto’s. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Donsjong · Naar foto Meer kenmerken Roetgrijze watervogel met een zwarte kop en bij volwassen vogels een witte snavel en wit voorhoofdsschild. Volwassen vogels hebben een witte snavel en wit voorhoofdsschild. Zwarte kop, roetgrijs lichaam en bij volwassen vogels een rode iris. Oudere jongen zijn grijsbruin met lichte delen aan de kop en een klein grijs voorhoofdsschild. Let op De vergelijking op snavel- en schildkleur geldt voor volwassen vogels. Jonge Meerkoeten en Waterhoentjes zijn minder uitgesproken gekleurd. Kritische determinatieverschillen 1 Snavel en voorhoofdsschild Helpt Waar kijken Van voren of opzij bij een volwassen vogel Deze soort Witte snavel en wit voorhoofdsschild, met een donker lichaam. Waterhoen Waterhoen heeft een rode snavel met een gele punt, een rood voorhoofdsschild en witte flanktekening. Bruikbaar als Bekijk de snavel en het voorhoofd in voldoende licht. Uitzonderingen Bij een juveniele Meerkoet is het schild klein en grijs. Ook jonge Waterhoentjes missen de volwassen snavelkleur. Maakt sterker Kijk bij Waterhoen ook naar de witte flanktekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong op de juvenielenfoto toont lichte wangen en keel en een klein voorhoofdsschild. Later worden snavel en schild wit. Geslacht De geslachten hebben gelijk verenkleed. De grootte van het voorhoofdsschild overlapt. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Nachtelijke vluchtroep Nachtelijke vluchtroep · Finland i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig als broedvogel en wintergast. Ook Meerkoeten uit noordoostelijke streken overwinteren in Nederland. Trend De Nederlandse broedpopulatie nam in de laatste twaalf jaar toe; vanaf 1990 is geen significante verandering vastgesteld. Bij getelde watervogels is over de laatste twaalf jaar geen significante verandering vastgesteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet vooral waterplanten en ook gras en kleine waterdieren. Duikt geregeld om voedsel te zoeken.",
+   "broeden_periode": "mrt–jul",
+   "broeden_tegels": "Eieren Meestal 5–10 Broedduur 21–25 dagen Vliegvlug na Ongeveer 56 dagen Broedsels per jaar Meestal 1; soms 2; vervangende legsels mogelijk"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–jul Eieren Meestal 5–10 Broedduur 21–25 dagen Vliegvlug na Ongeveer 56 dagen Broedsels per jaar Meestal 1; soms 2; vervangende legsels mogelijk Platform van planten aan of op het water. Voedsel Waterplanten, gras en kleine waterdieren. Gedrag Duikt met een sprongetje; verdedigt broedterritorium fel. Trek Veel Nederlandse vogels blijven; winteraanvulling uit noordoostelijk Europa. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig als broedvogel en wintergast. Ook Meerkoeten uit noordoostelijke streken overwinteren in Nederland. Trend De Nederlandse broedpopulatie nam in de laatste twaalf jaar toe; vanaf 1990 is geen significante verandering vastgesteld. Bij getelde watervogels is over de laatste twaalf jaar geen significante verandering vastgesteld. Voedsel, broeden en trek Voedsel Eet vooral waterplanten en ook gras en kleine waterdieren. Duikt geregeld om voedsel te zoeken.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Meerkoet\" → lijstrij sp078 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Stad en dorp Zoet water met oeverplanten, van parken tot grote meren. In de winter ook groepen op aangrenzend grasland. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Zoet water, vaak met oevervegetatie. In de winter ook in groepen op grasland in de omgeving van water."
+  },
+  "panel_text": "Meerkoet Fulica atra Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Stad en dorp Zoet water met oeverplanten, van parken tot grote meren. In de winter ook groepen op aangrenzend grasland. Leefgebied in detail In Nederland Zoet water, vaak met oevervegetatie. In de winter ook in groepen op grasland in de omgeving van water. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

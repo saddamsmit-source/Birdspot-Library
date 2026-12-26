@@ -1,0 +1,186 @@
+{
+ "sp051>sp178-320": {
+  "route": "soortkaart Zwarte Roodstaart: knop \"Foto ontbreekt Vergelijk met Gekraagde Roodstaart Foto’s\"",
+  "eerste_suggestie_id": "sp178",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gekraagde Roodstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte RoodstaartPhoenicurus ochruros",
+   "Gekraagde RoodstaartPhoenicurus phoenicurus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Onderzijde Doorgaans koeler en meer egaal grijsbruin Vaak warm lichtbeige Bovendelen Vrij egaal koel grijsbruin Warm grijsbruin met licht gezicht Staart Ook roestrood; op zichzelf niet diagnostisch Roestrood; op zichzelf niet diagnostisch Vrouwtjes kunnen sterk op elkaar lijken. Vergelijk warme of koele onderzijde in egaal licht en controleer ook roep en omgeving; de staartkleur alleen beslist niet. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje i Zwarte Roodstaart Phoenicurus ochruros i Gekraagde Roodstaart Phoenicurus phoenicurus Wijzig soort Open soortkaart Snel verschil Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp178>sp051-320": {
+  "route": "soortkaart Gekraagde Roodstaart: knop \"Foto ontbreekt Vergelijk met Zwarte Roodstaart Foto’s\"",
+  "eerste_suggestie_id": "sp051",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Roodstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Gekraagde RoodstaartPhoenicurus phoenicurus",
+   "Zwarte RoodstaartPhoenicurus ochruros"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Onderzijde Vaak warm lichtbeige Doorgaans koeler en meer egaal grijsbruin Bovendelen Warm grijsbruin met licht gezicht Vrij egaal koel grijsbruin Staart Roestrood; op zichzelf niet diagnostisch Ook roestrood; op zichzelf niet diagnostisch Vrouwtjes kunnen sterk op elkaar lijken. Vergelijk warme of koele onderzijde in egaal licht en controleer ook roep en omgeving; de staartkleur alleen beslist niet. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje i Gekraagde Roodstaart Phoenicurus phoenicurus i Zwarte Roodstaart Phoenicurus ochruros Wijzig soort Open soortkaart Snel verschil Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp051>sp178-390": {
+  "route": "soortkaart Zwarte Roodstaart: knop \"Foto ontbreekt Vergelijk met Gekraagde Roodstaart Foto’s\"",
+  "eerste_suggestie_id": "sp178",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gekraagde Roodstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte RoodstaartPhoenicurus ochruros",
+   "Gekraagde RoodstaartPhoenicurus phoenicurus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Onderzijde Doorgaans koeler en meer egaal grijsbruin Vaak warm lichtbeige Bovendelen Vrij egaal koel grijsbruin Warm grijsbruin met licht gezicht Staart Ook roestrood; op zichzelf niet diagnostisch Roestrood; op zichzelf niet diagnostisch Vrouwtjes kunnen sterk op elkaar lijken. Vergelijk warme of koele onderzijde in egaal licht en controleer ook roep en omgeving; de staartkleur alleen beslist niet. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje i Zwarte Roodstaart Phoenicurus ochruros i Gekraagde Roodstaart Phoenicurus phoenicurus Wijzig soort Open soortkaart Snel verschil Kenmerk Zwarte Roodstaart Gekraagde Roodstaart Borst Donkergrijs tot zwart Oranjerood Kop Donker, geen helder wit voorhoofd Wit voorhoofd boven zwart gezicht Vleugel Vaak een lichte vleugelvlek Geen vergelijkbare witte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp178>sp051-390": {
+  "route": "soortkaart Gekraagde Roodstaart: knop \"Foto ontbreekt Vergelijk met Zwarte Roodstaart Foto’s\"",
+  "eerste_suggestie_id": "sp051",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Roodstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Gekraagde RoodstaartPhoenicurus phoenicurus",
+   "Zwarte RoodstaartPhoenicurus ochruros"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Onderzijde Vaak warm lichtbeige Doorgaans koeler en meer egaal grijsbruin Bovendelen Warm grijsbruin met licht gezicht Vrij egaal koel grijsbruin Staart Roestrood; op zichzelf niet diagnostisch Ook roestrood; op zichzelf niet diagnostisch Vrouwtjes kunnen sterk op elkaar lijken. Vergelijk warme of koele onderzijde in egaal licht en controleer ook roep en omgeving; de staartkleur alleen beslist niet. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje i Gekraagde Roodstaart Phoenicurus phoenicurus i Zwarte Roodstaart Phoenicurus ochruros Wijzig soort Open soortkaart Snel verschil Kenmerk Gekraagde Roodstaart Zwarte Roodstaart Borst Oranjerood Donkergrijs tot zwart Kop Wit voorhoofd boven zwart gezicht Donker, geen helder wit voorhoofd Vleugel Geen vergelijkbare witte vleugelvlek Vaak een lichte vleugelvlek Beoordeel beide volwassen mannetjes op een duidelijke rustfoto. In overgangskleed of bij jonge vogels werkt dit kleurverschil niet altijd; laat dan leeftijd en geslacht open. Beide hebben een roodachtige staart. Bekijk vooral kop en onderzijde en luister bij twijfel. Bij bruine vogels helpt vooral de tint van de onderzijde samen met andere kenmerken.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

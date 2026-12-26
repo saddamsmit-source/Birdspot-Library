@@ -1,0 +1,94 @@
+{
+ "categorieen_voor": [
+  "standvogel",
+  "trekvogel",
+  "zomergast",
+  "wintergast",
+  "schaarsegast",
+  "dwaalgast",
+  "exoot",
+  "ontsnapt",
+  "historisch"
+ ],
+ "categorieen_na": [
+  "standvogel",
+  "trekvogel",
+  "zomergast",
+  "wintergast",
+  "schaarsegast",
+  "dwaalgast",
+  "exoot",
+  "ontsnapt",
+  "historisch"
+ ],
+ "per_categorie": {
+  "standvogel": {
+   "voor": 106,
+   "na": 106,
+   "gelijk": true
+  },
+  "trekvogel": {
+   "voor": 80,
+   "na": 80,
+   "gelijk": true
+  },
+  "zomergast": {
+   "voor": 76,
+   "na": 76,
+   "gelijk": true
+  },
+  "wintergast": {
+   "voor": 124,
+   "na": 124,
+   "gelijk": true
+  },
+  "schaarsegast": {
+   "voor": 44,
+   "na": 44,
+   "gelijk": true
+  },
+  "dwaalgast": {
+   "voor": 244,
+   "na": 244,
+   "gelijk": true
+  },
+  "exoot": {
+   "voor": 18,
+   "na": 18,
+   "gelijk": true
+  },
+  "ontsnapt": {
+   "voor": 33,
+   "na": 33,
+   "gelijk": true
+  },
+  "historisch": {
+   "voor": 2,
+   "na": 2,
+   "gelijk": true
+  }
+ },
+ "sp046": {
+  "voor": {
+   "category": "standvogel",
+   "statusExtra": "trekvogel",
+   "statusAlso": null,
+   "months": "jan-dec",
+   "breeding": "ja",
+   "frequency": "algemeen",
+   "status": "Standvogel, ook doortrekker · jaarrond",
+   "statusLabel": null
+  },
+  "na": {
+   "category": "standvogel",
+   "statusExtra": "trekvogel",
+   "statusAlso": null,
+   "months": "jan-dec",
+   "breeding": "ja",
+   "frequency": "algemeen",
+   "status": "Deels trekvogel, ook doortrekker · jaarrond",
+   "statusLabel": "Deels trekvogel, ook doortrekker"
+  }
+ },
+ "alle_filteruitkomsten_gelijk": true
+}

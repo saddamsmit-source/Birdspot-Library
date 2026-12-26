@@ -1,0 +1,127 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp049",
+  "sp050",
+  "sp051",
+  "sp052",
+  "sp053"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp049",
+  "sp050",
+  "sp051",
+  "sp052",
+  "sp053"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp050",
+  "sp049",
+  "sp051",
+  "sp053"
+ ],
+ "profielvelden_per_soort": {
+  "sp050": [
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp049": [
+   "detail",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp051": [
+   "detail",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp053": [
+   "detail",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_ROODBORST",
+  "VB_GROTE_LIJSTER",
+  "BZH_GROTE_LIJSTER",
+  "SOV_GROTE_LIJSTER",
+  "VB_ZWARTE_ROODSTAART",
+  "BZH_ZWARTE_ROODSTAART",
+  "SOV_ZWARTE_ROODSTAART",
+  "VB_ROODBORSTTAPUIT",
+  "BZH_ROODBORSTTAPUIT",
+  "SOV_ROODBORSTTAPUIT",
+  "SOV_ROODBORST"
+ ],
+ "velden_per_soort": {
+  "sp049": [
+   "distribution"
+  ],
+  "sp050": [
+   "distribution"
+  ],
+  "sp051": [
+   "fieldmarks",
+   "plumage.juv",
+   "distribution"
+  ],
+  "sp052": [
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "distribution"
+  ],
+  "sp053": [
+   "fieldmarks",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "distribution"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "zip": "schermbewijs-b42-voor.zip",
+  "testzip": null,
+  "bestanden": 124,
+  "uitgepakt_en_vergeleken": 124,
+  "afwijkend": [],
+  "bytes": 25184615
+ },
+ {
+  "zip": "schermbewijs-b42-na.zip",
+  "testzip": null,
+  "bestanden": 124,
+  "uitgepakt_en_vergeleken": 124,
+  "afwijkend": [],
+  "bytes": 25750339
+ }
+]

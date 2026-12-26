@@ -1,0 +1,890 @@
+{
+ "sp046>sp045-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Merel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp045>sp046-320": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp049-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\"",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "Grote LijsterTurdus viscivorus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp049>sp046-320": {
+  "route": "soortkaart Grote Lijster: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote LijsterTurdus viscivorus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp047-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kenmerk Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Vrij egaal warmbruin Grijsbruin, minder uitgesproken dan adult Bovendelen Lichte vlekjes op bruine veren Valere tint en minder contrasterende kop/rug Gehele bouw Doorgaans kleiner en compacter Doorgaans groter en forser Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp047>sp046-320": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zanglijster",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": [
+   "sp046",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kenmerk Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijsbruin, minder uitgesproken dan adult Vrij egaal warmbruin Bovendelen Valere tint en minder contrasterende kop/rug Lichte vlekjes op bruine veren Gehele bouw Doorgaans groter en forser Doorgaans kleiner en compacter Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp048-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Koperwiek",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KoperwiekTurdus iliacus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp048>sp046-320": {
+  "route": "soortkaart Koperwiek: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KoperwiekTurdus iliacus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp045-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Merel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp045>sp046-390": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp049-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\"",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "Grote LijsterTurdus viscivorus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Bovendelen Warmbruine rug met lichte vlekjes Lichter getekend op rug en vleugeldekveren Borst Donkere vlekken, vaak pijlpuntiger Donkere vlekken op relatief bleke grond Bouw Doorgaans compacter Doorgaans groter en forser Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Grote Lijster Borstvlekken Vaak pijlpuntig Doorgaans ronder Bovendelen Warmbruin Bleker en grijzer Ondervleugeldekveren Warmbeige Wit Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp049>sp046-390": {
+  "route": "soortkaart Grote Lijster: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote LijsterTurdus viscivorus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Bovendelen Lichter getekend op rug en vleugeldekveren Warmbruine rug met lichte vlekjes Borst Donkere vlekken op relatief bleke grond Donkere vlekken, vaak pijlpuntiger Bouw Doorgaans groter en forser Doorgaans compacter Een enkele vlek is bij jonge lijsters niet beslissend. Vergelijk de complete vogel en wees voorzichtig met leeftijds- en soortlabels als de kenmerken niet goed zichtbaar zijn. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Lijster Zanglijster Borstvlekken Doorgaans ronder Vaak pijlpuntig Bovendelen Bleker en grijzer Warmbruin Ondervleugeldekveren Wit Warmbeige Bekijk meerdere borstvlekken en het postuur. De ondervleugel is vooral bruikbaar in daglicht zonder sterk tegenlicht. Een gevlekte lijster is vaak lastig op afstand. Kijk naar de vlekvorm, het postuur en zo mogelijk de ondervleugel. Vergelijk vorm van de borstvlekken, rugkleur en ondervleugel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp047-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kenmerk Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Vrij egaal warmbruin Grijsbruin, minder uitgesproken dan adult Bovendelen Lichte vlekjes op bruine veren Valere tint en minder contrasterende kop/rug Gehele bouw Doorgaans kleiner en compacter Doorgaans groter en forser Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp047>sp046-390": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zanglijster",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": [
+   "sp046",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kenmerk Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijsbruin, minder uitgesproken dan adult Vrij egaal warmbruin Bovendelen Valere tint en minder contrasterende kop/rug Lichte vlekjes op bruine veren Gehele bouw Doorgaans groter en forser Doorgaans kleiner en compacter Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp048-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Koperwiek",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KoperwiekTurdus iliacus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Koperwiek Kop Geen opvallend lichte oog- en mondstrepen Brede roomwitte wenkbrauw- en lichte mondstreep Flanken Geen koperrode flankvlek Koperrood, ook in rust vaak zichtbaar Borst Lichte onderzijde met pijlpuntige vlekken Witachtig met sterke donkere streping Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp048>sp046-390": {
+  "route": "soortkaart Koperwiek: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KoperwiekTurdus iliacus",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koperwiek Zanglijster Kop Brede roomwitte wenkbrauw- en lichte mondstreep Geen opvallend lichte oog- en mondstrepen Flanken Koperrood, ook in rust vaak zichtbaar Geen koperrode flankvlek Borst Witachtig met sterke donkere streping Lichte onderzijde met pijlpuntige vlekken Gebruik een scherpe zijfoto van kop én flank; de koperrode ondervleugel is geen vereiste voor determinatie in rust. Let op de wenkbrauw, flankkleur en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

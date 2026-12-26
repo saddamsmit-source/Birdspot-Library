@@ -1,0 +1,210 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 8,5–9,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 8,5–9,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Goudhaantje Regulus regulus · Goldcrest Standvogel Broedvogel 1 / 4 GOUDHAANTJES Portret Juveniel Volwassen In vlucht Portret Goudhaantje — Vogel op een tak met korstmos. Gele kruinstreep met zwarte randen, licht oogveld en lichte vleugelstrepen. Meer kenmerken Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D Zang en roep Roep Positie in opname 3D bekijken Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Piepklein en mosgroen, met twee lichte vleugelstrepen. Groot donker oog in een vrij egaal bleek gezicht; de gele kruinstreep heeft zwarte randen. Vaak eerst opgemerkt door de zeer hoge roep. Herkenningskenmerken Lengte 8,5–9,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Volwassen Vrouwtje Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Geel met oranje in het midden van de kruin. Dat oranje kan onder gele veertoppen verborgen blijven: een ogenschijnlijk gele kruin bewijst dus geen vrouwtje. + Eigen foto · Mannetje",
+   "adult": "Volwassen Volwassen · Naar foto",
+   "adult_f": "Vrouwtje Gele kruinstreep, met zwarte zijranden. Het rustige gezicht zonder brede witte wenkbrauw onderscheidt de soort van Vuurgoudhaan. + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Aanvankelijk ontbreekt de opvallende gekleurde kruinstreep; let ook op het kleine formaat, de lichte vleugelstrepen en het eenvoudige gezicht. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht Voorlopige foto: bewegingsonscherpte beperkt de herkenningsdetails. De opname toont de Oost-Aziatische ondersoort japonensis. In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Portret · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Piepkleine vogel met een olijfgroene rug, lichte vleugelstrepen en een vrij egaal gezicht waarin het donkere oog opvalt. Donker oog in een rustig getekend gezicht. Twee lichte vleugelstrepen. Volwassen vogels hebben een gele kruinstreep met donkere randen. Bij mannetjes zit vaak oranje in het midden. Let op Oranje kruinveren kunnen onder gele veren schuilgaan. Een ogenschijnlijk gele kruin is daarom onvoldoende om een foto als vrouwtje te labelen. Kritische determinatieverschillen 1 Wenkbrauw en oogstreep Helpt Waar kijken Kop in zijaanzicht Deze soort Vrij egaal gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Vuurgoudhaan heeft een duidelijk witte wenkbrauw en donkere oogstreep. Bruikbaar als Scherp zijaanzicht met goed zicht op de oogstreek. Uitzonderingen Een slecht belichte of deels bedekte kop kan het patroon verbergen. Maakt sterker Bekijk gezicht en kruin samen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een jong Goudhaantje mist aanvankelijk de opvallende gekleurde kruinstreep. Geslacht De fotograaf benoemt het vrouwtje op de afzonderlijke kleedfoto. Op de hoofdfoto blijft het geslacht open, omdat een mannetje het oranje in de kruin kan verbergen. Vluchtkenmerken De huidige vluchtfoto toont de Oost-Aziatische ondersoort japonensis en is voorlopig.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Geel met oranje in het midden van de kruin. Dat oranje kan onder gele veertoppen verborgen blijven: een ogenschijnlijk gele kruin bewijst dus geen vrouwtje. + Eigen foto · Mannetje Volwassen Volwassen · Naar foto Vrouwtje Gele kruinstreep, met zwarte zijranden. Het rustige gezicht zonder brede witte wenkbrauw onderscheidt de soort van Vuurgoudhaan. + Eigen foto · Vrouwtje Juveniel Aanvankelijk ontbreekt de opvallende gekleurde kruinstreep; let ook op het kleine formaat, de lichte vleugelstrepen en het eenvoudige gezicht. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht Voorlopige foto: bewegingsonscherpte beperkt de herkenningsdetails. De opname toont de Oost-Aziatische ondersoort japonensis. In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Portret · Naar foto Meer kenmerken Piepkleine vogel met een olijfgroene rug, lichte vleugelstrepen en een vrij egaal gezicht waarin het donkere oog opvalt. Donker oog in een rustig getekend gezicht. Twee lichte vleugelstrepen. Volwassen vogels hebben een gele kruinstreep met donkere randen. Bij mannetjes zit vaak oranje in het midden. Let op Oranje kruinveren kunnen onder gele veren schuilgaan. Een ogenschijnlijk gele kruin is daarom onvoldoende om een foto als vrouwtje te labelen. Kritische determinatieverschillen 1 Wenkbrauw en oogstreep Helpt Waar kijken Kop in zijaanzicht Deze soort Vrij egaal gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Vuurgoudhaan heeft een duidelijk witte wenkbrauw en donkere oogstreep. Bruikbaar als Scherp zijaanzicht met goed zicht op de oogstreek. Uitzonderingen Een slecht belichte of deels bedekte kop kan het patroon verbergen. Maakt sterker Bekijk gezicht en kruin samen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een jong Goudhaantje mist aanvankelijk de opvallende gekleurde kruinstreep. Geslacht De fotograaf benoemt het vrouwtje op de afzonderlijke kleedfoto. Op de hoofdfoto blijft het geslacht open, omdat een mannetje het oranje in de kruin kan verbergen. Vluchtkenmerken De huidige vluchtfoto toont de Oost-Aziatische ondersoort japonensis en is voorlopig. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig in Nederland. Tijdens trek en winter zijn er ook vogels van noordelijker herkomst. Voorkomen Talrijke broedvogel met 44.000–74.000 paren (2018–2020). Sinds 1990 geen significante verandering, maar in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Bouwt een klein komnest tussen takken van naaldbomen.",
+   "broeden_periode": "apr–jun (broeden; jongen later in de zomer mogelijk)",
+   "broeden_tegels": "Eieren 7–13 Broedduur 14–17 dagen Jongen in nest 17–22 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–jun (broeden; jongen later in de zomer mogelijk) Eieren 7–13 Broedduur 14–17 dagen Jongen in nest 17–22 dagen Broedsels per jaar 2 Klein komnest tussen naaldboomtakken, gevoerd met haren en veren. Voedsel Kleine insecten en andere geleedpotigen, waaronder bladluizen, springstaarten en spinnen. Gedrag Zoekt rusteloos voedsel in twijgen en bladeren; kan kort fladderend stilhangen. Buiten de broedtijd vaak in gemengde groepjes. Trek Veel vogels trekken: vooral september–november en maart–april, meestal ’s nachts. Noordelijke vogels komen hier overwinteren; jaarrond voorkomen betekent niet dat elke vogel blijft. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig in Nederland. Tijdens trek en winter zijn er ook vogels van noordelijker herkomst. Voorkomen Talrijke broedvogel met 44.000–74.000 paren (2018–2020). Sinds 1990 geen significante verandering, maar in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar. Voedsel, broeden en trek Broeden Bouwt een klein komnest tussen takken van naaldbomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Broedt vooral tussen naaldbomen, met een voorkeur voor sparren. Buiten de broedtijd ook in parken en tuinen, vaak bij mezen. De soort is jaarrond aanwezig, terwijl individuele vogels wel trekken. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Broedt vooral in naaldbos, met een voorkeur voor sparren."
+  },
+  "panel_text": "Goudhaantje Regulus regulus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Broedt vooral tussen naaldbomen, met een voorkeur voor sparren. Buiten de broedtijd ook in parken en tuinen, vaak bij mezen. De soort is jaarrond aanwezig, terwijl individuele vogels wel trekken. Leefgebied in detail In Nederland Broedt vooral in naaldbos, met een voorkeur voor sparren. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 8,5–9,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 8,5–9,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Goudhaantje Regulus regulus · Goldcrest Standvogel Broedvogel 1 / 4 GOUDHAANTJES Portret Juveniel Volwassen In vlucht Portret Goudhaantje — Vogel op een tak met korstmos. Gele kruinstreep met zwarte randen, licht oogveld en lichte vleugelstrepen. Meer kenmerken Foto ontbreekt Vergelijk met Vuurgoudhaan Foto’s, geluid en 3D Zang en roep Roep Positie in opname 3D bekijken Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Piepklein en mosgroen, met twee lichte vleugelstrepen. Groot donker oog in een vrij egaal bleek gezicht; de gele kruinstreep heeft zwarte randen. Vaak eerst opgemerkt door de zeer hoge roep. Herkenningskenmerken Lengte 8,5–9,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Volwassen Vrouwtje Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture",
+    "IMG"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Geel met oranje in het midden van de kruin. Dat oranje kan onder gele veertoppen verborgen blijven: een ogenschijnlijk gele kruin bewijst dus geen vrouwtje. + Eigen foto · Mannetje",
+   "adult": "Volwassen Volwassen · Naar foto",
+   "adult_f": "Vrouwtje Gele kruinstreep, met zwarte zijranden. Het rustige gezicht zonder brede witte wenkbrauw onderscheidt de soort van Vuurgoudhaan. + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Aanvankelijk ontbreekt de opvallende gekleurde kruinstreep; let ook op het kleine formaat, de lichte vleugelstrepen en het eenvoudige gezicht. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht Voorlopige foto: bewegingsonscherpte beperkt de herkenningsdetails. De opname toont de Oost-Aziatische ondersoort japonensis. In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Portret · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Piepkleine vogel met een olijfgroene rug, lichte vleugelstrepen en een vrij egaal gezicht waarin het donkere oog opvalt. Donker oog in een rustig getekend gezicht. Twee lichte vleugelstrepen. Volwassen vogels hebben een gele kruinstreep met donkere randen. Bij mannetjes zit vaak oranje in het midden. Let op Oranje kruinveren kunnen onder gele veren schuilgaan. Een ogenschijnlijk gele kruin is daarom onvoldoende om een foto als vrouwtje te labelen. Kritische determinatieverschillen 1 Wenkbrauw en oogstreep Helpt Waar kijken Kop in zijaanzicht Deze soort Vrij egaal gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Vuurgoudhaan heeft een duidelijk witte wenkbrauw en donkere oogstreep. Bruikbaar als Scherp zijaanzicht met goed zicht op de oogstreek. Uitzonderingen Een slecht belichte of deels bedekte kop kan het patroon verbergen. Maakt sterker Bekijk gezicht en kruin samen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een jong Goudhaantje mist aanvankelijk de opvallende gekleurde kruinstreep. Geslacht De fotograaf benoemt het vrouwtje op de afzonderlijke kleedfoto. Op de hoofdfoto blijft het geslacht open, omdat een mannetje het oranje in de kruin kan verbergen. Vluchtkenmerken De huidige vluchtfoto toont de Oost-Aziatische ondersoort japonensis en is voorlopig.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Geel met oranje in het midden van de kruin. Dat oranje kan onder gele veertoppen verborgen blijven: een ogenschijnlijk gele kruin bewijst dus geen vrouwtje. + Eigen foto · Mannetje Volwassen Volwassen · Naar foto Vrouwtje Gele kruinstreep, met zwarte zijranden. Het rustige gezicht zonder brede witte wenkbrauw onderscheidt de soort van Vuurgoudhaan. + Eigen foto · Vrouwtje Juveniel Aanvankelijk ontbreekt de opvallende gekleurde kruinstreep; let ook op het kleine formaat, de lichte vleugelstrepen en het eenvoudige gezicht. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht Voorlopige foto: bewegingsonscherpte beperkt de herkenningsdetails. De opname toont de Oost-Aziatische ondersoort japonensis. In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Portret · Naar foto Meer kenmerken Piepkleine vogel met een olijfgroene rug, lichte vleugelstrepen en een vrij egaal gezicht waarin het donkere oog opvalt. Donker oog in een rustig getekend gezicht. Twee lichte vleugelstrepen. Volwassen vogels hebben een gele kruinstreep met donkere randen. Bij mannetjes zit vaak oranje in het midden. Let op Oranje kruinveren kunnen onder gele veren schuilgaan. Een ogenschijnlijk gele kruin is daarom onvoldoende om een foto als vrouwtje te labelen. Kritische determinatieverschillen 1 Wenkbrauw en oogstreep Helpt Waar kijken Kop in zijaanzicht Deze soort Vrij egaal gezicht zonder brede witte wenkbrauw. Vuurgoudhaan Vuurgoudhaan heeft een duidelijk witte wenkbrauw en donkere oogstreep. Bruikbaar als Scherp zijaanzicht met goed zicht op de oogstreek. Uitzonderingen Een slecht belichte of deels bedekte kop kan het patroon verbergen. Maakt sterker Bekijk gezicht en kruin samen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Een jong Goudhaantje mist aanvankelijk de opvallende gekleurde kruinstreep. Geslacht De fotograaf benoemt het vrouwtje op de afzonderlijke kleedfoto. Op de hoofdfoto blijft het geslacht open, omdat een mannetje het oranje in de kruin kan verbergen. Vluchtkenmerken De huidige vluchtfoto toont de Oost-Aziatische ondersoort japonensis en is voorlopig. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig in Nederland. Tijdens trek en winter zijn er ook vogels van noordelijker herkomst. Voorkomen Talrijke broedvogel met 44.000–74.000 paren (2018–2020). Sinds 1990 geen significante verandering, maar in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Bouwt een klein komnest tussen takken van naaldbomen.",
+   "broeden_periode": "apr–jun (broeden; jongen later in de zomer mogelijk)",
+   "broeden_tegels": "Eieren 7–13 Broedduur 14–17 dagen Jongen in nest 17–22 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–jun (broeden; jongen later in de zomer mogelijk) Eieren 7–13 Broedduur 14–17 dagen Jongen in nest 17–22 dagen Broedsels per jaar 2 Klein komnest tussen naaldboomtakken, gevoerd met haren en veren. Voedsel Kleine insecten en andere geleedpotigen, waaronder bladluizen, springstaarten en spinnen. Gedrag Zoekt rusteloos voedsel in twijgen en bladeren; kan kort fladderend stilhangen. Buiten de broedtijd vaak in gemengde groepjes. Trek Veel vogels trekken: vooral september–november en maart–april, meestal ’s nachts. Noordelijke vogels komen hier overwinteren; jaarrond voorkomen betekent niet dat elke vogel blijft. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig in Nederland. Tijdens trek en winter zijn er ook vogels van noordelijker herkomst. Voorkomen Talrijke broedvogel met 44.000–74.000 paren (2018–2020). Sinds 1990 geen significante verandering, maar in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar. Voedsel, broeden en trek Broeden Bouwt een klein komnest tussen takken van naaldbomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Goudhaantje\" → lijstrij sp063 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Broedt vooral tussen naaldbomen, met een voorkeur voor sparren. Buiten de broedtijd ook in parken en tuinen, vaak bij mezen. De soort is jaarrond aanwezig, terwijl individuele vogels wel trekken. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Broedt vooral in naaldbos, met een voorkeur voor sparren."
+  },
+  "panel_text": "Goudhaantje Regulus regulus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Broedt vooral tussen naaldbomen, met een voorkeur voor sparren. Buiten de broedtijd ook in parken en tuinen, vaak bij mezen. De soort is jaarrond aanwezig, terwijl individuele vogels wel trekken. Leefgebied in detail In Nederland Broedt vooral in naaldbos, met een voorkeur voor sparren. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

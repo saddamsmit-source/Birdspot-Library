@@ -1,6 +1,6 @@
 {
   "_note": "Seizoensverenkleed per soort (broedkleed, winterkleed, eclips). Toegepast door tools/species/apply_plumage.py. Bron: veldgidskennis; zie docs/data/METHODE.md.",
-  "Tachybaptus ruficollis": {"breeding": "Kastanjebruine wangen en hals; donkere kruin; opvallend geelgroene mondhoekvlek", "winter": "Lichter beigebruin met lichte wangen; vage mondhoekvlek"},
+  "Tachybaptus ruficollis": {"breeding": "Donkerbruin, met roodbruine wangen en hals en een opvallende witgele vlek aan de snavelbasis", "winter": "Donkerbruin van boven; wangen, hals, flanken en onderzijde lichtbruin of beige. In winterkleed kan een lichte vlek bij de snavelbasis zichtbaar zijn."},
   "Podiceps cristatus": {"breeding": "Opvallende zwarte kopveren en roodbruine, zwartgerande kraag.", "winter": "Witte wangen en voorhals; de opvallende zomerkraag ontbreekt."},
   "Phalacrocorax carbo": {"breeding": "Witte dijvlekken en meer wit rond kop en hals; dit sierkleed verdwijnt tijdens het broedseizoen.", "winter": "Donkerder kop en hals, zonder de opvallende witte dijvlekken van het prachtkleed."},
   "Ardea cinerea": {},
@@ -44,7 +44,7 @@
   "Linaria cannabina": {"breeding": "Mannetje met karmijnrood voorhoofd en rode borst; grijze kop", "winter": "Rood grotendeels verborgen onder bruine veerranden"},
   "Emberiza schoeniclus": {"breeding": "Mannetje met zwarte kop en keel en witte halsband", "winter": "Zwarte kop grotendeels bedekt door bruine veerranden"},
   "Sturnus vulgaris": {"breeding": "Glanzend zwart met paarse en groene glans; gele snavel", "winter": "Bezaaid met witte stippen; donkere snavel"},
-  "Fringilla coelebs": {"breeding": "Mannetje met blauwgrijze kruin en nek en roze-oranje borst; blauwgrijze snavel", "winter": "Doffer met bruingetinte kruin; lichte snavel"},
+  "Fringilla coelebs": {"breeding": "Mannetje met blauwgrijze kruin en nek en roze- tot oranjerode borst en wangen; blauwgrijze snavel", "winter": "Doffer met bruingetinte kruin; lichte snavel"},
   "Fringilla montifringilla": {"breeding": "Mannetje met glanzend zwarte kop en rug; zwarte snavel", "winter": "Kop en rug bruinzwart geschubd; gele snavel met donkere punt"},
   "Passer domesticus": {"breeding": "Mannetje met grote zwarte bef en zwarte snavel", "winter": "Kleinere grijzige bef; gelige snavel"},
   "Calcarius lapponicus": {"breeding": "Mannetje met zwarte kop en borst, witte streep en kastanjebruine nek", "winter": "Gestreept bruin met roestbruine nekvlek"},
@@ -90,6 +90,6 @@
   "Chlidonias leucopterus": {"breeding": "Zwart lijf en ondervleugel; spierwitte voorvleugel en staart", "winter": "Wit met donkere oorvlek en kruin"},
   "Chlidonias hybrida": {"breeding": "Zwarte kap, witte wangen, donkergrijze buik", "winter": "Lichtgrijs met gestreepte achterkruin"},
   "Clangula hyemalis": {"breeding": "Mannetje donkerbruin met witte gezichtsvlek", "winter": "Mannetje wit met grijze wangvlek, donkere borst en lange staartpennen"},
-  "Anthus spinoletta": {"breeding": "Grijze kop, roze getinte ongestreepte borst", "winter": "Bruiner met gestreepte borst en lichte wenkbrauw"},
-  "Motacilla alba": {"breeding": "Zwarte kruin, keel en bef", "winter": "Witte keel met zwarte borstband"}
+  "Anthus spinoletta": {"breeding": "Grijze kop en een roze, vrijwel ongestreepte borst.", "winter": "Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw. De poten zijn soms vrij licht of lijken rozeachtig."},
+  "Motacilla alba": {"breeding": "Zwarte kruin, keel en bef", "winter": "Grijze kruin, witte keel en een donkere borstband"}
 }

@@ -1,0 +1,213 @@
+{
+ "_uitleg": "Bandbreedtecontrole van maandtotalen: GBIF-maandfacet tussen zichtbare meldingen + 1 en + 4 per afgeschermd vak. Filters en equivalentie als in docs/catalogus/b01/kaartcontrole_gbif_maanden.json; raadpleging via api.gbif.org (WebFetch) op 07-12-2026.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "07-12-2026"
+ },
+ "gbifKeys": {
+  "sp010": {
+   "key": 5229168,
+   "naam": "Milvus milvus (Linnaeus, 1758)",
+   "status": "ACCEPTED"
+  }
+ },
+ "totaal2020_2025": {
+  "sp010": 1063
+ },
+ "maanden": {
+  "sp010": [
+   {
+    "maand": 1,
+    "gbif": 9,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 8,
+    "ondergrens": 8,
+    "bovengrens": 32,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 52,
+    "zichtbaar": 23,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 42,
+    "bovengrens": 99,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 160,
+    "zichtbaar": 93,
+    "afgeschermdeVakken": 35,
+    "ondergrens": 128,
+    "bovengrens": 233,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 225,
+    "zichtbaar": 144,
+    "afgeschermdeVakken": 45,
+    "ondergrens": 189,
+    "bovengrens": 324,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 217,
+    "zichtbaar": 140,
+    "afgeschermdeVakken": 45,
+    "ondergrens": 185,
+    "bovengrens": 320,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 88,
+    "zichtbaar": 46,
+    "afgeschermdeVakken": 27,
+    "ondergrens": 73,
+    "bovengrens": 154,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 55,
+    "zichtbaar": 20,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 41,
+    "bovengrens": 104,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 76,
+    "zichtbaar": 29,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 54,
+    "bovengrens": 129,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 64,
+    "zichtbaar": 25,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 50,
+    "bovengrens": 125,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 74,
+    "zichtbaar": 44,
+    "afgeschermdeVakken": 23,
+    "ondergrens": 67,
+    "bovengrens": 136,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 30,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 18,
+    "bovengrens": 72,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 13,
+    "zichtbaar": 5,
+    "afgeschermdeVakken": 8,
+    "ondergrens": 13,
+    "bovengrens": 37,
+    "binnenBand": true
+   }
+  ]
+ },
+ "maandtotalen_binnen_band": {
+  "sp010": "12/12"
+ },
+ "vakniveau_intern": {
+  "sp010": {
+   "cellen": 84,
+   "ok": 49,
+   "onderDrempelConsistent": 29,
+   "afwijkend": [
+    {
+     "c": 977,
+     "year": 8,
+     "lo": 13,
+     "hi": 31
+    },
+    {
+     "c": 978,
+     "year": "geen",
+     "lo": 36,
+     "hi": 42
+    },
+    {
+     "c": 1037,
+     "year": "geen",
+     "lo": 5,
+     "hi": 20
+    },
+    {
+     "c": 1041,
+     "year": 60,
+     "lo": 37,
+     "hi": 55
+    },
+    {
+     "c": 1042,
+     "year": 86,
+     "lo": 47,
+     "hi": 71
+    },
+    {
+     "c": 1107,
+     "year": 10,
+     "lo": 14,
+     "hi": 20
+    }
+   ]
+  }
+ },
+ "steekproef_vier_vakken": [
+  {
+   "vak": 977,
+   "lat": "52.48278–52.69636",
+   "lon": "5.97656–6.32812",
+   "gbif": 20,
+   "jaarrond": 8,
+   "maanden": "13–31"
+  },
+  {
+   "vak": 978,
+   "lat": "52.48278–52.69636",
+   "lon": "6.32812–6.67969",
+   "gbif": 26,
+   "jaarrond": null,
+   "maanden": "36–42"
+  },
+  {
+   "vak": 1041,
+   "lat": "52.26816–52.48278",
+   "lon": "5.97656–6.32812",
+   "gbif": 40,
+   "jaarrond": 60,
+   "maanden": "37–55"
+  },
+  {
+   "vak": 1042,
+   "lat": "52.26816–52.48278",
+   "lon": "6.32812–6.67969",
+   "gbif": 58,
+   "jaarrond": 86,
+   "maanden": "47–71"
+  }
+ ],
+ "conclusie": "Maandtotalen 12/12 binnen de bandbreedte en een steekproef van vier vakken (977, 978, 1041, 1042; gekozen uit de zes intern afwijkende vakken). Maandlaag binnen de coördinatentelling in 3 van 4 vakken (978: 26 tegen 36–42); jaarrondlaag in 0 van 4. Anders dan in B01–B03 klopt hier de som niet: coördinaten 144, jaarrond 154. Geen verklaring vastgesteld; geen kaartdata gewijzigd; valt onder B01-8."
+}

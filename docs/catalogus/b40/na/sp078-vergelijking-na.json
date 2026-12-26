@@ -1,0 +1,210 @@
+{
+ "sp078>sp079-320": {
+  "route": "soortkaart Meerkoet: knop \"Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp079",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MeerkoetFulica atra",
+   "WaterhoenGallinula chloropus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Meerkoet Waterhoen Kop Op deze foto zijn wang en keel lichtgrijs. Op deze foto is de kop donkerder, met een lichtere keel. Bovenzijde Op deze foto grijsbruin. Op deze foto warmer bruin. Flank Geen witte lengtestreep. Witte lengtestreep zichtbaar. Gebruik de flankstreep samen met de koptekening. Jonge vogels missen de opvallende bles van volwassen vogels. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Meerkoet Fulica atra Geen foto voor mannetje Waterhoen Gallinula chloropus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp079>sp078-320": {
+  "route": "soortkaart Waterhoen: knop \"Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp078",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterhoenGallinula chloropus",
+   "MeerkoetFulica atra"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Waterhoen Meerkoet Kop Op deze foto is de kop donkerder, met een lichtere keel. Op deze foto zijn wang en keel lichtgrijs. Bovenzijde Op deze foto warmer bruin. Op deze foto grijsbruin. Flank Witte lengtestreep zichtbaar. Geen witte lengtestreep. Gebruik de flankstreep samen met de koptekening. Jonge vogels missen de opvallende bles van volwassen vogels. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Waterhoen Gallinula chloropus Geen foto voor mannetje Meerkoet Fulica atra Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp078>sp079-390": {
+  "route": "soortkaart Meerkoet: knop \"Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp079",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Waterhoen Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MeerkoetFulica atra",
+   "WaterhoenGallinula chloropus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Meerkoet Waterhoen Kop Op deze foto zijn wang en keel lichtgrijs. Op deze foto is de kop donkerder, met een lichtere keel. Bovenzijde Op deze foto grijsbruin. Op deze foto warmer bruin. Flank Geen witte lengtestreep. Witte lengtestreep zichtbaar. Gebruik de flankstreep samen met de koptekening. Jonge vogels missen de opvallende bles van volwassen vogels. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Meerkoet Fulica atra Geen foto voor mannetje Waterhoen Gallinula chloropus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Meerkoet Waterhoen Snavel Wit. Rood met een gele punt. Bles Groot wit schild op het voorhoofd. Rood schild boven de snavel. Flank Donkergrijs zonder witte lengtestreep. Witte lengtestreep langs de zij. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank. Vergelijk snavel, voorhoofd en witte flanktekening.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp079>sp078-390": {
+  "route": "soortkaart Waterhoen: knop \"Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp078",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterhoenGallinula chloropus",
+   "MeerkoetFulica atra"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Waterhoen Meerkoet Kop Op deze foto is de kop donkerder, met een lichtere keel. Op deze foto zijn wang en keel lichtgrijs. Bovenzijde Op deze foto warmer bruin. Op deze foto grijsbruin. Flank Witte lengtestreep zichtbaar. Geen witte lengtestreep. Gebruik de flankstreep samen met de koptekening. Jonge vogels missen de opvallende bles van volwassen vogels. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Begin bij de snavel en bles. Gebruik de flankstreep als extra kenmerk. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Waterhoen Gallinula chloropus Geen foto voor mannetje Meerkoet Fulica atra Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Meerkoet Snavel Rood met een gele punt. Wit. Bles Rood schild boven de snavel. Groot wit schild op het voorhoofd. Flank Witte lengtestreep langs de zij. Donkergrijs zonder witte lengtestreep. Vergelijk snavel, voorhoofd en witte flanktekening. Bij volwassen vogels verschillen snavelkleur en schildkleur. Waterhoen heeft ook wit op de flank.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -42,6 +42,16 @@ def choose(panel, slot):
 def own_photo(panel, slot):
     return panel.locator(f'[data-guide-slot="{slot}"] .sd-guide-own img')
 
+
+def assert_loaded(thumb, source):
+    """The right photo is in the list and really loaded, not only named in src."""
+    expect(thumb).to_have_attribute('src', source)
+    thumb.evaluate("img => img.decode()")
+    expect(thumb).to_be_visible()
+    assert thumb.evaluate("img => img.complete && img.naturalWidth > 0")
+    expect(thumb).to_have_attribute('src', source)
+
+
 def assert_centered(editor):
     offset = editor.evaluate("""el => {
         const box = el.getBoundingClientRect();
@@ -72,7 +82,9 @@ def main():
         chromium = pw.chromium.launch()
         settings = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
                         color_scheme="dark", reduced_motion="reduce", service_workers="block")
-        context = chromium.new_context(**settings)
+        # Offline guide photos come from the service worker, as in the installed app.
+        # Without it page.route also disables the HTTP cache and no guide photo can load.
+        context = chromium.new_context(**{**settings, "service_workers": "allow"})
         context.add_init_script(LEAFLET_STUB)
         page = context.new_page()
         sent = []
@@ -93,6 +105,8 @@ def main():
 
         page.route("**/api/photo-feedback*", receive)
         page.goto(base, wait_until="domcontentloaded")
+        page.wait_for_function("() => !!navigator.serviceWorker.controller", timeout=45000)
+        page.reload(wait_until="domcontentloaded")
         page.locator("#birdspotSplash").wait_for(state="detached", timeout=15000)
         kuifeend = open_card(page, "Kuifeend", "sp092")
         stock = kuifeend.locator('[data-guide-slot="hero"] .sd-guide-stock')
@@ -143,10 +157,10 @@ def main():
         expect(stock).to_be_hidden()
         own_photo(kuifeend, 'hero').evaluate("img => img.decode()")
         thumb = page.locator('.species-row[data-id="sp092"] .species-row__thumb img')
-        expect(thumb).to_have_attribute('src', re.compile(r'^blob:'))
+        assert_loaded(thumb, re.compile(r'^blob:'))
         guide_first.click()
         expect(stock).to_be_visible()
-        expect(thumb).to_have_attribute('src', re.compile(r'/assets/species/'))
+        assert_loaded(thumb, re.compile(r'/assets/species/(?:.*/)?sp092'))
         own_first.click()
         expect(own_first).to_have_attribute('aria-pressed', 'true')
         context.set_offline(False)

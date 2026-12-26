@@ -1,0 +1,77 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp052"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp055",
+  "sp056"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp056",
+  "sp055",
+  "sp058"
+ ],
+ "profielvelden_per_soort": {
+  "sp056": [
+   "voice",
+   "open"
+  ],
+  "sp055": [
+   "voice",
+   "open"
+  ],
+  "sp058": [
+   "detail",
+   "basis",
+   "discrepancies",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "ANWB_WINTERKONING",
+  "ANWB_TJIF",
+  "ANWB_FLUITER"
+ ],
+ "velden_per_soort": {
+  "sp052": [
+   "plumage.juv",
+   "guideReview.sources",
+   "guideReview.note"
+  ]
+ }
+}

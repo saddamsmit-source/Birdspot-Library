@@ -1,0 +1,199 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 14–15 cm Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 14–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Graspieper Anthus pratensis · Meadow Pipit Standvogel Broedvogel 1 / 3 PIEPERS Portret Juveniel In vlucht Portret Graspieper — Vogel op de grond in Marken. Slanke snavel, bruin gestreepte rug en donkere strepen op de borst. Meer kenmerken Vergelijk met Boompieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Dunne snavel, lichte oogring en duidelijke streping op borst én flanken. Hoge, vaak herhaalde vluchtroep. Herkenningskenmerken Lengte ca. 14–15 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Olijfbruine bovendelen, lichte onderzijde met duidelijke streping op borst en flanken en lichte poten. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Op de foto zijn de lichte randen aan de vleugeldekveren en donkere borststrepen goed te zien. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Kleine, gestreepte vogel van open terrein. Vergelijk bij twijfel met Boompieper vooral de flankstreping en luister naar de roep. Donkere strepen op borst en flank zijn ongeveer even breed. Fijne snavel, lichte oogring en lichte poten. De buitenste staartpennen hebben wit. Let op Bekijk de flank van opzij. Luister bij twijfel ook naar de roep. Open terrein alleen geeft weinig houvast. Kritische determinatieverschillen 1 Flankstrepen, snavel en achternagel Helpt Waar kijken In zit of lopend, schuin van voren of van opzij Deze soort Borststrepen en flankstrepen ongeveer even breed, fijne snavel en doorgaans langere achternagel. Boompieper Boompieper heeft fijnere flankstrepen dan borststrepen, een iets forsere snavel en doorgaans een kortere achternagel. Bruikbaar als Vergelijk meerdere strepen op de borst en flanken aan dezelfde zijde. Uitzonderingen De achterteen of flank kan deels door gras of veren worden afgedekt. Maakt sterker De heldere hoge Graspieperroep verschilt van de rauwere vluchtroep van Boompieper. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht De geslachten hebben gelijk verenkleed. Leeftijd Leeftijdsbepaling buiten het verse jeugdkleed vraagt zicht op onder meer vleugeldekveren en rui.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep Hoge, vaak herhaalde vluchtroep, ongeveer psiep-psiep. Zang Een reeks hoge aflopende tonen, vaak tijdens de zangvlucht."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Olijfbruine bovendelen, lichte onderzijde met duidelijke streping op borst en flanken en lichte poten. Portret · Naar foto + Eigen foto · Volwassen Juveniel Op de foto zijn de lichte randen aan de vleugeldekveren en donkere borststrepen goed te zien. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Kleine, gestreepte vogel van open terrein. Vergelijk bij twijfel met Boompieper vooral de flankstreping en luister naar de roep. Donkere strepen op borst en flank zijn ongeveer even breed. Fijne snavel, lichte oogring en lichte poten. De buitenste staartpennen hebben wit. Let op Bekijk de flank van opzij. Luister bij twijfel ook naar de roep. Open terrein alleen geeft weinig houvast. Kritische determinatieverschillen 1 Flankstrepen, snavel en achternagel Helpt Waar kijken In zit of lopend, schuin van voren of van opzij Deze soort Borststrepen en flankstrepen ongeveer even breed, fijne snavel en doorgaans langere achternagel. Boompieper Boompieper heeft fijnere flankstrepen dan borststrepen, een iets forsere snavel en doorgaans een kortere achternagel. Bruikbaar als Vergelijk meerdere strepen op de borst en flanken aan dezelfde zijde. Uitzonderingen De achterteen of flank kan deels door gras of veren worden afgedekt. Maakt sterker De heldere hoge Graspieperroep verschilt van de rauwere vluchtroep van Boompieper. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht De geslachten hebben gelijk verenkleed. Leeftijd Leeftijdsbepaling buiten het verse jeugdkleed vraagt zicht op onder meer vleugeldekveren en rui. Zang en roep ZANG EN ROEP Roep Hoge, vaak herhaalde vluchtroep, ongeveer psiep-psiep. Zang Een reeks hoge aflopende tonen, vaak tijdens de zangvlucht. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg; wintervogels komen vermoedelijk vooral uit Scandinavië. Rode Lijst: gevoelig. Aantal 62.000–90.000 broedparen (2018–2020); in de winter 20.000–50.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een afname van minder dan 5% per jaar. Bij wintervogels is geen significante verandering vastgesteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt lopend naar insecten en spinnen, vooral langpootmuggen en vliegen. Buiten de broedtijd ook zaden. Broeden Nestelt goed verborgen op de grond. De eileg loopt van half april tot eind juli, vooral in mei; meestal 4–6 eieren. Trek De najaarstrek piekt van eind september tot half oktober, de voorjaarstrek half april.",
+   "broeden_periode": "Half april tot eind juli, vooral in mei",
+   "broeden_tegels": "Eieren 4–6 Broedduur 11–15 dagen Jongen in nest 10–14 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Half april tot eind juli, vooral in mei Eieren 4–6 Broedduur 11–15 dagen Jongen in nest 10–14 dagen Broedsels per jaar 2 Goed verborgen op de grond, tussen graspollen of in de heide Voedsel Insecten en spinnen, vooral langpootmuggen en vliegen; buiten de broedtijd ook zaden Gedrag Zoekt lopend voedsel en zingt vaak tijdens een zangvlucht Trek Najaarstrek vooral van eind september tot half oktober; voorjaarstrek vanaf eind februari, met een piek half april. Wintervogels komen vermoedelijk vooral uit Scandinavië. KENNISPROFIEL Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg; wintervogels komen vermoedelijk vooral uit Scandinavië. Rode Lijst: gevoelig. Aantal 62.000–90.000 broedparen (2018–2020); in de winter 20.000–50.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een afname van minder dan 5% per jaar. Bij wintervogels is geen significante verandering vastgesteld. Voedsel, broeden en trek Voedsel Zoekt lopend naar insecten en spinnen, vooral langpootmuggen en vliegen. Buiten de broedtijd ook zaden. Broeden Nestelt goed verborgen op de grond. De eileg loopt van half april tot eind juli, vooral in mei; meestal 4–6 eieren. Trek De najaarstrek piekt van eind september tot half oktober, de voorjaarstrek half april.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Heide Duinen Kust Polder Het talrijkst in de duinen; ook op heide, kwelders en hoogveen en in boerenland met sloten en dijken. Uit graslanden grotendeels verdwenen. Buiten de broedtijd ook op vochtig grasland en akkers Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open terrein met korte begroeiing. Het talrijkst in de duinen; ook op heide, kwelders, hoogveen en in boerenland met sloten en dijken. Buiten de broedtijd ook op vochtig grasland en akkers."
+  },
+  "panel_text": "Graspieper Anthus pratensis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Heide Duinen Kust Polder Het talrijkst in de duinen; ook op heide, kwelders en hoogveen en in boerenland met sloten en dijken. Uit graslanden grotendeels verdwenen. Buiten de broedtijd ook op vochtig grasland en akkers Leefgebied in detail In Nederland Open terrein met korte begroeiing. Het talrijkst in de duinen; ook op heide, kwelders, hoogveen en in boerenland met sloten en dijken. Buiten de broedtijd ook op vochtig grasland en akkers. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 14–15 cm Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 14–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Graspieper Anthus pratensis · Meadow Pipit Standvogel Broedvogel 1 / 3 PIEPERS Portret Juveniel In vlucht Portret Graspieper — Vogel op de grond in Marken. Slanke snavel, bruin gestreepte rug en donkere strepen op de borst. Meer kenmerken Vergelijk met Boompieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Dunne snavel, lichte oogring en duidelijke streping op borst én flanken. Hoge, vaak herhaalde vluchtroep. Herkenningskenmerken Lengte ca. 14–15 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Olijfbruine bovendelen, lichte onderzijde met duidelijke streping op borst en flanken en lichte poten. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Op de foto zijn de lichte randen aan de vleugeldekveren en donkere borststrepen goed te zien. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Kleine, gestreepte vogel van open terrein. Vergelijk bij twijfel met Boompieper vooral de flankstreping en luister naar de roep. Donkere strepen op borst en flank zijn ongeveer even breed. Fijne snavel, lichte oogring en lichte poten. De buitenste staartpennen hebben wit. Let op Bekijk de flank van opzij. Luister bij twijfel ook naar de roep. Open terrein alleen geeft weinig houvast. Kritische determinatieverschillen 1 Flankstrepen, snavel en achternagel Helpt Waar kijken In zit of lopend, schuin van voren of van opzij Deze soort Borststrepen en flankstrepen ongeveer even breed, fijne snavel en doorgaans langere achternagel. Boompieper Boompieper heeft fijnere flankstrepen dan borststrepen, een iets forsere snavel en doorgaans een kortere achternagel. Bruikbaar als Vergelijk meerdere strepen op de borst en flanken aan dezelfde zijde. Uitzonderingen De achterteen of flank kan deels door gras of veren worden afgedekt. Maakt sterker De heldere hoge Graspieperroep verschilt van de rauwere vluchtroep van Boompieper. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht De geslachten hebben gelijk verenkleed. Leeftijd Leeftijdsbepaling buiten het verse jeugdkleed vraagt zicht op onder meer vleugeldekveren en rui.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep Hoge, vaak herhaalde vluchtroep, ongeveer psiep-psiep. Zang Een reeks hoge aflopende tonen, vaak tijdens de zangvlucht."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Olijfbruine bovendelen, lichte onderzijde met duidelijke streping op borst en flanken en lichte poten. Portret · Naar foto + Eigen foto · Volwassen Juveniel Op de foto zijn de lichte randen aan de vleugeldekveren en donkere borststrepen goed te zien. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Kleine, gestreepte vogel van open terrein. Vergelijk bij twijfel met Boompieper vooral de flankstreping en luister naar de roep. Donkere strepen op borst en flank zijn ongeveer even breed. Fijne snavel, lichte oogring en lichte poten. De buitenste staartpennen hebben wit. Let op Bekijk de flank van opzij. Luister bij twijfel ook naar de roep. Open terrein alleen geeft weinig houvast. Kritische determinatieverschillen 1 Flankstrepen, snavel en achternagel Helpt Waar kijken In zit of lopend, schuin van voren of van opzij Deze soort Borststrepen en flankstrepen ongeveer even breed, fijne snavel en doorgaans langere achternagel. Boompieper Boompieper heeft fijnere flankstrepen dan borststrepen, een iets forsere snavel en doorgaans een kortere achternagel. Bruikbaar als Vergelijk meerdere strepen op de borst en flanken aan dezelfde zijde. Uitzonderingen De achterteen of flank kan deels door gras of veren worden afgedekt. Maakt sterker De heldere hoge Graspieperroep verschilt van de rauwere vluchtroep van Boompieper. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht De geslachten hebben gelijk verenkleed. Leeftijd Leeftijdsbepaling buiten het verse jeugdkleed vraagt zicht op onder meer vleugeldekveren en rui. Zang en roep ZANG EN ROEP Roep Hoge, vaak herhaalde vluchtroep, ongeveer psiep-psiep. Zang Een reeks hoge aflopende tonen, vaak tijdens de zangvlucht. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg; wintervogels komen vermoedelijk vooral uit Scandinavië. Rode Lijst: gevoelig. Aantal 62.000–90.000 broedparen (2018–2020); in de winter 20.000–50.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een afname van minder dan 5% per jaar. Bij wintervogels is geen significante verandering vastgesteld.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt lopend naar insecten en spinnen, vooral langpootmuggen en vliegen. Buiten de broedtijd ook zaden. Broeden Nestelt goed verborgen op de grond. De eileg loopt van half april tot eind juli, vooral in mei; meestal 4–6 eieren. Trek De najaarstrek piekt van eind september tot half oktober, de voorjaarstrek half april.",
+   "broeden_periode": "Half april tot eind juli, vooral in mei",
+   "broeden_tegels": "Eieren 4–6 Broedduur 11–15 dagen Jongen in nest 10–14 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier Rode Lijst Gevoelig broedvogels 2016 BROEDEN Half april tot eind juli, vooral in mei Eieren 4–6 Broedduur 11–15 dagen Jongen in nest 10–14 dagen Broedsels per jaar 2 Goed verborgen op de grond, tussen graspollen of in de heide Voedsel Insecten en spinnen, vooral langpootmuggen en vliegen; buiten de broedtijd ook zaden Gedrag Zoekt lopend voedsel en zingt vaak tijdens een zangvlucht Trek Najaarstrek vooral van eind september tot half oktober; voorjaarstrek vanaf eind februari, met een piek half april. Wintervogels komen vermoedelijk vooral uit Scandinavië. KENNISPROFIEL Status en trend Voorkomen Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg; wintervogels komen vermoedelijk vooral uit Scandinavië. Rode Lijst: gevoelig. Aantal 62.000–90.000 broedparen (2018–2020); in de winter 20.000–50.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een afname van minder dan 5% per jaar. Bij wintervogels is geen significante verandering vastgesteld. Voedsel, broeden en trek Voedsel Zoekt lopend naar insecten en spinnen, vooral langpootmuggen en vliegen. Buiten de broedtijd ook zaden. Broeden Nestelt goed verborgen op de grond. De eileg loopt van half april tot eind juli, vooral in mei; meestal 4–6 eieren. Trek De najaarstrek piekt van eind september tot half oktober, de voorjaarstrek half april.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Graspieper\" → lijstrij sp072 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Heide Duinen Kust Polder Het talrijkst in de duinen; ook op heide, kwelders en hoogveen en in boerenland met sloten en dijken. Uit graslanden grotendeels verdwenen. Buiten de broedtijd ook op vochtig grasland en akkers Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open terrein met korte begroeiing. Het talrijkst in de duinen; ook op heide, kwelders, hoogveen en in boerenland met sloten en dijken. Buiten de broedtijd ook op vochtig grasland en akkers."
+  },
+  "panel_text": "Graspieper Anthus pratensis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Heide Duinen Kust Polder Het talrijkst in de duinen; ook op heide, kwelders en hoogveen en in boerenland met sloten en dijken. Uit graslanden grotendeels verdwenen. Buiten de broedtijd ook op vochtig grasland en akkers Leefgebied in detail In Nederland Open terrein met korte begroeiing. Het talrijkst in de duinen; ook op heide, kwelders, hoogveen en in boerenland met sloten en dijken. Buiten de broedtijd ook op vochtig grasland en akkers. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

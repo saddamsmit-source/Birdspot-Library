@@ -1,0 +1,662 @@
+{
+ "sp066>sp067-320": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "TaigaboomkruiperCerthia familiaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Taigaboomkruiper Certhia familiaris Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp067>sp066-320": {
+  "route": "soortkaart Taigaboomkruiper: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TaigaboomkruiperCerthia familiaris",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Taigaboomkruiper Certhia familiaris i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp065-320": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Boomklever",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "BoomkleverSitta europaea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Boomklever Sitta europaea Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp065>sp066-320": {
+  "route": "soortkaart Boomklever: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkleverSitta europaea",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomklever Sitta europaea i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp055-320": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp066-320": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp067-390": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "TaigaboomkruiperCerthia familiaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Taigaboomkruiper Certhia familiaris Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp067>sp066-390": {
+  "route": "soortkaart Taigaboomkruiper: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TaigaboomkruiperCerthia familiaris",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Taigaboomkruiper Certhia familiaris i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp065-390": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Boomklever",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "BoomkleverSitta europaea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Boomklever Sitta europaea Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Boomklever Snavel Slank en naar beneden gebogen. Vrij recht en spits. Staart Lang en stijf. Dient als steun tegen de stam. Kort en vrij van de stam op deze foto. Houding Zoekt meestal omhoog klimmend naar voedsel. Kan ook met de kop omlaag bewegen. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp065>sp066-390": {
+  "route": "soortkaart Boomklever: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkleverSitta europaea",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bouw en beweging Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomklever Sitta europaea i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Boomklever Boomkruiper Snavel Vrij recht en spits. Slank en naar beneden gebogen. Staart Kort en vrij van de stam op deze foto. Lang en stijf. Dient als steun tegen de stam. Houding Kan ook met de kop omlaag bewegen. Zoekt meestal omhoog klimmend naar voedsel. Vergelijk eerst snavel en staart. Let bij een bewegende vogel ook op de klimrichting. Beide zoeken voedsel langs stammen. Snavelvorm, staart en klimhouding helpen om ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp055-390": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp066-390": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

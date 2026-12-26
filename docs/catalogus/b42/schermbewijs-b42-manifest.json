@@ -1,0 +1,1499 @@
+{
+ "zip": [
+  "schermbewijs-b42-voor.zip",
+  "schermbewijs-b42-na.zip"
+ ],
+ "rondemap": "docs/catalogus/b42",
+ "aantal": 248,
+ "hash": "sha256",
+ "bestanden": [
+  {
+   "pad": "na/sp081-sp085-na-320.png",
+   "bytes": 83251,
+   "sha256": "3c8b840916a052d5343fd384a26c38772244d909bf6026f0e3508f2336e6d07d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp081-sp085-na-390.png",
+   "bytes": 83116,
+   "sha256": "eec78a651dbb801ea3795d331bb606ded125a5756545416e754decf1d3e1f16d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp084-sp085-na-320.png",
+   "bytes": 80904,
+   "sha256": "a2881539492ca19a0b2df80d46c4eeaec54cb51a3d21d6a4c3eff5e2a4653ea7",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp084-sp085-na-390.png",
+   "bytes": 82148,
+   "sha256": "b75f81c4422405d66d94a8e874a3eef4fb8fad66d4e3b9cc2730c5b52043728e",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-herkenning-na-320-volledig.png",
+   "bytes": 546711,
+   "sha256": "772382f665754a1f65e33257f08dbbfad66a201a0d3d52eda2135318d113604b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-herkenning-na-320.png",
+   "bytes": 78717,
+   "sha256": "1b88205aa18911035769f70eecab247a8b7ef3aff3488f03538ce6e33bd803c3",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-herkenning-na-390-volledig.png",
+   "bytes": 611898,
+   "sha256": "7bed6785b8b40f7aa662e59d4d02e00fc157933cea01884b34cac76cbbb06245",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-herkenning-na-390.png",
+   "bytes": 81582,
+   "sha256": "b411f0fb74010ab2901117c876ebcdfeaaf1e7e4e0974d91e1b5a258ca5ac378",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-leefwijze-na-320-volledig.png",
+   "bytes": 516827,
+   "sha256": "f693cd721e7da79046beddc72b71c8557f89aef76950f686863fe68b9c9aa555",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-leefwijze-na-320.png",
+   "bytes": 86980,
+   "sha256": "da94d1bde4735990667a07ff6b7fc71e4057d9dc3c1a30c9c611cbe9e0d43b95",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-leefwijze-na-390-volledig.png",
+   "bytes": 579335,
+   "sha256": "cfbb9681f908462fb98c2b60111ea1ae0d8f331826f7ac2ab059d08870359470",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-leefwijze-na-390.png",
+   "bytes": 95177,
+   "sha256": "c9a73797faab355449df8c87266a74e770e95b3827e0d8a67798338040f611db",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-overzicht-na-320-volledig.png",
+   "bytes": 322043,
+   "sha256": "04bf201c9d430bdd29004646d958b441de1ef18a4c451f335bd199830950e392",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-overzicht-na-320.png",
+   "bytes": 221636,
+   "sha256": "d13d4af5b3eb5d12ab717369f45ce832abdbe61de432a99ba59769b89852f5be",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-overzicht-na-390-volledig.png",
+   "bytes": 390987,
+   "sha256": "da221d99354d134b46767689885ed09be7e03f5ef9bcfcedbfbff0dcbbd90c51",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-overzicht-na-390.png",
+   "bytes": 286698,
+   "sha256": "7bdbb066922171cf70fb3c82f45cbd7cb5a431170d45931e682e5d93c3427435",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp081-na-320.png",
+   "bytes": 83342,
+   "sha256": "7c850b77eb7b267c1e9fe36d105bb485ea8658046da50554c7ad4df20b0b3c63",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp081-na-390.png",
+   "bytes": 83287,
+   "sha256": "3085e0df56173eb71797815dc078cc861f0f381f831312a9cbdb6b952a8f82a6",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp084-na-320.png",
+   "bytes": 81350,
+   "sha256": "65a580b298d660d0b5723a88182e36980e028aef8d1fc161b3b7e254c2e98135",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp084-na-390.png",
+   "bytes": 81746,
+   "sha256": "3dbb146e3994f8cd8f032ab29ecba3b3e90a9920381a10e270caba6aa09243e7",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp243-na-320.png",
+   "bytes": 128522,
+   "sha256": "e0df80be0becff337dd548cc1dad36a82b588ba497c5522314cbf96e708baab8",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-sp243-na-390.png",
+   "bytes": 149666,
+   "sha256": "302c46af55b4b939bd7b4e69157c0b467fa159c5b7005694d6404957cbd9d5af",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-waar-na-320-volledig.png",
+   "bytes": 120607,
+   "sha256": "2fa84c216e5a7d65906a46d3e329518119b6a03c331c3be7a51487e0a37cef05",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-waar-na-320.png",
+   "bytes": 90684,
+   "sha256": "2356ba8a6a1c72e93131520218ecca9fcef72debb9921ee22f2626cb9c80053e",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-waar-na-390-volledig.png",
+   "bytes": 125630,
+   "sha256": "9855990843e4a52f7e9cdf8905de37a44bd2fbb56884d0321ca0f944c36d2af4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp085-waar-na-390.png",
+   "bytes": 94916,
+   "sha256": "e14bb16ab37ecac29cad6ad997518bf4017a7148e6cd7b795fb839a6f4aadf34",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-herkenning-na-320-volledig.png",
+   "bytes": 580950,
+   "sha256": "391cbcc001eb1bfd7c527e2db298d553f56bbb23531c053f1a2777dda4a7bd19",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-herkenning-na-320.png",
+   "bytes": 82654,
+   "sha256": "5b64bf5a52d117141f003b3a450daccea759b87628ef4f27509254fb7c8f66e2",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-herkenning-na-390-volledig.png",
+   "bytes": 665206,
+   "sha256": "bac566457d83ccf131bc8e2ed23f2812c96d9a16d2d5a41e134c230de92f30f9",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-herkenning-na-390.png",
+   "bytes": 84159,
+   "sha256": "a1155efab7acb9d790af18bd97d2c946ea5fcc2e66edcc567c2cce5b81bbfcfd",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-leefwijze-na-320-volledig.png",
+   "bytes": 509019,
+   "sha256": "075e6a227e223f2a8850c9cfa13f15f5f32fa4cd47c6010f4c102976b3859b51",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-leefwijze-na-320.png",
+   "bytes": 83954,
+   "sha256": "ed37d57c1d197e81b923a37ecce811e6e12c3ced86fd87eff45750a48a9f0166",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-leefwijze-na-390-volledig.png",
+   "bytes": 587563,
+   "sha256": "594f2ea6e74eb15f896520c20faad4b3bdfe49feea85f6a71451ec10d2e1e872",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-leefwijze-na-390.png",
+   "bytes": 91313,
+   "sha256": "1cefa83857247e9eead234ab759bb0002b7094b3844e7ff365f563a2033d2b66",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-overzicht-na-320-volledig.png",
+   "bytes": 355422,
+   "sha256": "650dd2f37756846cbad9891b9c19624e6dffd473f66da1008e308cd476b0f102",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-overzicht-na-320.png",
+   "bytes": 257365,
+   "sha256": "3638ff5ebcb261e2f30b871af5f05391094e647da84cd0bdc2313fdb6c7e0d6d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-overzicht-na-390-volledig.png",
+   "bytes": 441026,
+   "sha256": "d998c040c06f2b315647e32a31011988ed3cf55924416bc35bdba9417d7e64f4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-overzicht-na-390.png",
+   "bytes": 332318,
+   "sha256": "fefd6726ba51ece81d86ae15f6c2f129341f9bf1860ed346e079be7b70b53c20",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-sp121-na-320.png",
+   "bytes": 137491,
+   "sha256": "85b4adf788cb6ed0913577721f8b3868e27cbce389fe1387e16271c779324612",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-sp121-na-390.png",
+   "bytes": 158492,
+   "sha256": "3cf55599c46f9e0f807116c848527278bcc6db2fa2f7e5fca67ea2b2552b3203",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-sp123-na-320.png",
+   "bytes": 136410,
+   "sha256": "3b8927d7723e57640cf7d15f49e866340c6a2b86a5095c04186ea99c40d34160",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-sp123-na-390.png",
+   "bytes": 159744,
+   "sha256": "bf02900455d70dec03134dfc7553ec66a004f0638dd0855ab31dafa83c13a0fb",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-waar-na-320-volledig.png",
+   "bytes": 128580,
+   "sha256": "41a2389b6c6bd916b73f9fc25628171be1a006e3730b92d89065da2632c644ae",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-waar-na-320.png",
+   "bytes": 100571,
+   "sha256": "a56c33589a5a0e382cb51c0a1da339aedea2c04829e8b675df23642c84acd6e3",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-waar-na-390-volledig.png",
+   "bytes": 135769,
+   "sha256": "348ba56124988598d5e12aabfecc2976da5aad10fd1ee167fd70aa78586121b0",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp086-waar-na-390.png",
+   "bytes": 107500,
+   "sha256": "62045783472fbac074eff49878c0324bab41063e9a9144813b5915b6c73f16c0",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-herkenning-na-320-volledig.png",
+   "bytes": 185757,
+   "sha256": "4b4b8ffe57163c13106fd07c68b085affa878c28538c5df7bdfcf98491a81795",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-herkenning-na-320.png",
+   "bytes": 89031,
+   "sha256": "d99ee70d577a7aebfe70a41a83278c5ad0998e72452f3a58d1562051b9d80bbb",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-herkenning-na-390-volledig.png",
+   "bytes": 203492,
+   "sha256": "937cb694e7dd61a46f875ba73bd47f2783cc6475a30d6063b81a291a189229b3",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-herkenning-na-390.png",
+   "bytes": 96511,
+   "sha256": "95247c9f8e8558193bd6ddef39a8de04e743b1399bf8da0948be7b542f09f547",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-leefwijze-na-320-volledig.png",
+   "bytes": 161571,
+   "sha256": "8cf2217f9f91d9b5d7e13be174f455bb8257e5f56100ef60039dbf7d135ff01c",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-leefwijze-na-320.png",
+   "bytes": 87664,
+   "sha256": "a0a52d973f4da1dfa2854bb25d58882ee5c4d9c72339b4f8f64b2bef0af47bad",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-leefwijze-na-390-volledig.png",
+   "bytes": 180060,
+   "sha256": "fa56269627083b421a466f94db81d865b537e9854de23513da0dd3ed31fec573",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-leefwijze-na-390.png",
+   "bytes": 92763,
+   "sha256": "006113391c0656220763b1dcd09c0f82aef3b4b789ac47b79faf82f683944a3c",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-overzicht-na-320-volledig.png",
+   "bytes": 161839,
+   "sha256": "68b6b5f94718e0fb66e10764167ca85858df8cd7b41e8c89b42f9ffab29c7bf5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-overzicht-na-320.png",
+   "bytes": 124881,
+   "sha256": "8241595d9c4486da58482aba53533020885358212ba935b570ae22f883a1730f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-overzicht-na-390-volledig.png",
+   "bytes": 180040,
+   "sha256": "7db5926bdfb8ed0b33f768a3177defa0528746269ae8101af0ad2068c4a98cf9",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-overzicht-na-390.png",
+   "bytes": 141739,
+   "sha256": "aa38390dafdc7aad3c8174b6372dfadd0f19f2007177287d94ccdecb3435c86b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-waar-na-320-volledig.png",
+   "bytes": 115378,
+   "sha256": "e2ceafe59734bd9ab57827f19f93bc602d6f32ad57a00eda36c82b2dbacd390a",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-waar-na-320.png",
+   "bytes": 95925,
+   "sha256": "18f021fc3af49c952df8557aff4582b3851110afd870e092ab0949d87f3c4901",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-waar-na-390-volledig.png",
+   "bytes": 122016,
+   "sha256": "16603ea19924d8b4afabb0450c24775bdf576cc30f35301bd2d0809235171ac4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp087-waar-na-390.png",
+   "bytes": 101502,
+   "sha256": "f5801372ca8c20dc3d541885bd23d070e6395c1e655e02ce3dc898a3c2322b33",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-herkenning-na-320-volledig.png",
+   "bytes": 189283,
+   "sha256": "03b049998b9b1d9f60f42eb49786655b08b4443f9e0e158fae177c477bbcc4e6",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-herkenning-na-320.png",
+   "bytes": 91117,
+   "sha256": "a279ee8458d848b64cbafb377e5f30932f5d38df702582b55ed0ceec73748d90",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-herkenning-na-390-volledig.png",
+   "bytes": 206768,
+   "sha256": "6f093480a4e7d60134c18ab2badb8e331d74026f5be50aa389f99197440de80b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-herkenning-na-390.png",
+   "bytes": 95079,
+   "sha256": "5107280e14cb9e5f21aa6fdf7ac17b11d5bf1048f1548a14a3fc05bd932a05a2",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-leefwijze-na-320-volledig.png",
+   "bytes": 160356,
+   "sha256": "d3f5f6490f06fa9d8209c5f7350d3ed11ddb0c026a343c58c0a14b35521f8c12",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-leefwijze-na-320.png",
+   "bytes": 86645,
+   "sha256": "bb0a5d740a88180be3c26388461296876f394b3dee8c52b6f867a9ec004e159b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-leefwijze-na-390-volledig.png",
+   "bytes": 178629,
+   "sha256": "b4c2d222ea524f4568161aec1b7045b25292081d155f652d224a28acea27e32f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-leefwijze-na-390.png",
+   "bytes": 92326,
+   "sha256": "4289de91c44e8b24678efc00cc68e35a77be8c735320eefc59c619c199503f01",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-overzicht-na-320-volledig.png",
+   "bytes": 160536,
+   "sha256": "2d80b4bf09e049cc0fe488c843d2a620a36328c19a6c515d63c239d863aae346",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-overzicht-na-320.png",
+   "bytes": 125272,
+   "sha256": "5cbfc138d8f387a498b4f99a9476ff0e2976f4015d97b6c49d444980e6951814",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-overzicht-na-390-volledig.png",
+   "bytes": 178698,
+   "sha256": "07fc5cd5a6c091913a6c9b2ddbf410c5c49a8467141193b68809b42046fd6dd0",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-overzicht-na-390.png",
+   "bytes": 142106,
+   "sha256": "9a36db26eb59fd133a903314583777db3e75955ae6033e7fc91da148d0846036",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-waar-na-320-volledig.png",
+   "bytes": 115652,
+   "sha256": "aa884a878491529253f3aa59330301a448334e93c1381e8b985229708730da73",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-waar-na-320.png",
+   "bytes": 97532,
+   "sha256": "80081ee07e8c3686b803c12024c739201de04c5971389bda86b9c94e8ef848f6",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-waar-na-390-volledig.png",
+   "bytes": 123788,
+   "sha256": "1a2a5bc8e2616fefbec3da4429d88355406bcb8690319d2b9cca6fcf1a23c77f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp088-waar-na-390.png",
+   "bytes": 103737,
+   "sha256": "c4586d638754195505ee7623bb920fdc0dfd0807b8dd312a857c2fa0a3e44c6b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-herkenning-na-320-volledig.png",
+   "bytes": 606002,
+   "sha256": "114ac8e3477296c1c10151c2b507016b162c3f75feae0303e58d953eb06a9e79",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-herkenning-na-320.png",
+   "bytes": 82186,
+   "sha256": "f78439d788a23712c4e348ebe4a6fcb25de2c5d28d6ca2215aaf46eed1fa808a",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-herkenning-na-390-volledig.png",
+   "bytes": 678145,
+   "sha256": "507f8b0f86bf7d896956fd3d32b5d33c8c4c79f5c01e7fb22f68ff22a0eb4352",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-herkenning-na-390.png",
+   "bytes": 86300,
+   "sha256": "23fa514fce30968da662bb7e5aa5f8617cc15efc678e50e8fccac51592b23aee",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-leefwijze-na-320-volledig.png",
+   "bytes": 492234,
+   "sha256": "9896e3afaa513af85be1dd239821366741bda4ebb248e5fb0139e988e278551d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-leefwijze-na-320.png",
+   "bytes": 86242,
+   "sha256": "372d663a737e3961f3f150fbf15fc8bdc65bfcbf1daaef1a216a72c4f2665a58",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-leefwijze-na-390-volledig.png",
+   "bytes": 563886,
+   "sha256": "81722350ab36df2d7abe05d9aa071239f1288b91c9e9314c6e353703c4705b1e",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-leefwijze-na-390.png",
+   "bytes": 89864,
+   "sha256": "9e6d61518ae027730f568f06b2411d3932f43c21395881fc4d0e82d8f27477d4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-overzicht-na-320-volledig.png",
+   "bytes": 339709,
+   "sha256": "a0f0ccb09631b6c04b5ee2688f4955ed75c64f3795470013f39116d8299ae545",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-overzicht-na-320.png",
+   "bytes": 231622,
+   "sha256": "3a5971f4ac6cac34c986a7896422499f2ecea605d4bda3234e1d1d98904316d5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-overzicht-na-390-volledig.png",
+   "bytes": 414299,
+   "sha256": "8708b2c4cd41bca7853a7ea9ddf9ad0a5bf805171d54719702daff78d06b020f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-overzicht-na-390.png",
+   "bytes": 301338,
+   "sha256": "b686ce699bde87d1027969860ef18c20497003b572933ad0ffa43b06bfec0f1b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-sp090-na-320.png",
+   "bytes": 138711,
+   "sha256": "3415ea288d10d2c63b75c0c6d3f7b74364a09ae251f2a74b2af58d7c25d4570d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-sp090-na-390.png",
+   "bytes": 167172,
+   "sha256": "9c08257fffa7a177d68d5a206ccaaaa7424a46975fe75f1bc2143be5429abd35",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-sp129-na-320.png",
+   "bytes": 136523,
+   "sha256": "f1ffde27055971785ea7924ac85707eced7f64da54dbe3ddd792c80882c0737a",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-sp129-na-390.png",
+   "bytes": 163692,
+   "sha256": "bdae18c7f612a41c81bf1a42c4c53dd5b58ea52d53c87139b9900e171918398c",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-waar-na-320-volledig.png",
+   "bytes": 127970,
+   "sha256": "235a4803fa4562a3da48b3bb9ceb6d55cdfff2eb9300da3ceaaaff74ef611fe6",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-waar-na-320.png",
+   "bytes": 101606,
+   "sha256": "277f319a90c64ecc98c4644c5042cbe4667ebed52cbc81320309f9fd82a5d52e",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-waar-na-390-volledig.png",
+   "bytes": 137071,
+   "sha256": "6c473d48c1de3bfce316102171335b103e8cefb5b6b541e835dd398386caf80e",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp089-waar-na-390.png",
+   "bytes": 108219,
+   "sha256": "ef3d03e3355d9f6e65476a5d8eb3b12af7cbcbc29a606b21edcfa3132084a61d",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-herkenning-na-320-volledig.png",
+   "bytes": 571548,
+   "sha256": "92fd087bcb14e45b8b4bdc50abe16ecd77efa84e7a65df33d30832d6aa07ec75",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-herkenning-na-320.png",
+   "bytes": 80214,
+   "sha256": "77ff8d5dd30972f3b44ba4afd1474446ceadc6b03ca8edabe76ebc42f7f187d4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-herkenning-na-390-volledig.png",
+   "bytes": 654369,
+   "sha256": "2fdc0bdff5520ebf422e1509d47a4c86101bcf976adf69f1ad975d44c032bc03",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-herkenning-na-390.png",
+   "bytes": 83434,
+   "sha256": "3d846db493dd42c1b871f24113e0159d5a99bdc1e15796c6d4e49e61c3acaedd",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-leefwijze-na-320-volledig.png",
+   "bytes": 534394,
+   "sha256": "8c8c45035da7fa1ecbbbc91aff1a4659312076706faba426e5c4fa9c819b7c59",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-leefwijze-na-320.png",
+   "bytes": 89688,
+   "sha256": "bf465640fe56e9f05d6cb081124c959d89526f79088c76255dc0f8b6a635d031",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-leefwijze-na-390-volledig.png",
+   "bytes": 621535,
+   "sha256": "3cb13d6df7fd47dd4d4c2bd1642ad05439cf3744dd6ee183b837d6ddf2c79eb4",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-leefwijze-na-390.png",
+   "bytes": 94960,
+   "sha256": "da30f66739a434062d9226ed92a226bc00f8acc53e954877698fe1922a74fc41",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-overzicht-na-320-volledig.png",
+   "bytes": 358321,
+   "sha256": "05d960832f66b83af47b8a5f1f60039296de065c58f07e375864be58f2127de2",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-overzicht-na-320.png",
+   "bytes": 256558,
+   "sha256": "0874295782bdff29ea170a90d200205c05b337b2eaf2e30aecf61e0794491be5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-overzicht-na-390-volledig.png",
+   "bytes": 445152,
+   "sha256": "c0746cce172088ddf11b49dea06e410203e076945e18f370d727068c986cb2af",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-overzicht-na-390.png",
+   "bytes": 335295,
+   "sha256": "9f2d679c4f8170874cc27a04099720c22690233cb710b560decfe40b2ea1e318",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-sp089-na-320.png",
+   "bytes": 138850,
+   "sha256": "f83f41d6e52d89bd132987a51440eb5413ba274617ada4fef179f6c0c03fd72b",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-sp089-na-390.png",
+   "bytes": 167616,
+   "sha256": "abed56f09f74f95f2a6adac93ee2c6b8de4f06faa14fbf93075ea82c419d0cc5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-waar-na-320-volledig.png",
+   "bytes": 131396,
+   "sha256": "2ffeee38632b4b08d4f533a0b31464566d75352553462dad2c3e0e19486cdc3f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-waar-na-320.png",
+   "bytes": 96060,
+   "sha256": "230e7d6b934810c6aabc5c21d4fa29a71beb0d9c756abba5da64d7a7a7a31ef5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-waar-na-390-volledig.png",
+   "bytes": 136753,
+   "sha256": "b7623c4ed8be5decb05d3016be45c8283af8f4305dc1bad67a508b5f1fa276a5",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp090-waar-na-390.png",
+   "bytes": 102022,
+   "sha256": "9b6205387b4a84c70720cb416cb5b282c663c2a0535afd3c61ad85afffb5e403",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp121-sp086-na-320.png",
+   "bytes": 137056,
+   "sha256": "96e0409f2d9958a30ddfb3411a130e092dd353fc15071ea8a374c5edf95f2ddf",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp121-sp086-na-390.png",
+   "bytes": 158533,
+   "sha256": "9166b0b8bc95691c74b4155f91243f11ce43565079a51ff19ab67c410e9fbc44",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp123-sp086-na-320.png",
+   "bytes": 136233,
+   "sha256": "d88452565b70306f383b7dd12e916f48cdc734b23a39debf6e1c23eccec4f31f",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp123-sp086-na-390.png",
+   "bytes": 160141,
+   "sha256": "f81eac0b729a50553b4c60d280d99b953a83b8670b6136a8d558d2e729b1ac9c",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp129-sp089-na-320.png",
+   "bytes": 136799,
+   "sha256": "03c2411fb060895700a7b03f0a92cb0c95c822ae16fb17f929a4b01e83b97ecd",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp129-sp089-na-390.png",
+   "bytes": 163952,
+   "sha256": "c4de411cd21708f7c78d0d899d22b6b1cfc3eebcff30fd6ba9432e9533b37d89",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp243-sp085-na-320.png",
+   "bytes": 128809,
+   "sha256": "c329fb3ff65ecc8d7aaaba68c46c99d028912d5701abf9362490d3860a98b148",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "na/sp243-sp085-na-390.png",
+   "bytes": 149815,
+   "sha256": "9dc0c07493715eb6aca0af9e417bf04e28197a566abab610fbdc9487d8c62878",
+   "zip": "schermbewijs-b42-na.zip"
+  },
+  {
+   "pad": "voor/sp081-sp085-voor-320.png",
+   "bytes": 83245,
+   "sha256": "01a04f7d6938c0c9251d94c6e2d9dfce2c210be44240e076b411a4715861a2c6",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp081-sp085-voor-390.png",
+   "bytes": 83116,
+   "sha256": "eec78a651dbb801ea3795d331bb606ded125a5756545416e754decf1d3e1f16d",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp084-sp085-voor-320.png",
+   "bytes": 80904,
+   "sha256": "a2881539492ca19a0b2df80d46c4eeaec54cb51a3d21d6a4c3eff5e2a4653ea7",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp084-sp085-voor-390.png",
+   "bytes": 82148,
+   "sha256": "b75f81c4422405d66d94a8e874a3eef4fb8fad66d4e3b9cc2730c5b52043728e",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-herkenning-voor-320-volledig.png",
+   "bytes": 546715,
+   "sha256": "8219bcfc2657fc43d6d62bc0c9f2a704f8507942100419fec4569adf436ada42",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-herkenning-voor-320.png",
+   "bytes": 78717,
+   "sha256": "1b88205aa18911035769f70eecab247a8b7ef3aff3488f03538ce6e33bd803c3",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-herkenning-voor-390-volledig.png",
+   "bytes": 611927,
+   "sha256": "3e1ea82af91800999dfb6ab2dc370abc9b5658ee7989b0d1313968b833c2598a",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-herkenning-voor-390.png",
+   "bytes": 81582,
+   "sha256": "b411f0fb74010ab2901117c876ebcdfeaaf1e7e4e0974d91e1b5a258ca5ac378",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-leefwijze-voor-320-volledig.png",
+   "bytes": 462218,
+   "sha256": "a2784a5dd9d59ff33c446db9248d3e3ebde08887f2f4f083d24c725c1b92b9e2",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-leefwijze-voor-320.png",
+   "bytes": 86243,
+   "sha256": "bfbb9b1c11b2817f77a0da37e029379956a3ead7931dc527d9c4b3a373d8fdc0",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-leefwijze-voor-390-volledig.png",
+   "bytes": 526615,
+   "sha256": "426a4ed0eb29701a1553763da8170eb3ff76ec19715a8b3d8ff34b123733ee5f",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-leefwijze-voor-390.png",
+   "bytes": 94801,
+   "sha256": "b976ae6d47f6526bd0fc9eb7c19a57af7a828870216bbeafbdf7696840e0e6f9",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-overzicht-voor-320-volledig.png",
+   "bytes": 322040,
+   "sha256": "6bd50459857be23a266e5e8e7e1ee796f76e8313919951f0d0f9b80d3325f826",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-overzicht-voor-320.png",
+   "bytes": 221680,
+   "sha256": "128e7b6210750a064049062ea12684c239f798e797cd537b616144a823a49232",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-overzicht-voor-390-volledig.png",
+   "bytes": 390987,
+   "sha256": "da221d99354d134b46767689885ed09be7e03f5ef9bcfcedbfbff0dcbbd90c51",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-overzicht-voor-390.png",
+   "bytes": 286698,
+   "sha256": "7bdbb066922171cf70fb3c82f45cbd7cb5a431170d45931e682e5d93c3427435",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp081-voor-320.png",
+   "bytes": 83342,
+   "sha256": "7c850b77eb7b267c1e9fe36d105bb485ea8658046da50554c7ad4df20b0b3c63",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp081-voor-390.png",
+   "bytes": 83287,
+   "sha256": "3085e0df56173eb71797815dc078cc861f0f381f831312a9cbdb6b952a8f82a6",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp084-voor-320.png",
+   "bytes": 81350,
+   "sha256": "65a580b298d660d0b5723a88182e36980e028aef8d1fc161b3b7e254c2e98135",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp084-voor-390.png",
+   "bytes": 81746,
+   "sha256": "3dbb146e3994f8cd8f032ab29ecba3b3e90a9920381a10e270caba6aa09243e7",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp243-voor-320.png",
+   "bytes": 128522,
+   "sha256": "e0df80be0becff337dd548cc1dad36a82b588ba497c5522314cbf96e708baab8",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-sp243-voor-390.png",
+   "bytes": 149666,
+   "sha256": "302c46af55b4b939bd7b4e69157c0b467fa159c5b7005694d6404957cbd9d5af",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-waar-voor-320-volledig.png",
+   "bytes": 120565,
+   "sha256": "0889d90c207d9fc71a4b9d6ccfa690940b20e0b35d1a499d1e15ac11c6235d19",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-waar-voor-320.png",
+   "bytes": 90684,
+   "sha256": "2356ba8a6a1c72e93131520218ecca9fcef72debb9921ee22f2626cb9c80053e",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-waar-voor-390-volledig.png",
+   "bytes": 125386,
+   "sha256": "b0c7a0ae6d9dd608e6cff7d48f31d0e8ac908be9923644dba0bb964b250a03b7",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp085-waar-voor-390.png",
+   "bytes": 94916,
+   "sha256": "e14bb16ab37ecac29cad6ad997518bf4017a7148e6cd7b795fb839a6f4aadf34",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-herkenning-voor-320-volledig.png",
+   "bytes": 580950,
+   "sha256": "391cbcc001eb1bfd7c527e2db298d553f56bbb23531c053f1a2777dda4a7bd19",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-herkenning-voor-320.png",
+   "bytes": 82654,
+   "sha256": "5b64bf5a52d117141f003b3a450daccea759b87628ef4f27509254fb7c8f66e2",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-herkenning-voor-390-volledig.png",
+   "bytes": 665206,
+   "sha256": "bac566457d83ccf131bc8e2ed23f2812c96d9a16d2d5a41e134c230de92f30f9",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-herkenning-voor-390.png",
+   "bytes": 84159,
+   "sha256": "a1155efab7acb9d790af18bd97d2c946ea5fcc2e66edcc567c2cce5b81bbfcfd",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-leefwijze-voor-320-volledig.png",
+   "bytes": 460396,
+   "sha256": "672083ce6138e15b62e6a980f60afacdaf621b160dfbe060fad05831e9345fef",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-leefwijze-voor-320.png",
+   "bytes": 83164,
+   "sha256": "930ad5601018013a0504405be591a79eecd46e93ea26e036c2c3643716998cf7",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-leefwijze-voor-390-volledig.png",
+   "bytes": 543406,
+   "sha256": "195d98596a69829b03b0ff5a8d9290c55e858b0664a93b113ee5a6c4a856a02b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-leefwijze-voor-390.png",
+   "bytes": 88275,
+   "sha256": "029cf0f74c2f9ca8c34e681ccc57d0f87a04669fd11c491abfa1796508d55bb1",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-overzicht-voor-320-volledig.png",
+   "bytes": 355422,
+   "sha256": "650dd2f37756846cbad9891b9c19624e6dffd473f66da1008e308cd476b0f102",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-overzicht-voor-320.png",
+   "bytes": 257365,
+   "sha256": "3638ff5ebcb261e2f30b871af5f05391094e647da84cd0bdc2313fdb6c7e0d6d",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-overzicht-voor-390-volledig.png",
+   "bytes": 441026,
+   "sha256": "d998c040c06f2b315647e32a31011988ed3cf55924416bc35bdba9417d7e64f4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-overzicht-voor-390.png",
+   "bytes": 332318,
+   "sha256": "fefd6726ba51ece81d86ae15f6c2f129341f9bf1860ed346e079be7b70b53c20",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-sp121-voor-320.png",
+   "bytes": 137491,
+   "sha256": "85b4adf788cb6ed0913577721f8b3868e27cbce389fe1387e16271c779324612",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-sp121-voor-390.png",
+   "bytes": 158492,
+   "sha256": "3cf55599c46f9e0f807116c848527278bcc6db2fa2f7e5fca67ea2b2552b3203",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-sp123-voor-320.png",
+   "bytes": 136410,
+   "sha256": "3b8927d7723e57640cf7d15f49e866340c6a2b86a5095c04186ea99c40d34160",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-sp123-voor-390.png",
+   "bytes": 159783,
+   "sha256": "080231c33d18e69494ddbcae0fd50352a03c6b1433cd9f8fd34f0faa34ef6754",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-waar-voor-320-volledig.png",
+   "bytes": 128760,
+   "sha256": "4121b54366ab807dc35e03ea6dfa17eed74836400c07a1477a4c1d3cda3cbd41",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-waar-voor-320.png",
+   "bytes": 100568,
+   "sha256": "39a17e556bea6bf9eb19d94f2e3bc55254204b657a8588c3d4f27d6253890735",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-waar-voor-390-volledig.png",
+   "bytes": 135769,
+   "sha256": "348ba56124988598d5e12aabfecc2976da5aad10fd1ee167fd70aa78586121b0",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp086-waar-voor-390.png",
+   "bytes": 107500,
+   "sha256": "62045783472fbac074eff49878c0324bab41063e9a9144813b5915b6c73f16c0",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-herkenning-voor-320-volledig.png",
+   "bytes": 169893,
+   "sha256": "35f6b675926e8e65c8704cb3a649b229d425893767ade09a50333152624ce63d",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-herkenning-voor-320.png",
+   "bytes": 81142,
+   "sha256": "ae2e1684ec5399553d329377b51343769e931caffe28f0e41a4ddb6ca55f9a92",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-herkenning-voor-390-volledig.png",
+   "bytes": 187807,
+   "sha256": "f0b4614e8e1ce8b0a221332b61133f85375c50f0def1844b2d44a60e028fec4c",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-herkenning-voor-390.png",
+   "bytes": 86749,
+   "sha256": "8e391c7336bf687c46cb63dd81da0b1f69b857fb31a5a8692cab00764e047edd",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-leefwijze-voor-320-volledig.png",
+   "bytes": 160103,
+   "sha256": "6d195be07af61911aff23238da42b3ebc3a6f78d0e2828bf3acefcc626a6f8b1",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-leefwijze-voor-320.png",
+   "bytes": 84516,
+   "sha256": "430faa9ddb6451d5dce1d49498e72161d76388e2f7f4dc672341f6b1e1710dc0",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-leefwijze-voor-390-volledig.png",
+   "bytes": 178372,
+   "sha256": "97037493e8ebbf0f8be78c0de3a2c70f5a838b1e1e1a3e12289e19d369b8aa09",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-leefwijze-voor-390.png",
+   "bytes": 92675,
+   "sha256": "5fe6c4eb370f04ec9a80ee9020cae2ee4852da014950614e764b155f2b89a433",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-overzicht-voor-320-volledig.png",
+   "bytes": 157663,
+   "sha256": "b36481fe79ee5f0f827fa61670f28088c3cbf6c84574db8b342c5f2d1c88e81a",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-overzicht-voor-320.png",
+   "bytes": 122721,
+   "sha256": "cdbd5906b6ee6fae573390e41185322b2703358e1ac472e67888d03ee929faf3",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-overzicht-voor-390-volledig.png",
+   "bytes": 175819,
+   "sha256": "7db0ae4fd364e9c6c1a444811a9cb2ea0645beddf88e1b354e68bfd6d87e97e3",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-overzicht-voor-390.png",
+   "bytes": 139904,
+   "sha256": "d89b506ab419bace0284ac678e9e4eaae6b77944530efabfb76d1f1f0be57955",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-waar-voor-320-volledig.png",
+   "bytes": 107351,
+   "sha256": "12ccb030d733cfa81e73af526f0fd6f12142cf0b47033b2a26cf4d681675cd73",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-waar-voor-320.png",
+   "bytes": 95925,
+   "sha256": "18f021fc3af49c952df8557aff4582b3851110afd870e092ab0949d87f3c4901",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-waar-voor-390-volledig.png",
+   "bytes": 115530,
+   "sha256": "da063b042800532fbbabb3150a6165eaba3a68b098c796b8f48e332e65a6e640",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp087-waar-voor-390.png",
+   "bytes": 101502,
+   "sha256": "f5801372ca8c20dc3d541885bd23d070e6395c1e655e02ce3dc898a3c2322b33",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-herkenning-voor-320-volledig.png",
+   "bytes": 177212,
+   "sha256": "9613eb66137426d90dea2ecc8f2b956720403ee4bbb5dc8467348dbf86c6b19b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-herkenning-voor-320.png",
+   "bytes": 86708,
+   "sha256": "4b50a043b1ef0d42138ba27d413d693baeedcc91861cfc553f0d3ab2bbbac716",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-herkenning-voor-390-volledig.png",
+   "bytes": 195885,
+   "sha256": "fb0665c3942a793e9464f1dccb190c6abbb6774366c4975135536346b52bad0b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-herkenning-voor-390.png",
+   "bytes": 90540,
+   "sha256": "71674c1c332d543edf66d2bf3495d3c295c6411a5a5ba6f46319222e100505f9",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-leefwijze-voor-320-volledig.png",
+   "bytes": 160716,
+   "sha256": "37aa6df53bae9ccd2e0a7e04c2c7e3bd52bc44a41d24f403f2fd375c1b29a568",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-leefwijze-voor-320.png",
+   "bytes": 84537,
+   "sha256": "61f1b1c8f56f39dd5de238e71c5d03a5f801b54e7abb32b0ab71b03f44d89dbd",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-leefwijze-voor-390-volledig.png",
+   "bytes": 179446,
+   "sha256": "b9b6a71f3f3e5f2ad499a179f1f718153e0f2dea04ecf096ab32687c0100468c",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-leefwijze-voor-390.png",
+   "bytes": 92844,
+   "sha256": "1d5dff09a20ff1a0ee117761c74c7dc3996b47de0aaa35201b97bd926ebd2aa4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-overzicht-voor-320-volledig.png",
+   "bytes": 158216,
+   "sha256": "7d1f202465ca7c3ec6c039e07e1bcba5da05fadf0e5868b41325d49be50927eb",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-overzicht-voor-320.png",
+   "bytes": 123298,
+   "sha256": "7b8312fed24b177ea41ff645b81cf1255fb5635a46b06dae3d9ea12eadd4de8b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-overzicht-voor-390-volledig.png",
+   "bytes": 176803,
+   "sha256": "cf13e2e30bfcf95ea293ca7fe9284ceba799aa4d5551c6b74a96a2a9fa046dd5",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-overzicht-voor-390.png",
+   "bytes": 138335,
+   "sha256": "1b91ba50c6bc829cf38d29ebcb91819d2faafb83425bcf465c7e31d649ad47a6",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-waar-voor-320-volledig.png",
+   "bytes": 109787,
+   "sha256": "a55db45fa1f8124b161ca212983436fafc5dcf6f0f7e6cefa562609f225445a9",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-waar-voor-320.png",
+   "bytes": 97533,
+   "sha256": "60dfee43c4704d781ef8683814269905e3a1074e729dc88a15e38611ad9c5d78",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-waar-voor-390-volledig.png",
+   "bytes": 118473,
+   "sha256": "765b7766b4141b4b0ffe90da3df1b26a2bc7b03c16cf1f83d8343aab7d0ab993",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp088-waar-voor-390.png",
+   "bytes": 103737,
+   "sha256": "c4586d638754195505ee7623bb920fdc0dfd0807b8dd312a857c2fa0a3e44c6b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-herkenning-voor-320-volledig.png",
+   "bytes": 606458,
+   "sha256": "64073ee743e0256f99393fee4520ff9cc738856bfd1becfac56d2de79f8f4759",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-herkenning-voor-320.png",
+   "bytes": 82186,
+   "sha256": "f78439d788a23712c4e348ebe4a6fcb25de2c5d28d6ca2215aaf46eed1fa808a",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-herkenning-voor-390-volledig.png",
+   "bytes": 678498,
+   "sha256": "cbba24cae076069eb5d8dfb725cada6cddcf19397076603e85ae05e3ddaff0c3",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-herkenning-voor-390.png",
+   "bytes": 86300,
+   "sha256": "23fa514fce30968da662bb7e5aa5f8617cc15efc678e50e8fccac51592b23aee",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-leefwijze-voor-320-volledig.png",
+   "bytes": 441922,
+   "sha256": "cc9efbd5539cf310b9ec956af0dcdd380948ad9d482cc36091a95a6ed424b1fa",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-leefwijze-voor-320.png",
+   "bytes": 84131,
+   "sha256": "aaaecae404ae79f8abab003607e256f1d53fc86300fcf18a1a70d2e544347ecb",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-leefwijze-voor-390-volledig.png",
+   "bytes": 514245,
+   "sha256": "ad8499f93ea2c91218bd7aea45f046a49081231deba2b81eb9b8186aa6d5a6ca",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-leefwijze-voor-390.png",
+   "bytes": 87975,
+   "sha256": "d86fefff3f6b94c8e0549c47d422193ab0ec6542dfa7376f962e2917f4d787e4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-overzicht-voor-320-volledig.png",
+   "bytes": 339988,
+   "sha256": "6cde9e8ea75d328451a031d58422c13eaa9fc096ccb42971db6f3a95b182f6a9",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-overzicht-voor-320.png",
+   "bytes": 231622,
+   "sha256": "3a5971f4ac6cac34c986a7896422499f2ecea605d4bda3234e1d1d98904316d5",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-overzicht-voor-390-volledig.png",
+   "bytes": 414506,
+   "sha256": "5d448dde511d7f74fc1b3887f077ad6e9948698c97e411366dde0dee4aedecbe",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-overzicht-voor-390.png",
+   "bytes": 301236,
+   "sha256": "c87b7069b6380c6689fce90692ea64748924f93ca4108b746e48ca3df3f7ddee",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-sp090-voor-320.png",
+   "bytes": 138711,
+   "sha256": "3415ea288d10d2c63b75c0c6d3f7b74364a09ae251f2a74b2af58d7c25d4570d",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-sp090-voor-390.png",
+   "bytes": 167172,
+   "sha256": "9c08257fffa7a177d68d5a206ccaaaa7424a46975fe75f1bc2143be5429abd35",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-sp129-voor-320.png",
+   "bytes": 136530,
+   "sha256": "5496ef536b85b4451dcc5d6769dc5a10882f347e9f6beb7d0f043a669727130a",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-sp129-voor-390.png",
+   "bytes": 163692,
+   "sha256": "bdae18c7f612a41c81bf1a42c4c53dd5b58ea52d53c87139b9900e171918398c",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-waar-voor-320-volledig.png",
+   "bytes": 127996,
+   "sha256": "b7eb5980c7c7d54eadadf6eb3efdf88e185f80db6b0022faa8e54c5182fa3389",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-waar-voor-320.png",
+   "bytes": 101542,
+   "sha256": "dc0acd110ba57a671ca2ef13dc86df609596026c75e98b88c8b12432c59264e2",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-waar-voor-390-volledig.png",
+   "bytes": 137008,
+   "sha256": "ed864183102d177df1d84efe2116c9dd768f87ace6a46c99d98ce810ee70dd30",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp089-waar-voor-390.png",
+   "bytes": 108227,
+   "sha256": "59293969b351ad0355238aa31294dbd8564cd4964a6834b53fd94d50209803e5",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-herkenning-voor-320-volledig.png",
+   "bytes": 571548,
+   "sha256": "92fd087bcb14e45b8b4bdc50abe16ecd77efa84e7a65df33d30832d6aa07ec75",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-herkenning-voor-320.png",
+   "bytes": 80214,
+   "sha256": "77ff8d5dd30972f3b44ba4afd1474446ceadc6b03ca8edabe76ebc42f7f187d4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-herkenning-voor-390-volledig.png",
+   "bytes": 654369,
+   "sha256": "2fdc0bdff5520ebf422e1509d47a4c86101bcf976adf69f1ad975d44c032bc03",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-herkenning-voor-390.png",
+   "bytes": 83434,
+   "sha256": "3d846db493dd42c1b871f24113e0159d5a99bdc1e15796c6d4e49e61c3acaedd",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-leefwijze-voor-320-volledig.png",
+   "bytes": 473984,
+   "sha256": "f31faba0c40fce4b358ffb9b86a58e0b71a3acf3d4dc5494657bf340f4a7e446",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-leefwijze-voor-320.png",
+   "bytes": 89240,
+   "sha256": "13555c0239dd360983513e2a5bc49e66b489efa8da8916055721e8f28bac2da4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-leefwijze-voor-390-volledig.png",
+   "bytes": 561636,
+   "sha256": "104e88250c0d9ffcf0bfe75c28d3e21b51b8b3912fb939dbc642739f3c8418f4",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-leefwijze-voor-390.png",
+   "bytes": 92943,
+   "sha256": "e0dc59662c9b03bd0d975542060481bf47ce515a0a1bb6cf6ee2fdfefebff49b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-overzicht-voor-320-volledig.png",
+   "bytes": 358276,
+   "sha256": "85b4f74f72d1999cb6cd5dd9df6c876c40c8c3c291000dd27860164ac243276a",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-overzicht-voor-320.png",
+   "bytes": 256508,
+   "sha256": "3b1f52d1f957ea6d71fe3053a8eefb9d49b019351f1e9a31daff4d116b4ea456",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-overzicht-voor-390-volledig.png",
+   "bytes": 445152,
+   "sha256": "c0746cce172088ddf11b49dea06e410203e076945e18f370d727068c986cb2af",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-overzicht-voor-390.png",
+   "bytes": 335295,
+   "sha256": "9f2d679c4f8170874cc27a04099720c22690233cb710b560decfe40b2ea1e318",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-sp089-voor-320.png",
+   "bytes": 138850,
+   "sha256": "f83f41d6e52d89bd132987a51440eb5413ba274617ada4fef179f6c0c03fd72b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-sp089-voor-390.png",
+   "bytes": 167616,
+   "sha256": "abed56f09f74f95f2a6adac93ee2c6b8de4f06faa14fbf93075ea82c419d0cc5",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-waar-voor-320-volledig.png",
+   "bytes": 131447,
+   "sha256": "99e9d4148545b53931bf10de443ce4afcec12565753cbbc128e6cebb190744a8",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-waar-voor-320.png",
+   "bytes": 96058,
+   "sha256": "cc922f6bc70f8d362770faa0f54e38a09e53c6ee9e4846a65c6166b0806e1e22",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-waar-voor-390-volledig.png",
+   "bytes": 136753,
+   "sha256": "b7623c4ed8be5decb05d3016be45c8283af8f4305dc1bad67a508b5f1fa276a5",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp090-waar-voor-390.png",
+   "bytes": 102022,
+   "sha256": "9b6205387b4a84c70720cb416cb5b282c663c2a0535afd3c61ad85afffb5e403",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp121-sp086-voor-320.png",
+   "bytes": 137056,
+   "sha256": "96e0409f2d9958a30ddfb3411a130e092dd353fc15071ea8a374c5edf95f2ddf",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp121-sp086-voor-390.png",
+   "bytes": 158533,
+   "sha256": "9166b0b8bc95691c74b4155f91243f11ce43565079a51ff19ab67c410e9fbc44",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp123-sp086-voor-320.png",
+   "bytes": 136216,
+   "sha256": "ce3bef73c75db6f6aebbc879ede18954e7877947151133e9ca3b0b8df7ceac2b",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp123-sp086-voor-390.png",
+   "bytes": 160141,
+   "sha256": "f81eac0b729a50553b4c60d280d99b953a83b8670b6136a8d558d2e729b1ac9c",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp129-sp089-voor-320.png",
+   "bytes": 136842,
+   "sha256": "a58653855fb03d54ed8fa950f1729a69fe044ad10d49093f1a12d2368c9594be",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp129-sp089-voor-390.png",
+   "bytes": 163952,
+   "sha256": "c4de411cd21708f7c78d0d899d22b6b1cfc3eebcff30fd6ba9432e9533b37d89",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp243-sp085-voor-320.png",
+   "bytes": 128736,
+   "sha256": "48d609f1cacbf830a2633178ce02d1cfd574e863e7a72f6b4d3126196f12f4ec",
+   "zip": "schermbewijs-b42-voor.zip"
+  },
+  {
+   "pad": "voor/sp243-sp085-voor-390.png",
+   "bytes": 149815,
+   "sha256": "9dc0c07493715eb6aca0af9e417bf04e28197a566abab610fbdc9487d8c62878",
+   "zip": "schermbewijs-b42-voor.zip"
+  }
+ ]
+}

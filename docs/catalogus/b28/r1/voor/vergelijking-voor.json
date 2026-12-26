@@ -1,0 +1,224 @@
+{
+ "sp034>sp174-320": {
+  "route": "soortkaart Staartmees: knop \"Foto ontbreekt Vergelijk met Zwarte Mees Foto’s\"",
+  "eerste_suggestie_id": "sp174",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Mees Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "StaartmeesAegithalos caudatus",
+   "Zwarte MeesPeriparus ater"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Staart en kop",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp174>sp034-320": {
+  "route": "soortkaart Zwarte Mees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Staartmees",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s",
+  "kiezer_top8": [
+   "sp034",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Zwarte MeesPeriparus ater",
+   "StaartmeesAegithalos caudatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Staart en kop",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp034>sp174-390": {
+  "route": "soortkaart Staartmees: knop \"Foto ontbreekt Vergelijk met Zwarte Mees Foto’s\"",
+  "eerste_suggestie_id": "sp174",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Mees Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "StaartmeesAegithalos caudatus",
+   "Zwarte MeesPeriparus ater"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Staart en kop",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Staartmees Zwarte Mees Staart Langer dan het lichaam Duidelijk korter Kop Overwegend licht, vaak met donkere zijkruinstrepen Zwarte kap, lichte wang en lichte nekvlek Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp174>sp034-390": {
+  "route": "soortkaart Zwarte Mees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Staartmees",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s",
+  "kiezer_top8": [
+   "sp034",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Zwarte MeesPeriparus ater",
+   "StaartmeesAegithalos caudatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Staart en kop Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   },
+   {
+    "rol": "Staart en kop",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Mees Staartmees Staart Duidelijk korter Langer dan het lichaam Kop Zwarte kap, lichte wang en lichte nekvlek Overwegend licht, vaak met donkere zijkruinstrepen Kijk in zijaanzicht naar de hele staart. Van voren lijkt die veel korter. Beide zijn kleine vogels met lichte en donkere kopdelen. De lange staart onderscheidt de Staartmees bij goed zicht.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

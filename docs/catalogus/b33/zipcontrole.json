@@ -1,0 +1,12 @@
+{
+ "zip": "schermbewijs-b33.zip",
+ "zip_bytes": 46772224,
+ "zip_sha256": "5ad7720d2fa6856789275dc94b12dd5b52cffa97373f48d653328ab3a386d488",
+ "bestanden": 208,
+ "bytes": 46710194,
+ "referentie": "git show 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e:docs/catalogus/b33/<pad>",
+ "testzip": "OK",
+ "manifest_in_zip_gelijk_aan_los_manifest": true,
+ "resultaat": "identiek",
+ "png_buiten_zip_na_verwijdering": 0
+}

@@ -1,0 +1,48 @@
+{
+ "zip": "schermbewijs-anwb-r1.zip",
+ "rondemap": "docs/catalogus/anwb-r1",
+ "aantal": 8,
+ "hash": "sha256",
+ "bestanden": [
+  {
+   "pad": "png/sp052-320.png",
+   "bytes": 83409,
+   "sha256": "8652020c2c85c6577997fe13fae4b41da43dbf5937650e766fc472b6f69a841d"
+  },
+  {
+   "pad": "png/sp052-390.png",
+   "bytes": 87793,
+   "sha256": "4e34509c883043bf3e05c096c9036e465233b1798423443f8667d7e75098f169"
+  },
+  {
+   "pad": "png/sp055-320.png",
+   "bytes": 87965,
+   "sha256": "a0fedd00ba24df9ff541a1ff85106baee9c58da908beb48012d7b1ca3f3c8f4f"
+  },
+  {
+   "pad": "png/sp055-390.png",
+   "bytes": 90399,
+   "sha256": "65b3e0d471d0f23f60359e094907f3bf45d823908ca6463ca4b6440aff34af72"
+  },
+  {
+   "pad": "png/sp056-320.png",
+   "bytes": 107086,
+   "sha256": "90688bf7616a0dc6c7822933f9ac21f18dca6883051976ddbdb31498b4f6e820"
+  },
+  {
+   "pad": "png/sp056-390.png",
+   "bytes": 115298,
+   "sha256": "d11c6dbd6d11b244d4b1f87ae4be1d9ba7b4feba60a148d2d47d4c82c41e4bb2"
+  },
+  {
+   "pad": "png/sp058-320.png",
+   "bytes": 96387,
+   "sha256": "468d013b547f5ee440825af6d8de411d7a308cf47408fd74329bdf44b57cb52b"
+  },
+  {
+   "pad": "png/sp058-390.png",
+   "bytes": 103662,
+   "sha256": "24ad3a41fbf15366edf97602b2957bb6d332e4482c1bea5a4557a7f0556d8b49"
+  }
+ ]
+}

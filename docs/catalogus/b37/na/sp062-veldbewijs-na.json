@@ -1,0 +1,195 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 12–13 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 12–13 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Braamsluiper Curruca curruca · Lesser Whitethroat Zomergast Broedvogel ZANGERS Portret Braamsluiper met lichte keel, grijze kop en donkerdere wang op een hek. Meer kenmerken Foto ontbreekt Vergelijk met Grasmus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijze kopkap met donkergrijze oorstreek, scherpe witte keel en grijsbruine rug. Mannetje en vrouwtje lijken op elkaar; zang vaak een klepperende ratel. Herkenningskenmerken Lengte ca. 12–13 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Mannetje en vrouwtje lijken op elkaar: grijze kop, donkerder oorstreek, witte keel en grijsbruine rug. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Kleine grasmus met grijze kruin, iets donkerder oorstreek en een heel witte keel boven een vuilwitte onderzijde. Grijze kruin met vaak iets donkerder grijze oorstreek. Heel witte keel die afsteekt tegen de vuilwitte onderzijde. Bovendelen lichtbruin, zonder roestkleurige vleugelranden. Let op De Grasmus heeft ook een witte keel. Let op vleugel en poten. Kritische determinatieverschillen 1 Vleugel en poten Helpt Waar kijken Zijaanzicht Deze soort Geen roestoranje vleugelranden; grijze poten. Grasmus roestoranje vleugel en oranje poten. Bruikbaar als Goed licht op vleugel en poten. Uitzonderingen Bij slecht licht of een gesloten, verborgen vleugel blijft het verschil onzeker. Maakt sterker De zang (ratel na brabbelend begin) helpt. DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Oogt gedrongen en kortstaartig, met een effen grijsbruine rug. Gedrag Zingt alleen vanaf een zitplaats, zonder zangvlucht. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje zien er hetzelfde uit.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Snelle ratel, vaak na een snel, brabbelend begin. Roep Kort 'tik', als twee tikkende kiezels."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Mannetje en vrouwtje lijken op elkaar: grijze kop, donkerder oorstreek, witte keel en grijsbruine rug. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Kleine grasmus met grijze kruin, iets donkerder oorstreek en een heel witte keel boven een vuilwitte onderzijde. Grijze kruin met vaak iets donkerder grijze oorstreek. Heel witte keel die afsteekt tegen de vuilwitte onderzijde. Bovendelen lichtbruin, zonder roestkleurige vleugelranden. Let op De Grasmus heeft ook een witte keel. Let op vleugel en poten. Kritische determinatieverschillen 1 Vleugel en poten Helpt Waar kijken Zijaanzicht Deze soort Geen roestoranje vleugelranden; grijze poten. Grasmus roestoranje vleugel en oranje poten. Bruikbaar als Goed licht op vleugel en poten. Uitzonderingen Bij slecht licht of een gesloten, verborgen vleugel blijft het verschil onzeker. Maakt sterker De zang (ratel na brabbelend begin) helpt. DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Oogt gedrongen en kortstaartig, met een effen grijsbruine rug. Gedrag Zingt alleen vanaf een zitplaats, zonder zangvlucht. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje zien er hetzelfde uit. Zang en roep ZANG EN ROEP Zang Snelle ratel, vaak na een snel, brabbelend begin. Roep Kort 'tik', als twee tikkende kiezels. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Vrij talrijke broedvogel en zomergast. Aantal 20.000–25.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Sinds 1990 geen significante verandering; in de laatste twaalf jaar een toename van minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Broeden Diepe kom van grassen, laag in een boom of struik. De eileg loopt van eind april tot half juni, met een piek in mei. Trek Komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september is de trek bijna voorbij. Trekt via de Balkan, Israël en Egypte naar Oost-Afrika.",
+   "broeden_periode": "Eind april tot half juni, vooral in mei",
+   "broeden_tegels": "Eieren 4–5 Broedduur 11–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN Eind april tot half juni, vooral in mei Eieren 4–5 Broedduur 11–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1–2 Diepe kom van grassen, laag in een boom of struik. Voedsel Vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Gedrag Zingt vanaf een zitplaats en maakt geen zangvlucht. Trek Zomergast, komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september zijn bijna alle vogels weg. Trekt via de Balkan en Egypte naar Oost-Afrika. KENNISPROFIEL Status en trend Voorkomen Vrij talrijke broedvogel en zomergast. Aantal 20.000–25.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Sinds 1990 geen significante verandering; in de laatste twaalf jaar een toename van minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Broeden Diepe kom van grassen, laag in een boom of struik. De eileg loopt van eind april tot half juni, met een piek in mei. Trek Komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september is de trek bijna voorbij. Trekt via de Balkan, Israël en Egypte naar Oost-Afrika.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Struweel Boerenland Duinen Het talrijkst in duinen met doornstruweel en in kleinschalig boerenland met veel heggen op klei; ook in parken en tuinen. Mijdt grote bossen Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Het talrijkst in duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei. Ook in parken, tuinen en bermbeplanting; mijdt grote bossen."
+  },
+  "panel_text": "Braamsluiper Curruca curruca Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Struweel Boerenland Duinen Het talrijkst in duinen met doornstruweel en in kleinschalig boerenland met veel heggen op klei; ook in parken en tuinen. Mijdt grote bossen Leefgebied in detail In Nederland Het talrijkst in duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei. Ook in parken, tuinen en bermbeplanting; mijdt grote bossen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 12–13 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 12–13 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Braamsluiper Curruca curruca · Lesser Whitethroat Zomergast Broedvogel ZANGERS Portret Braamsluiper met lichte keel, grijze kop en donkerdere wang op een hek. Meer kenmerken Foto ontbreekt Vergelijk met Grasmus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijze kopkap met donkergrijze oorstreek, scherpe witte keel en grijsbruine rug. Mannetje en vrouwtje lijken op elkaar; zang vaak een klepperende ratel. Herkenningskenmerken Lengte ca. 12–13 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Mannetje en vrouwtje lijken op elkaar: grijze kop, donkerder oorstreek, witte keel en grijsbruine rug. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Kleine grasmus met grijze kruin, iets donkerder oorstreek en een heel witte keel boven een vuilwitte onderzijde. Grijze kruin met vaak iets donkerder grijze oorstreek. Heel witte keel die afsteekt tegen de vuilwitte onderzijde. Bovendelen lichtbruin, zonder roestkleurige vleugelranden. Let op De Grasmus heeft ook een witte keel. Let op vleugel en poten. Kritische determinatieverschillen 1 Vleugel en poten Helpt Waar kijken Zijaanzicht Deze soort Geen roestoranje vleugelranden; grijze poten. Grasmus roestoranje vleugel en oranje poten. Bruikbaar als Goed licht op vleugel en poten. Uitzonderingen Bij slecht licht of een gesloten, verborgen vleugel blijft het verschil onzeker. Maakt sterker De zang (ratel na brabbelend begin) helpt. DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Oogt gedrongen en kortstaartig, met een effen grijsbruine rug. Gedrag Zingt alleen vanaf een zitplaats, zonder zangvlucht. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje zien er hetzelfde uit.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Snelle ratel, vaak na een snel, brabbelend begin. Roep Kort 'tik', als twee tikkende kiezels."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Mannetje en vrouwtje lijken op elkaar: grijze kop, donkerder oorstreek, witte keel en grijsbruine rug. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Kleine grasmus met grijze kruin, iets donkerder oorstreek en een heel witte keel boven een vuilwitte onderzijde. Grijze kruin met vaak iets donkerder grijze oorstreek. Heel witte keel die afsteekt tegen de vuilwitte onderzijde. Bovendelen lichtbruin, zonder roestkleurige vleugelranden. Let op De Grasmus heeft ook een witte keel. Let op vleugel en poten. Kritische determinatieverschillen 1 Vleugel en poten Helpt Waar kijken Zijaanzicht Deze soort Geen roestoranje vleugelranden; grijze poten. Grasmus roestoranje vleugel en oranje poten. Bruikbaar als Goed licht op vleugel en poten. Uitzonderingen Bij slecht licht of een gesloten, verborgen vleugel blijft het verschil onzeker. Maakt sterker De zang (ratel na brabbelend begin) helpt. DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Oogt gedrongen en kortstaartig, met een effen grijsbruine rug. Gedrag Zingt alleen vanaf een zitplaats, zonder zangvlucht. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje zien er hetzelfde uit. Zang en roep ZANG EN ROEP Zang Snelle ratel, vaak na een snel, brabbelend begin. Roep Kort 'tik', als twee tikkende kiezels. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Vrij talrijke broedvogel en zomergast. Aantal 20.000–25.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Sinds 1990 geen significante verandering; in de laatste twaalf jaar een toename van minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Broeden Diepe kom van grassen, laag in een boom of struik. De eileg loopt van eind april tot half juni, met een piek in mei. Trek Komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september is de trek bijna voorbij. Trekt via de Balkan, Israël en Egypte naar Oost-Afrika.",
+   "broeden_periode": "Eind april tot half juni, vooral in mei",
+   "broeden_tegels": "Eieren 4–5 Broedduur 11–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN Eind april tot half juni, vooral in mei Eieren 4–5 Broedduur 11–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1–2 Diepe kom van grassen, laag in een boom of struik. Voedsel Vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Gedrag Zingt vanaf een zitplaats en maakt geen zangvlucht. Trek Zomergast, komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september zijn bijna alle vogels weg. Trekt via de Balkan en Egypte naar Oost-Afrika. KENNISPROFIEL Status en trend Voorkomen Vrij talrijke broedvogel en zomergast. Aantal 20.000–25.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Sinds 1990 geen significante verandering; in de laatste twaalf jaar een toename van minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen. Broeden Diepe kom van grassen, laag in een boom of struik. De eileg loopt van eind april tot half juni, met een piek in mei. Trek Komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september is de trek bijna voorbij. Trekt via de Balkan, Israël en Egypte naar Oost-Afrika.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Braamsluiper\" → lijstrij sp062 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Struweel Boerenland Duinen Het talrijkst in duinen met doornstruweel en in kleinschalig boerenland met veel heggen op klei; ook in parken en tuinen. Mijdt grote bossen Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Het talrijkst in duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei. Ook in parken, tuinen en bermbeplanting; mijdt grote bossen."
+  },
+  "panel_text": "Braamsluiper Curruca curruca Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Struweel Boerenland Duinen Het talrijkst in duinen met doornstruweel en in kleinschalig boerenland met veel heggen op klei; ook in parken en tuinen. Mijdt grote bossen Leefgebied in detail In Nederland Het talrijkst in duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei. Ook in parken, tuinen en bermbeplanting; mijdt grote bossen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

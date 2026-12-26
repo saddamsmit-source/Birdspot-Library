@@ -1,0 +1,472 @@
+{
+ "sp055>sp066-320": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp055-320": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp054-320": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp055-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp066-390": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Boomkruiper Snavel Kort, recht en spits Spits en duidelijk omlaaggebogen Staart Kort, vaak opgewipt Stijve staartveren als steun tegen de stam Gedrag Laag van struik naar struik Klimt spiraalsgewijs langs een stam omhoog Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp055-390": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": [
+   "sp065",
+   "sp055",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Winterkoning Snavel Spits en duidelijk omlaaggebogen Kort, recht en spits Staart Stijve staartveren als steun tegen de stam Kort, vaak opgewipt Gedrag Klimt spiraalsgewijs langs een stam omhoog Laag van struik naar struik Kijk naar snavel en houding. Beide vogels hebben bruine bovendelen. Beide zijn klein en bruin. Snavel, staart en houding geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp054-390": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp055-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

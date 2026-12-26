@@ -1,0 +1,248 @@
+{
+ "sp040>sp035-320": {
+  "route": "soortkaart Goudvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudvinkPyrrhula pyrrhula",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp040-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Goudvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GoudvinkPyrrhula pyrrhula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp040>sp035-390": {
+  "route": "soortkaart Goudvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudvinkPyrrhula pyrrhula",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp040-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Goudvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GoudvinkPyrrhula pyrrhula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

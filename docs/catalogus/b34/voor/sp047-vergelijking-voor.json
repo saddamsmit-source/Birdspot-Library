@@ -1,0 +1,464 @@
+{
+ "sp047>sp046-320": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zanglijster",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": [
+   "sp046",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kenmerk Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijsbruin, minder uitgesproken dan adult Vrij egaal warmbruin Bovendelen Valere tint en minder contrasterende kop/rug Lichte vlekjes op bruine veren Gehele bouw Doorgaans groter en forser Doorgaans kleiner en compacter Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp047-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kenmerk Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Vrij egaal warmbruin Grijsbruin, minder uitgesproken dan adult Bovendelen Lichte vlekjes op bruine veren Valere tint en minder contrasterende kop/rug Gehele bouw Doorgaans kleiner en compacter Doorgaans groter en forser Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp047>sp048-320": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\"",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "KoperwiekTurdus iliacus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp048>sp047-320": {
+  "route": "soortkaart Koperwiek: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KoperwiekTurdus iliacus",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp047>sp046-390": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zanglijster",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": [
+   "sp046",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kenmerk Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijsbruin, minder uitgesproken dan adult Vrij egaal warmbruin Bovendelen Valere tint en minder contrasterende kop/rug Lichte vlekjes op bruine veren Gehele bouw Doorgaans groter en forser Doorgaans kleiner en compacter Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Zanglijster Kop Grijs, contrasterend met de rug Bruin zonder lichtgrijze kap Borst Oranjegeel getint met donkere vlekken Licht met donkere pijlpuntige vlekken Rug en stuit Bruine mantel en grijze stuit Egaal bruin Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Vergelijk de stuit, rug en ondervleugeldekveren. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp047-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kenmerk Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken. Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart. Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Vrij egaal warmbruin Grijsbruin, minder uitgesproken dan adult Bovendelen Lichte vlekjes op bruine veren Valere tint en minder contrasterende kop/rug Gehele bouw Doorgaans kleiner en compacter Doorgaans groter en forser Een jeugdkleed kan soorten meer op elkaar laten lijken. Combineer kop, bouw, borst en context; de twee oorspronkelijke opnamen zijn door hun fotografen als juveniel beschreven. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Kramsvogel Kop Bruin zonder lichtgrijze kap Grijs, contrasterend met de rug Borst Licht met donkere pijlpuntige vlekken Oranjegeel getint met donkere vlekken Rug en stuit Egaal bruin Bruine mantel en grijze stuit Beoordeel de volledige vogel van opzij. Bij juvenielen zijn de kopkleuren minder uitgesproken; gebruik dan een apart jeugdvergelijkingspaar. Kijk naar de warmere ondervleugel van de Zanglijster en de grijze kop en stuit van de Kramsvogel. Vergelijk de stuit, rug en ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp047>sp048-390": {
+  "route": "soortkaart Kramsvogel: knop \"Foto ontbreekt Vergelijk met Koperwiek Foto’s\"",
+  "eerste_suggestie_id": "sp048",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koperwiek Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KramsvogelTurdus pilaris",
+   "KoperwiekTurdus iliacus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kramsvogel Koperwiek Kop Overwegend grijs bij volwassen vogels Duidelijke lichte wenkbrauwstreep Borstgrondkleur Oranjegele tint met donkere vlekken Witachtige grondkleur met donkere streping Flank Geen opvallend koperrode flank Duidelijke koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp048>sp047-390": {
+  "route": "soortkaart Koperwiek: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kramsvogel",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KoperwiekTurdus iliacus",
+   "KramsvogelTurdus pilaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koperwiek Kramsvogel Kop Duidelijke lichte wenkbrauwstreep Overwegend grijs bij volwassen vogels Borstgrondkleur Witachtige grondkleur met donkere streping Oranjegele tint met donkere vlekken Flank Duidelijke koperrode flank Geen opvallend koperrode flank Controleer kop, borstgrondkleur en flank op de rustfoto. Jonge Kramsvogels zijn minder contrastrijk; ondervleugel is hier geen verplicht zichtbaar kenmerk. Vergelijk de kop en stuit, en de roestrode of lichte ondervleugeldekveren. De wenkbrauw en de roestrode flanken helpen om Koperwiek te herkennen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

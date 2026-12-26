@@ -1,0 +1,956 @@
+{
+ "sp035>sp043-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp035-320": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp036-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Groenling",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp035-320": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp040-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Goudvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GoudvinkPyrrhula pyrrhula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp040>sp035-320": {
+  "route": "soortkaart Goudvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudvinkPyrrhula pyrrhula",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp041-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Appelvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "AppelvinkCoccothraustes coccothraustes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Veel kleiner en subtieler Uitzonderlijk fors voor een vink Onderzijde Bruiniger zonder typische Appelvink-jeugdvlekken Gelige keel en gevlekte borst Vleugel Twee lichte vleugelstrepen Brede lichte band Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp041>sp035-320": {
+  "route": "soortkaart Appelvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "AppelvinkCoccothraustes coccothraustes",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Uitzonderlijk fors voor een vink Veel kleiner en subtieler Onderzijde Gelige keel en gevlekte borst Bruiniger zonder typische Appelvink-jeugdvlekken Vleugel Brede lichte band Twee lichte vleugelstrepen Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp043-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Huismus Gevouwen vleugel Twee lichte vleugelstrepen Geen vergelijkbare twee witte banden Kop Meestal egaler grijsbruin Vaak duidelijker lichte wenkbrauw Rug en staart Meestal egalere rug; witte buitenstaartveren Bruiner en gestreept op de rug Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp035-390": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Vink Gevouwen vleugel Geen vergelijkbare twee witte banden Twee lichte vleugelstrepen Kop Vaak duidelijker lichte wenkbrauw Meestal egaler grijsbruin Rug en staart Bruiner en gestreept op de rug Meestal egalere rug; witte buitenstaartveren Bekijk beide vrouwtjes van opzij: vleugelstrepen én rugtekening samen. Jonge Vinken kunnen op vrouwtjes lijken; zicht en licht bepalen wat bruikbaar is. Bij bruine vogels helpen de twee lichte vleugelstrepen van de Vink. Vergelijk de twee lichte vleugelstrepen en het wit aan de buitenstaart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp036-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Groenling",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp035-390": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp040-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Goudvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GoudvinkPyrrhula pyrrhula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kop Geen zwarte kap Zwarte kap Snavel Kleiner, kegelvormig Kort en fors Vleugel Twee lichte strepen Eén lichte band Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Goudvink Kruin Blauwgrijs in broedkleed Zwart Vleugel Twee lichte strepen Eén lichte dwarsband Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp040>sp035-390": {
+  "route": "soortkaart Goudvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GoudvinkPyrrhula pyrrhula",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kop Zwarte kap Geen zwarte kap Snavel Kort en fors Kleiner, kegelvormig Vleugel Eén lichte band Twee lichte strepen Vergelijk de vleugel en snavel in hetzelfde rustaanzicht. Kleurtinten kunnen bij slecht licht misleiden. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Goudvink Vink Kruin Zwart Blauwgrijs in broedkleed Vleugel Eén lichte dwarsband Twee lichte strepen Beide mannetjes hebben een warme borst. Vergelijk ook kruin, snavel en vleugeltekening. Beide mannetjes hebben een warme onderzijde. Kop en vleugeltekening bieden meer houvast dan de borstkleur alleen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp041-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Appelvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "AppelvinkCoccothraustes coccothraustes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Veel kleiner en subtieler Uitzonderlijk fors voor een vink Onderzijde Bruiniger zonder typische Appelvink-jeugdvlekken Gelige keel en gevlekte borst Vleugel Twee lichte vleugelstrepen Brede lichte band Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede lichte band De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp041>sp035-390": {
+  "route": "soortkaart Appelvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "AppelvinkCoccothraustes coccothraustes",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Uitzonderlijk fors voor een vink Veel kleiner en subtieler Onderzijde Gelige keel en gevlekte borst Bruiniger zonder typische Appelvink-jeugdvlekken Vleugel Brede lichte band Twee lichte vleugelstrepen Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede lichte band Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "sp041>sp035-320": {
+  "route": "soortkaart Appelvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "AppelvinkCoccothraustes coccothraustes",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Uitzonderlijk fors voor een vink Veel kleiner en subtieler Onderzijde Gelige keel en gevlekte borst Bruiniger zonder typische Appelvink-jeugdvlekken Vleugel Brede lichte band Twee lichte vleugelstrepen Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp041-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Appelvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "AppelvinkCoccothraustes coccothraustes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Veel kleiner en subtieler Uitzonderlijk fors voor een vink Onderzijde Bruiniger zonder typische Appelvink-jeugdvlekken Gelige keel en gevlekte borst Vleugel Twee lichte vleugelstrepen Brede lichte band Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp041>sp035-390": {
+  "route": "soortkaart Appelvink: knop \"Foto ontbreekt Vergelijk met Vink Foto’s\"",
+  "eerste_suggestie_id": "sp035",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Vink Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "AppelvinkCoccothraustes coccothraustes",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Uitzonderlijk fors voor een vink Veel kleiner en subtieler Onderzijde Gelige keel en gevlekte borst Bruiniger zonder typische Appelvink-jeugdvlekken Vleugel Brede lichte band Twee lichte vleugelstrepen Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer fors en driehoekig Korte, kleinere kegel Vleugel Brede witte vleugelband Twee lichte strepen De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Appelvink Vink Snavel Zeer zwaar en driehoekig Duidelijk kleiner en fijner Kop Groot, met stevige nek Slanker, minder massief Vleugel Breed licht veld Twee lichte strepen Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp041-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Appelvink",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "AppelvinkCoccothraustes coccothraustes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Veel kleiner en subtieler Uitzonderlijk fors voor een vink Onderzijde Bruiniger zonder typische Appelvink-jeugdvlekken Gelige keel en gevlekte borst Vleugel Twee lichte vleugelstrepen Brede lichte band Jonge vinken lijken soms op elkaar. Combineer snavelvorm en leeftijdskenmerken; een bronbenoemd juveniel is nog geen onafhankelijke foto-PASS. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Korte, kleinere kegel Zeer fors en driehoekig Vleugel Twee lichte strepen Brede witte vleugelband De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Appelvink Snavel Duidelijk kleiner en fijner Zeer zwaar en driehoekig Kop Slanker, minder massief Groot, met stevige nek Vleugel Twee lichte strepen Breed licht veld Bekijk het profiel en de snavelvorm in dezelfde rusthouding. Kleurverschillen door seizoen en licht mogen de snavel niet overrulen. Op afstand lijken beide op een vink met lichte vleugeltekening. In zijaanzicht is het verschil in snavelbouw groot.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

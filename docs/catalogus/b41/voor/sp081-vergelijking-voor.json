@@ -1,0 +1,656 @@
+{
+ "sp081>sp084-320": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "PurperreigerArdea purpurea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Hals Lichte hals; op deze foto relatief gestrekt. Warmere hals met een hoekiger knik. Vleugel Brede vleugels met lichtere dekveren. Donkerder vleugelbeeld. Poten en tenen Poten steken achter het lichaam uit. Lange tenen steken opvallend ver uit. De Blauwe Reiger strekt op deze foto de hals relatief ver. Vergelijk daarom kleur, snavel en uitstekende poten samen; halsstand en vleugelstand wisselen. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Kruin Grijs. Warmbruin. Vleugel Overwegend grijs. Bruin met lichte veerranden. Snavel Stevig, met een donkere bovensnavel. Fijn en spits. Vergelijk kruin en vleugel samen. De ingetrokken hals op de foto van de Blauwe Reiger maakt halslengte hier lastig te vergelijken. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Kijk eerst naar de kleur en tekening van de hals. De foto’s zijn niet op dezelfde schaal. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Purperreiger Ardea purpurea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp084>sp081-320": {
+  "route": "soortkaart Purperreiger: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PurperreigerArdea purpurea",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Hals Warmere hals met een hoekiger knik. Lichte hals; op deze foto relatief gestrekt. Vleugel Donkerder vleugelbeeld. Brede vleugels met lichtere dekveren. Poten en tenen Lange tenen steken opvallend ver uit. Poten steken achter het lichaam uit. De Blauwe Reiger strekt op deze foto de hals relatief ver. Vergelijk daarom kleur, snavel en uitstekende poten samen; halsstand en vleugelstand wisselen. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Kruin Warmbruin. Grijs. Vleugel Bruin met lichte veerranden. Overwegend grijs. Snavel Fijn en spits. Stevig, met een donkere bovensnavel. Vergelijk kruin en vleugel samen. De ingetrokken hals op de foto van de Blauwe Reiger maakt halslengte hier lastig te vergelijken. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Kijk eerst naar de kleur en tekening van de hals. De foto’s zijn niet op dezelfde schaal. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Purperreiger Ardea purpurea Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp085-320": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Hals Langere, lichte hals; op deze foto relatief gestrekt. Korte hals dicht tegen het lichaam. Snavel Op deze foto lang en geeloranje. Op deze foto donker. Poten Steken duidelijk achter het lichaam uit. Steken op deze foto kort uit achter de staart. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp081-320": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Hals Korte hals dicht tegen het lichaam. Langere, lichte hals; op deze foto relatief gestrekt. Snavel Op deze foto donker. Op deze foto lang en geeloranje. Poten Steken op deze foto kort uit achter de staart. Steken duidelijk achter het lichaam uit. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp083-320": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Grote Zilverreiger",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "Grote ZilverreigerArdea alba"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Grote Zilverreiger Ardea alba Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp083>sp081-320": {
+  "route": "soortkaart Grote Zilverreiger: knop \"Foto ontbreekt Vergelijk met Kleine Zilverreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Blauwe Reiger",
+  "eerste_suggestie_id": "sp082",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kleine Zilverreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp245",
+   "sp172",
+   "sp081",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Grote ZilverreigerArdea alba",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Grote Zilverreiger Ardea alba Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp084-390": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "PurperreigerArdea purpurea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Hals Lichte hals; op deze foto relatief gestrekt. Warmere hals met een hoekiger knik. Vleugel Brede vleugels met lichtere dekveren. Donkerder vleugelbeeld. Poten en tenen Poten steken achter het lichaam uit. Lange tenen steken opvallend ver uit. De Blauwe Reiger strekt op deze foto de hals relatief ver. Vergelijk daarom kleur, snavel en uitstekende poten samen; halsstand en vleugelstand wisselen. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Kruin Grijs. Warmbruin. Vleugel Overwegend grijs. Bruin met lichte veerranden. Snavel Stevig, met een donkere bovensnavel. Fijn en spits. Vergelijk kruin en vleugel samen. De ingetrokken hals op de foto van de Blauwe Reiger maakt halslengte hier lastig te vergelijken. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Kijk eerst naar de kleur en tekening van de hals. De foto’s zijn niet op dezelfde schaal. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Purperreiger Ardea purpurea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Purperreiger Halskleur Licht, met donkere streping op de voorhals. Bruinoranje met donkere lengtestrepen. Snavel Stevige dolksnavel. Slankere, puntige snavel. Bouw Forser. Fijner gebouwd met een dunne hals. Vergelijk de bouw, snavel en warme tinten op kop en hals. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp084>sp081-390": {
+  "route": "soortkaart Purperreiger: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PurperreigerArdea purpurea",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Hals Warmere hals met een hoekiger knik. Lichte hals; op deze foto relatief gestrekt. Vleugel Donkerder vleugelbeeld. Brede vleugels met lichtere dekveren. Poten en tenen Lange tenen steken opvallend ver uit. Poten steken achter het lichaam uit. De Blauwe Reiger strekt op deze foto de hals relatief ver. Vergelijk daarom kleur, snavel en uitstekende poten samen; halsstand en vleugelstand wisselen. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Kruin Warmbruin. Grijs. Vleugel Bruin met lichte veerranden. Overwegend grijs. Snavel Fijn en spits. Stevig, met een donkere bovensnavel. Vergelijk kruin en vleugel samen. De ingetrokken hals op de foto van de Blauwe Reiger maakt halslengte hier lastig te vergelijken. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Kijk eerst naar de kleur en tekening van de hals. De foto’s zijn niet op dezelfde schaal. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Purperreiger Ardea purpurea Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Purperreiger Blauwe Reiger Halskleur Bruinoranje met donkere lengtestrepen. Licht, met donkere streping op de voorhals. Snavel Slankere, puntige snavel. Stevige dolksnavel. Bouw Fijner gebouwd met een dunne hals. Forser. Beide vliegen met ingetrokken hals. Slankere bouw, halskleur en halsknik helpen bij onderscheid. Vergelijk de bouw, snavel en warme tinten op kop en hals.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp085-390": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Hals Langere, lichte hals; op deze foto relatief gestrekt. Korte hals dicht tegen het lichaam. Snavel Op deze foto lang en geeloranje. Op deze foto donker. Poten Steken duidelijk achter het lichaam uit. Steken op deze foto kort uit achter de staart. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp081-390": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Hals Korte hals dicht tegen het lichaam. Langere, lichte hals; op deze foto relatief gestrekt. Snavel Op deze foto donker. Op deze foto lang en geeloranje. Poten Steken op deze foto kort uit achter de staart. Steken duidelijk achter het lichaam uit. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp083-390": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Grote Zilverreiger",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "Grote ZilverreigerArdea alba"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Grote Zilverreiger Ardea alba Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Blauwe Reiger Grote Zilverreiger Vleugel en rug Grijs met donkere delen. Wit. Hals Licht met donkere streping op de voorhals. Wit, lang en dun. Snavel Op deze foto steviger en geeloranje. Lang, relatief slank en op deze foto geel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp083>sp081-390": {
+  "route": "soortkaart Grote Zilverreiger: knop \"Foto ontbreekt Vergelijk met Kleine Zilverreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Blauwe Reiger",
+  "eerste_suggestie_id": "sp082",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kleine Zilverreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp245",
+   "sp172",
+   "sp081",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Grote ZilverreigerArdea alba",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje. Begin bij het verenkleed. Een gele snavel komt bij beide voor; de foto’s zijn niet op dezelfde schaal.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Grote Zilverreiger Ardea alba Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Zilverreiger Blauwe Reiger Vleugel en rug Wit. Grijs met donkere delen. Hals Wit, lang en dun. Licht met donkere streping op de voorhals. Snavel Lang, relatief slank en op deze foto geel. Op deze foto steviger en geeloranje.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

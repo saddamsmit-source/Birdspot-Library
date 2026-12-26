@@ -4951,7 +4951,7 @@
    "status": "Standvogel",
    "extra": "",
    "maanden": "jan-dec",
-   "frequentie": "Vrij algemeen",
+   "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "",
    "opmerking": ""
@@ -6948,7 +6948,8 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Deels trekvogel, ook doortrekker"
   },
   {
    "nl": "Koperwiek",

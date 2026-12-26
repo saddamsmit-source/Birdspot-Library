@@ -1,0 +1,215 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 85–100 cm Spanwijdte ca. 175–195 cm Broedperiode feb – mei",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 133
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 85–100 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 64,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte ca. 175–195 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 64,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode feb – mei",
+      "x": 0,
+      "y": 75,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode feb – mei"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Blauwe Reiger Ardea cinerea · Grey Heron Standvogel Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Volwassen Blauwe Reiger staand in ondiep water, met lichte hals, grijze rug en gele dolksnavel. Meer kenmerken Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid Zang en roep Opgewonden roep · jonge vogel Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Grote grijze reiger met lange poten en dolksnavel. Vliegt met ingetrokken hals en poten die achter het lichaam uitsteken. Herkenningskenmerken Lengte ca. 85–100 cm Spanwijdte ca. 175–195 cm Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijs lichaam met lichte hals en donkere kopstreep. Sierveren aan kop, keel en rug vallen vooral in het voorjaar op. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel De afgebeelde jonge vogel heeft een donkere kruin en grijzere kop, zonder de lange, afhangende kopveren van volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Grote, grijze reiger met lange poten en een stevige dolksnavel. De nek is in vlucht meestal ingetrokken. Grijze rug, lichte hals en stevige, rechte dolksnavel. Bij volwassen vogels loopt een zwarte streep van het oog naar de sierveren achter op de kop. Vliegt doorgaans met ingetrokken nek en poten die achter de staart uitsteken. Let op Gebruik bouw en kleur samen. Een jonge Blauwe Reiger mist de opvallende koptekening van een volwassen vogel. Kritische determinatieverschillen 1 Bouw en halskleur Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Grote grijze reiger, relatief stevig gebouwd met een lichte hals. Purperreiger Purperreiger is slanker, met warme roodbruine tinten en donkere halsstrepen. Bruikbaar als Vergelijk houding, hals en snavel samen. Uitzonderingen Jonge vogels tonen minder duidelijke volwassen kop- en halskleuren. Maakt sterker Een compacte houding kan het verschil in halsdikte verhullen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen hebben een grijzere kop zonder lange afhangende sierveren. Geslacht De geslachten hebben gelijk verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Opgewonden roep · jonge vogel Vluchtroep · schreeuw i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijs lichaam met lichte hals en donkere kopstreep. Sierveren aan kop, keel en rug vallen vooral in het voorjaar op. Portret · Naar foto + Eigen foto · Volwassen Juveniel De afgebeelde jonge vogel heeft een donkere kruin en grijzere kop, zonder de lange, afhangende kopveren van volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Grote, grijze reiger met lange poten en een stevige dolksnavel. De nek is in vlucht meestal ingetrokken. Grijze rug, lichte hals en stevige, rechte dolksnavel. Bij volwassen vogels loopt een zwarte streep van het oog naar de sierveren achter op de kop. Vliegt doorgaans met ingetrokken nek en poten die achter de staart uitsteken. Let op Gebruik bouw en kleur samen. Een jonge Blauwe Reiger mist de opvallende koptekening van een volwassen vogel. Kritische determinatieverschillen 1 Bouw en halskleur Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Grote grijze reiger, relatief stevig gebouwd met een lichte hals. Purperreiger Purperreiger is slanker, met warme roodbruine tinten en donkere halsstrepen. Bruikbaar als Vergelijk houding, hals en snavel samen. Uitzonderingen Jonge vogels tonen minder duidelijke volwassen kop- en halskleuren. Maakt sterker Een compacte houding kan het verschil in halsdikte verhullen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen hebben een grijzere kop zonder lange afhangende sierveren. Geslacht De geslachten hebben gelijk verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Opgewonden roep · jonge vogel Vluchtroep · schreeuw i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedt in Nederland. Ook tijdens de winter en trek in Nederland aanwezig. Aantal 11.000–12.000 broedparen (2025); in de winter 20.100–28.200 vogels en in september 29.400–37.500 doortrekkers (2016/17–2020/21). Trend Broedvogels: sinds 1985 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen significante verandering.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt veel vis en eet ook amfibieën, kleine zoogdieren en grote insecten. Broeden Broedt meestal in kolonies in hoge bomen. De eileg begint in februari en valt vooral in maart en april; één broedsel van meestal 4–5 eieren. Jongen vliegen na 42–55 dagen. Trek Een deel blijft, een deel trekt naar Engeland, Frankrijk of verder zuidelijk. Vogels uit Scandinavië en Duitsland trekken door of overwinteren hier.",
+   "broeden_periode": "Februari tot in mei, vooral in maart en april",
+   "broeden_tegels": "Eieren Meestal 4–5 Broedduur 25–28 dagen Vliegvlug na 42–55 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Februari tot in mei, vooral in maart en april Eieren Meestal 4–5 Broedduur 25–28 dagen Vliegvlug na 42–55 dagen Broedsels per jaar 1 Takkennest, vaak in een boomkolonie. Voedsel Vis, amfibieën, kreeftachtigen; ook muizen en mollen. Gedrag Jaagt stilstaand of langzaam lopend; trage vlucht met ingetrokken hals. Trek Deels blijvend, deels wegtrekkend; verplaatsingen bij vorst. KENNISPROFIEL Status en trend Voorkomen Broedt in Nederland. Ook tijdens de winter en trek in Nederland aanwezig. Aantal 11.000–12.000 broedparen (2025); in de winter 20.100–28.200 vogels en in september 29.400–37.500 doortrekkers (2016/17–2020/21). Trend Broedvogels: sinds 1985 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen significante verandering. Voedsel, broeden en trek Voedsel Vangt veel vis en eet ook amfibieën, kleine zoogdieren en grote insecten. Broeden Broedt meestal in kolonies in hoge bomen. De eileg begint in februari en valt vooral in maart en april; één broedsel van meestal 4–5 eieren. Jongen vliegen na 42–55 dagen. Trek Een deel blijft, een deel trekt naar Engeland, Frankrijk of verder zuidelijk. Vogels uit Scandinavië en Duitsland trekken door of overwinteren hier.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Rivieren Kust Stad en dorp Ondiep water, slootkanten en nat grasland; ook in steden. Kijk naar stilstaande vogels langs de waterkant. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Ondiep water en oevers, ook in stedelijk gebied. Foerageert ook op nat grasland."
+  },
+  "panel_text": "Blauwe Reiger Ardea cinerea Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Rivieren Kust Stad en dorp Ondiep water, slootkanten en nat grasland; ook in steden. Kijk naar stilstaande vogels langs de waterkant. Leefgebied in detail In Nederland Ondiep water en oevers, ook in stedelijk gebied. Foerageert ook op nat grasland. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 85–100 cm Spanwijdte ca. 175–195 cm Broedperiode feb – mei",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 85–100 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte ca. 175–195 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode feb – mei",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode feb – mei"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Blauwe Reiger Ardea cinerea · Grey Heron Standvogel Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Volwassen Blauwe Reiger staand in ondiep water, met lichte hals, grijze rug en gele dolksnavel. Meer kenmerken Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid Zang en roep Opgewonden roep · jonge vogel Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Grote grijze reiger met lange poten en dolksnavel. Vliegt met ingetrokken hals en poten die achter het lichaam uitsteken. Herkenningskenmerken Lengte ca. 85–100 cm Spanwijdte ca. 175–195 cm Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijs lichaam met lichte hals en donkere kopstreep. Sierveren aan kop, keel en rug vallen vooral in het voorjaar op. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel De afgebeelde jonge vogel heeft een donkere kruin en grijzere kop, zonder de lange, afhangende kopveren van volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Grote, grijze reiger met lange poten en een stevige dolksnavel. De nek is in vlucht meestal ingetrokken. Grijze rug, lichte hals en stevige, rechte dolksnavel. Bij volwassen vogels loopt een zwarte streep van het oog naar de sierveren achter op de kop. Vliegt doorgaans met ingetrokken nek en poten die achter de staart uitsteken. Let op Gebruik bouw en kleur samen. Een jonge Blauwe Reiger mist de opvallende koptekening van een volwassen vogel. Kritische determinatieverschillen 1 Bouw en halskleur Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Grote grijze reiger, relatief stevig gebouwd met een lichte hals. Purperreiger Purperreiger is slanker, met warme roodbruine tinten en donkere halsstrepen. Bruikbaar als Vergelijk houding, hals en snavel samen. Uitzonderingen Jonge vogels tonen minder duidelijke volwassen kop- en halskleuren. Maakt sterker Een compacte houding kan het verschil in halsdikte verhullen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen hebben een grijzere kop zonder lange afhangende sierveren. Geslacht De geslachten hebben gelijk verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Opgewonden roep · jonge vogel Vluchtroep · schreeuw i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijs lichaam met lichte hals en donkere kopstreep. Sierveren aan kop, keel en rug vallen vooral in het voorjaar op. Portret · Naar foto + Eigen foto · Volwassen Juveniel De afgebeelde jonge vogel heeft een donkere kruin en grijzere kop, zonder de lange, afhangende kopveren van volwassen vogels. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Grote, grijze reiger met lange poten en een stevige dolksnavel. De nek is in vlucht meestal ingetrokken. Grijze rug, lichte hals en stevige, rechte dolksnavel. Bij volwassen vogels loopt een zwarte streep van het oog naar de sierveren achter op de kop. Vliegt doorgaans met ingetrokken nek en poten die achter de staart uitsteken. Let op Gebruik bouw en kleur samen. Een jonge Blauwe Reiger mist de opvallende koptekening van een volwassen vogel. Kritische determinatieverschillen 1 Bouw en halskleur Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Grote grijze reiger, relatief stevig gebouwd met een lichte hals. Purperreiger Purperreiger is slanker, met warme roodbruine tinten en donkere halsstrepen. Bruikbaar als Vergelijk houding, hals en snavel samen. Uitzonderingen Jonge vogels tonen minder duidelijke volwassen kop- en halskleuren. Maakt sterker Een compacte houding kan het verschil in halsdikte verhullen. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen hebben een grijzere kop zonder lange afhangende sierveren. Geslacht De geslachten hebben gelijk verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Opgewonden roep · jonge vogel Vluchtroep · schreeuw i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedt in Nederland. Ook tijdens de winter en trek in Nederland aanwezig. Aantal 11.000–12.000 broedparen (2025); in de winter 20.100–28.200 vogels en in september 29.400–37.500 doortrekkers (2016/17–2020/21). Trend Broedvogels: sinds 1985 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen significante verandering.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt veel vis en eet ook amfibieën, kleine zoogdieren en grote insecten. Broeden Broedt meestal in kolonies in hoge bomen. De eileg begint in februari en valt vooral in maart en april; één broedsel van meestal 4–5 eieren. Jongen vliegen na 42–55 dagen. Trek Een deel blijft, een deel trekt naar Engeland, Frankrijk of verder zuidelijk. Vogels uit Scandinavië en Duitsland trekken door of overwinteren hier.",
+   "broeden_periode": "Februari tot in mei, vooral in maart en april",
+   "broeden_tegels": "Eieren Meestal 4–5 Broedduur 25–28 dagen Vliegvlug na 42–55 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Februari tot in mei, vooral in maart en april Eieren Meestal 4–5 Broedduur 25–28 dagen Vliegvlug na 42–55 dagen Broedsels per jaar 1 Takkennest, vaak in een boomkolonie. Voedsel Vis, amfibieën, kreeftachtigen; ook muizen en mollen. Gedrag Jaagt stilstaand of langzaam lopend; trage vlucht met ingetrokken hals. Trek Deels blijvend, deels wegtrekkend; verplaatsingen bij vorst. KENNISPROFIEL Status en trend Voorkomen Broedt in Nederland. Ook tijdens de winter en trek in Nederland aanwezig. Aantal 11.000–12.000 broedparen (2025); in de winter 20.100–28.200 vogels en in september 29.400–37.500 doortrekkers (2016/17–2020/21). Trend Broedvogels: sinds 1985 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen significante verandering. Voedsel, broeden en trek Voedsel Vangt veel vis en eet ook amfibieën, kleine zoogdieren en grote insecten. Broeden Broedt meestal in kolonies in hoge bomen. De eileg begint in februari en valt vooral in maart en april; één broedsel van meestal 4–5 eieren. Jongen vliegen na 42–55 dagen. Trek Een deel blijft, een deel trekt naar Engeland, Frankrijk of verder zuidelijk. Vogels uit Scandinavië en Duitsland trekken door of overwinteren hier.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Blauwe Reiger\" → lijstrij sp081 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Rivieren Kust Stad en dorp Ondiep water, slootkanten en nat grasland; ook in steden. Kijk naar stilstaande vogels langs de waterkant. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Ondiep water en oevers, ook in stedelijk gebied. Foerageert ook op nat grasland."
+  },
+  "panel_text": "Blauwe Reiger Ardea cinerea Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Rivieren Kust Stad en dorp Ondiep water, slootkanten en nat grasland; ook in steden. Kijk naar stilstaande vogels langs de waterkant. Leefgebied in detail In Nederland Ondiep water en oevers, ook in stedelijk gebied. Foerageert ook op nat grasland. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

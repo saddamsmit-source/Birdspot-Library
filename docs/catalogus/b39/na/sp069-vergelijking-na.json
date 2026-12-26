@@ -1,0 +1,906 @@
+{
+ "sp069>sp288-320": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\"",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Grote Gele KwikstaartMotacilla cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava i Grote Gele Kwikstaart Motacilla cinerea Wijzig soort Open soortkaart Snel verschil Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp288>sp069-320": {
+  "route": "soortkaart Grote Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Foto’s\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote Gele KwikstaartMotacilla cinerea",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grote Gele Kwikstaart Motacilla cinerea i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp068-320": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Witte Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Witte KwikstaartMotacilla alba"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gele Kwikstaart Witte Kwikstaart Borst en buik Grotendeels felgeel in broedkleed Wit en grijs met zwarte keel/bef Kop Blauwgrijs met lichte wenkbrauw (nominaatvorm) Zwart-witte tekening Bovenzijde Doorgaans olijfgroene rug Grijze rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava i Witte Kwikstaart Motacilla alba Wijzig soort Open soortkaart Snel verschil Kenmerk Gele Kwikstaart Witte Kwikstaart Borst en buik Grotendeels felgeel in broedkleed Wit en grijs met zwarte keel/bef Kop Blauwgrijs met lichte wenkbrauw (nominaatvorm) Zwart-witte tekening Bovenzijde Doorgaans olijfgroene rug Grijze rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp068>sp069-320": {
+  "route": "soortkaart Witte Kwikstaart: knop \"Vergelijk met Rouwkwikstaart Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Gele Kwikstaart",
+  "eerste_suggestie_id": "sp290",
+  "eerste_suggestie": "Vergelijk met Rouwkwikstaart Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp069",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Witte KwikstaartMotacilla alba",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Witte Kwikstaart Gele Kwikstaart Borst en buik Wit en grijs met zwarte keel/bef Grotendeels felgeel in broedkleed Kop Zwart-witte tekening Blauwgrijs met lichte wenkbrauw (nominaatvorm) Bovenzijde Grijze rug Doorgaans olijfgroene rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Witte Kwikstaart Motacilla alba i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Kenmerk Witte Kwikstaart Gele Kwikstaart Borst en buik Wit en grijs met zwarte keel/bef Grotendeels felgeel in broedkleed Kop Zwart-witte tekening Blauwgrijs met lichte wenkbrauw (nominaatvorm) Bovenzijde Grijze rug Doorgaans olijfgroene rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp180-320": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Noordse Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Noordse KwikstaartMotacilla thunbergi"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava Geen foto voor portret Noordse Kwikstaart Motacilla thunbergi Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp180>sp069-320": {
+  "route": "soortkaart Noordse Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Noordse KwikstaartMotacilla thunbergi",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Noordse Kwikstaart Motacilla thunbergi i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp289-320": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Engelse Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Engelse KwikstaartMotacilla flavissima"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava Geen foto voor portret Engelse Kwikstaart Motacilla flavissima Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp289>sp069-320": {
+  "route": "soortkaart Engelse Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Engelse KwikstaartMotacilla flavissima",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Engelse Kwikstaart Motacilla flavissima i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp288-390": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\"",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Grote Gele KwikstaartMotacilla cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava i Grote Gele Kwikstaart Motacilla cinerea Wijzig soort Open soortkaart Snel verschil Kenmerk Gele Kwikstaart Grote Gele Kwikstaart Kenmerk Doorgaans olijfgroene mantel en donkere poten. Grijze mantel, opvallend lange staart en bruinroze poten. Kenmerk Vaak op akkers of in open grasland. Vaak aan stromend water. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp288>sp069-390": {
+  "route": "soortkaart Grote Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Foto’s\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote Gele KwikstaartMotacilla cinerea",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grote Gele Kwikstaart Motacilla cinerea i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Kenmerk Grote Gele Kwikstaart Gele Kwikstaart Kenmerk Grijze mantel, opvallend lange staart en bruinroze poten. Doorgaans olijfgroene mantel en donkere poten. Kenmerk Vaak aan stromend water. Vaak op akkers of in open grasland. Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing. Beide kunnen geel op de onderzijde tonen. De combinatie van mantel, poten en staart helpt bij het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp068-390": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Witte Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Witte KwikstaartMotacilla alba"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Gele Kwikstaart Witte Kwikstaart Borst en buik Grotendeels felgeel in broedkleed Wit en grijs met zwarte keel/bef Kop Blauwgrijs met lichte wenkbrauw (nominaatvorm) Zwart-witte tekening Bovenzijde Doorgaans olijfgroene rug Grijze rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Gele Kwikstaart Witte Kwikstaart Borst Bleek met vaak wat donkere bovenborststreping Smalle donkere borstband boven een lichte buik Kop Overwegend bleek met lichte wenkbrauw Grijs, relatief veel wit Zekerheid Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Gebruik borstband én staartvorm Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava i Witte Kwikstaart Motacilla alba Wijzig soort Open soortkaart Snel verschil Kenmerk Gele Kwikstaart Witte Kwikstaart Borst en buik Grotendeels felgeel in broedkleed Wit en grijs met zwarte keel/bef Kop Blauwgrijs met lichte wenkbrauw (nominaatvorm) Zwart-witte tekening Bovenzijde Doorgaans olijfgroene rug Grijze rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp068>sp069-390": {
+  "route": "soortkaart Witte Kwikstaart: knop \"Vergelijk met Rouwkwikstaart Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Gele Kwikstaart",
+  "eerste_suggestie_id": "sp290",
+  "eerste_suggestie": "Vergelijk met Rouwkwikstaart Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp069",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Witte KwikstaartMotacilla alba",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Witte Kwikstaart Gele Kwikstaart Borst en buik Wit en grijs met zwarte keel/bef Grotendeels felgeel in broedkleed Kop Zwart-witte tekening Blauwgrijs met lichte wenkbrauw (nominaatvorm) Bovenzijde Grijze rug Doorgaans olijfgroene rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Jonge vogels Kenmerk Witte Kwikstaart Gele Kwikstaart Borst Smalle donkere borstband boven een lichte buik Bleek met vaak wat donkere bovenborststreping Kop Grijs, relatief veel wit Overwegend bleek met lichte wenkbrauw Zekerheid Gebruik borstband én staartvorm Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Witte Kwikstaart Motacilla alba i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Kenmerk Witte Kwikstaart Gele Kwikstaart Borst en buik Wit en grijs met zwarte keel/bef Grotendeels felgeel in broedkleed Kop Zwart-witte tekening Blauwgrijs met lichte wenkbrauw (nominaatvorm) Bovenzijde Grijze rug Doorgaans olijfgroene rug Beide foto’s tonen rustende vogels. Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen: gebruik dan de aparte jonge-vogels-kenmerken en blijf bij twijfel voorzichtig. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp180-390": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Noordse Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Noordse KwikstaartMotacilla thunbergi"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava Geen foto voor portret Noordse Kwikstaart Motacilla thunbergi Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Noordse Kwikstaart Wenkbrauw Duidelijke witte wenkbrauwstreep Geen wenkbrauwstreep Kop Blauwgrijs, lichter dan bij Noordse Donker blauwgrijs met donkerdere oorstreek Voorjaarstrek Vanaf eind maart Later, meestal eind april tot eind mei Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp180>sp069-390": {
+  "route": "soortkaart Noordse Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Noordse KwikstaartMotacilla thunbergi",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Noordse Kwikstaart Motacilla thunbergi i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Noordse Kwikstaart Gele Kwikstaart Wenkbrauw Geen wenkbrauwstreep Duidelijke witte wenkbrauwstreep Kop Donker blauwgrijs met donkerdere oorstreek Blauwgrijs, lichter dan bij Noordse Voorjaarstrek Later, meestal eind april tot eind mei Vanaf eind maart Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp069>sp289-390": {
+  "route": "soortkaart Gele Kwikstaart: knop \"Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Engelse Kwikstaart",
+  "eerste_suggestie_id": "sp288",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Gele Kwikstaart Foto’s",
+  "kiezer_top8": [
+   "sp068",
+   "sp180",
+   "sp289",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "Gele KwikstaartMotacilla flava",
+   "Engelse KwikstaartMotacilla flavissima"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Gele Kwikstaart Motacilla flava Geen foto voor portret Engelse Kwikstaart Motacilla flavissima Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Gele Kwikstaart Engelse Kwikstaart Kop Blauwgrijs Groengeel tot olijfgeel Wenkbrauw Wit Geel In Nederland Talrijke broedvogel van open boerenland Uiterst schaarse broedvogel, vooral in de Bollenstreek Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp289>sp069-390": {
+  "route": "soortkaart Engelse Kwikstaart: knop \"Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp069",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gele Kwikstaart Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Engelse KwikstaartMotacilla flavissima",
+   "Gele KwikstaartMotacilla flava"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Engelse Kwikstaart Motacilla flavissima i Gele Kwikstaart Motacilla flava Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje in voorjaar Kenmerk Engelse Kwikstaart Gele Kwikstaart Kop Groengeel tot olijfgeel Blauwgrijs Wenkbrauw Geel Wit In Nederland Uiterst schaarse broedvogel, vooral in de Bollenstreek Talrijke broedvogel van open boerenland Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

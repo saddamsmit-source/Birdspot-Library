@@ -1,0 +1,206 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 14–15 cm Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 14–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Grasmus Curruca communis · Common Whitethroat Zomergast Broedvogel 1 / 4 ZANGERS Mannetje Vrouwtje Juveniel Gidsfoto Mannetje Mannetje Grasmus in zijaanzicht, met grijze kop, witte keel, warme vleugelranden en volledige staart. Meer kenmerken Foto ontbreekt Vergelijk met Braamsluiper Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Witte keel, warme roestbruine vleugelranden en vaak een krassende zang. Herkenningskenmerken Lengte ca. 14–15 cm Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje In broedkleed vaak grijze kop, witte keel en een roze tint op de borst. Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Vaak bruiner op de kop en minder roze op de borst. Het kleed overlapt met dat van mannetjes. Vrouwtje · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Bruine kop, verse veerranden en vaak een grijzige iris. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Gidsfoto · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Zangvogel van ruigtes met een witte keel en warme roestbruine veerranden op de vleugel. De zang klinkt vaak krassend. De witte keel valt op bij vogels in goed zij- of vooraanzicht. Warme roestbruine randen aan de vleugelveren zijn bruikbaar bij vergelijking met Braamsluiper. Een mannetje in broedkleed heeft vaak een grijze kop en roze tint op de borst. Let op Grasmus en Braamsluiper hebben allebei een witte keel. Bij Grasmus overlappen de kleden van mannetje en vrouwtje, vooral buiten het voorjaar. Kritische determinatieverschillen 1 Vleugelranden en gezicht Helpt Waar kijken Een belicht zijaanzicht of duidelijke zang Deze soort Warme roestbruine randen aan de vleugelveren. Zang met een krassend, wisselend verloop. Braamsluiper Vleugels zonder opvallende roestbruine randen, vaak een donkerder wang. Zang vaak met een ratelende slotreeks. Bruikbaar als Bekijk de gesloten vleugel van opzij en luister waar mogelijk naar een volledige strofe. Uitzonderingen Schaduw en slijtage kunnen warme vleugelranden minder opvallend maken. Maakt sterker De witte keel is bij beide soorten zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht In het voorjaar is een volwassen mannetje vaak grijzer op de kop en rozer op de borst. Veel individuen zitten tussen de typische mannetjes- en vrouwtjeskleden in. Leeftijd Een juveniel heeft een bruine kop, verse veren en vaak een grijzige iris. Een bruine kop op zichzelf geeft geen zekere leeftijd.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Tamelijk scherp, wisselend krassend riedeltje. Mannetjes zingen ook tijdens korte zangvluchten. Roep Onder meer een hees, raspend roepje."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje In broedkleed vaak grijze kop, witte keel en een roze tint op de borst. Mannetje · Naar foto + Eigen foto · Mannetje Vrouwtje Vaak bruiner op de kop en minder roze op de borst. Het kleed overlapt met dat van mannetjes. Vrouwtje · Naar foto + Eigen foto · Vrouwtje Juveniel Bruine kop, verse veerranden en vaak een grijzige iris. Juveniel · Naar foto + Eigen foto · Juveniel Overige herkenningsfoto’s Gidsfoto · Naar foto Eigen gidsfoto’s Meer kenmerken Zangvogel van ruigtes met een witte keel en warme roestbruine veerranden op de vleugel. De zang klinkt vaak krassend. De witte keel valt op bij vogels in goed zij- of vooraanzicht. Warme roestbruine randen aan de vleugelveren zijn bruikbaar bij vergelijking met Braamsluiper. Een mannetje in broedkleed heeft vaak een grijze kop en roze tint op de borst. Let op Grasmus en Braamsluiper hebben allebei een witte keel. Bij Grasmus overlappen de kleden van mannetje en vrouwtje, vooral buiten het voorjaar. Kritische determinatieverschillen 1 Vleugelranden en gezicht Helpt Waar kijken Een belicht zijaanzicht of duidelijke zang Deze soort Warme roestbruine randen aan de vleugelveren. Zang met een krassend, wisselend verloop. Braamsluiper Vleugels zonder opvallende roestbruine randen, vaak een donkerder wang. Zang vaak met een ratelende slotreeks. Bruikbaar als Bekijk de gesloten vleugel van opzij en luister waar mogelijk naar een volledige strofe. Uitzonderingen Schaduw en slijtage kunnen warme vleugelranden minder opvallend maken. Maakt sterker De witte keel is bij beide soorten zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht In het voorjaar is een volwassen mannetje vaak grijzer op de kop en rozer op de borst. Veel individuen zitten tussen de typische mannetjes- en vrouwtjeskleden in. Leeftijd Een juveniel heeft een bruine kop, verse veren en vaak een grijzige iris. Een bruine kop op zichzelf geeft geen zekere leeftijd. Zang en roep ZANG EN ROEP Zang Tamelijk scherp, wisselend krassend riedeltje. Mannetjes zingen ook tijdens korte zangvluchten. Roep Onder meer een hees, raspend roepje. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel en zomergast. Vanaf half april keren de vogels terug.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet insecten en andere kleine ongewervelden. Tijdens de trek eet hij meer vruchten. Broeden Broedt laag in dicht struweel of tussen stevige kruiden. Trek Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel. De najaarstrek valt vooral in augustus en september.",
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 4–5 Broedduur 11–13 dagen Jongen in nest 10–12 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mei–jul Eieren 4–5 Broedduur 11–13 dagen Jongen in nest 10–12 dagen Broedsels per jaar 1–2 Komnest laag in een braam of brandnetel Voedsel Insecten en in de nazomer bessen Gedrag Zingt vanaf de top van een struik of in een kort zangvluchtje Trek Zomergast (apr–sep); overwintert in de Sahel KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel en zomergast. Vanaf half april keren de vogels terug. Voedsel, broeden en trek Voedsel Eet insecten en andere kleine ongewervelden. Tijdens de trek eet hij meer vruchten. Broeden Broedt laag in dicht struweel of tussen stevige kruiden. Trek Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel. De najaarstrek valt vooral in augustus en september.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Struweel Boerenland Heide Duinen Open struweel, heide en agrarische randen heel NL Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Lage struiken en ruige vegetatie, onder meer in duinen, op heide en langs landbouwranden."
+  },
+  "panel_text": "Grasmus Curruca communis Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Struweel Boerenland Heide Duinen Open struweel, heide en agrarische randen heel NL Leefgebied in detail In Nederland Lage struiken en ruige vegetatie, onder meer in duinen, op heide en langs landbouwranden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 14–15 cm Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 14–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Grasmus Curruca communis · Common Whitethroat Zomergast Broedvogel 1 / 4 ZANGERS Mannetje Vrouwtje Juveniel Gidsfoto Mannetje Mannetje Grasmus in zijaanzicht, met grijze kop, witte keel, warme vleugelranden en volledige staart. Meer kenmerken Foto ontbreekt Vergelijk met Braamsluiper Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Witte keel, warme roestbruine vleugelranden en vaak een krassende zang. Herkenningskenmerken Lengte ca. 14–15 cm Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Vrouwtje Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture",
+    "IMG"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje In broedkleed vaak grijze kop, witte keel en een roze tint op de borst. Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult_f": "Vrouwtje Vaak bruiner op de kop en minder roze op de borst. Het kleed overlapt met dat van mannetjes. Vrouwtje · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Bruine kop, verse veerranden en vaak een grijzige iris. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Gidsfoto · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Zangvogel van ruigtes met een witte keel en warme roestbruine veerranden op de vleugel. De zang klinkt vaak krassend. De witte keel valt op bij vogels in goed zij- of vooraanzicht. Warme roestbruine randen aan de vleugelveren zijn bruikbaar bij vergelijking met Braamsluiper. Een mannetje in broedkleed heeft vaak een grijze kop en roze tint op de borst. Let op Grasmus en Braamsluiper hebben allebei een witte keel. Bij Grasmus overlappen de kleden van mannetje en vrouwtje, vooral buiten het voorjaar. Kritische determinatieverschillen 1 Vleugelranden en gezicht Helpt Waar kijken Een belicht zijaanzicht of duidelijke zang Deze soort Warme roestbruine randen aan de vleugelveren. Zang met een krassend, wisselend verloop. Braamsluiper Vleugels zonder opvallende roestbruine randen, vaak een donkerder wang. Zang vaak met een ratelende slotreeks. Bruikbaar als Bekijk de gesloten vleugel van opzij en luister waar mogelijk naar een volledige strofe. Uitzonderingen Schaduw en slijtage kunnen warme vleugelranden minder opvallend maken. Maakt sterker De witte keel is bij beide soorten zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht In het voorjaar is een volwassen mannetje vaak grijzer op de kop en rozer op de borst. Veel individuen zitten tussen de typische mannetjes- en vrouwtjeskleden in. Leeftijd Een juveniel heeft een bruine kop, verse veren en vaak een grijzige iris. Een bruine kop op zichzelf geeft geen zekere leeftijd.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Tamelijk scherp, wisselend krassend riedeltje. Mannetjes zingen ook tijdens korte zangvluchten. Roep Onder meer een hees, raspend roepje."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje In broedkleed vaak grijze kop, witte keel en een roze tint op de borst. Mannetje · Naar foto + Eigen foto · Mannetje Vrouwtje Vaak bruiner op de kop en minder roze op de borst. Het kleed overlapt met dat van mannetjes. Vrouwtje · Naar foto + Eigen foto · Vrouwtje Juveniel Bruine kop, verse veerranden en vaak een grijzige iris. Juveniel · Naar foto + Eigen foto · Juveniel Overige herkenningsfoto’s Gidsfoto · Naar foto Eigen gidsfoto’s Meer kenmerken Zangvogel van ruigtes met een witte keel en warme roestbruine veerranden op de vleugel. De zang klinkt vaak krassend. De witte keel valt op bij vogels in goed zij- of vooraanzicht. Warme roestbruine randen aan de vleugelveren zijn bruikbaar bij vergelijking met Braamsluiper. Een mannetje in broedkleed heeft vaak een grijze kop en roze tint op de borst. Let op Grasmus en Braamsluiper hebben allebei een witte keel. Bij Grasmus overlappen de kleden van mannetje en vrouwtje, vooral buiten het voorjaar. Kritische determinatieverschillen 1 Vleugelranden en gezicht Helpt Waar kijken Een belicht zijaanzicht of duidelijke zang Deze soort Warme roestbruine randen aan de vleugelveren. Zang met een krassend, wisselend verloop. Braamsluiper Vleugels zonder opvallende roestbruine randen, vaak een donkerder wang. Zang vaak met een ratelende slotreeks. Bruikbaar als Bekijk de gesloten vleugel van opzij en luister waar mogelijk naar een volledige strofe. Uitzonderingen Schaduw en slijtage kunnen warme vleugelranden minder opvallend maken. Maakt sterker De witte keel is bij beide soorten zichtbaar. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht In het voorjaar is een volwassen mannetje vaak grijzer op de kop en rozer op de borst. Veel individuen zitten tussen de typische mannetjes- en vrouwtjeskleden in. Leeftijd Een juveniel heeft een bruine kop, verse veren en vaak een grijzige iris. Een bruine kop op zichzelf geeft geen zekere leeftijd. Zang en roep ZANG EN ROEP Zang Tamelijk scherp, wisselend krassend riedeltje. Mannetjes zingen ook tijdens korte zangvluchten. Roep Onder meer een hees, raspend roepje. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel en zomergast. Vanaf half april keren de vogels terug.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet insecten en andere kleine ongewervelden. Tijdens de trek eet hij meer vruchten. Broeden Broedt laag in dicht struweel of tussen stevige kruiden. Trek Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel. De najaarstrek valt vooral in augustus en september.",
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 4–5 Broedduur 11–13 dagen Jongen in nest 10–12 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mei–jul Eieren 4–5 Broedduur 11–13 dagen Jongen in nest 10–12 dagen Broedsels per jaar 1–2 Komnest laag in een braam of brandnetel Voedsel Insecten en in de nazomer bessen Gedrag Zingt vanaf de top van een struik of in een kort zangvluchtje Trek Zomergast (apr–sep); overwintert in de Sahel KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel en zomergast. Vanaf half april keren de vogels terug. Voedsel, broeden en trek Voedsel Eet insecten en andere kleine ongewervelden. Tijdens de trek eet hij meer vruchten. Broeden Broedt laag in dicht struweel of tussen stevige kruiden. Trek Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel. De najaarstrek valt vooral in augustus en september.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Grasmus\" → lijstrij sp061 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Struweel Boerenland Heide Duinen Open struweel, heide en agrarische randen heel NL Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Lage struiken en ruige vegetatie, onder meer in duinen, op heide en langs landbouwranden."
+  },
+  "panel_text": "Grasmus Curruca communis Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Struweel Boerenland Heide Duinen Open struweel, heide en agrarische randen heel NL Leefgebied in detail In Nederland Lage struiken en ruige vegetatie, onder meer in duinen, op heide en langs landbouwranden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 16–18 cm Broedperiode maa – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 16–18 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – aug",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto IJsvogel Alcedo atthis · Common Kingfisher Standvogel Broedvogel 1 / 5 IJSVOGELS Mannetje in rust Mannetje Vrouwtje in rust In vlucht Volwassen · op een tak Mannetje in rust Mannetje op een tak, met een vrijwel geheel donkere ondersnavel en helderoranje borst. Meer kenmerken Foto ontbreekt Vergelijk met Bijeneter Foto’s Zang en roep Nog geen opname 3D bekijken Snel herkennen Helderblauwe rug, roestoranje onderzijde, witte keel en lange rechte snavel. Vliegt vaak laag over water. Herkenningskenmerken Lengte ca. 16–18 cm Broedperiode maa – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Volwassen Vrouwtje Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Bij een volwassen mannetje doorgaans een geheel donkere ondersnavel. Mannetje in rust · Naar foto Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult": "Volwassen Volwassen · op een tak · Naar foto",
+   "adult_f": "Vrouwtje Bij een volwassen vrouwtje doorgaans een oranjerode basis aan de ondersnavel. Vrouwtje in rust · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Vaak donkere veerranden op de borst en donkerdere poten. Een donkere snavel komt ook bij juvenielen voor. + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Compacte blauw-oranje vogel met een grote kop, korte staart en lange, rechte snavel. Vliegt vaak laag over het water. Helderblauwe rug en stuit, oranje onderzijde en witte keel en zijhals. Volwassen vrouwtjes hebben doorgaans oranje aan de basis van de ondersnavel. De vlucht over het water is snel en vaak laag, geregeld met een scherpe hoge roep. Let op Een donkere ondersnavel komt ook bij jonge IJsvogels voor. Bekijk bij goed licht de borstveren en poten om de leeftijd in te schatten. Kritische determinatieverschillen 1 Keel, snavel en silhouet Helpt Waar kijken Goed belicht zijaanzicht Deze soort Witte keel, oranje borst en rechte snavel. Korte staart en gedrongen bouw. Bijeneter Gele keel, blauwgroene onderzijde en licht gebogen snavel. Slankere bouw en langere staart. Bruikbaar als Bekijk de keel en snavelvorm samen. Uitzonderingen Tegenlicht kan kleur maskeren. Gebruik dan bouw en staartverhouding. Maakt sterker IJsvogel vliegt vaak laag over water. Bijeneter gebruikt ook zweefvlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Een volwassen mannetje heeft doorgaans een donkere ondersnavel. Bij volwassen vrouwtjes is de basis doorgaans oranjerood. Leeftijd Bij een juveniel kunnen donkere veerranden de borst doffer en geschubd doen lijken. Ook de poten zijn vaak donkerder.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep Korte, hoge, scherpe roep, ook hoorbaar tijdens de vlucht."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Bij een volwassen mannetje doorgaans een geheel donkere ondersnavel. Mannetje in rust · Naar foto Mannetje · Naar foto + Eigen foto · Mannetje Volwassen Volwassen · op een tak · Naar foto Vrouwtje Bij een volwassen vrouwtje doorgaans een oranjerode basis aan de ondersnavel. Vrouwtje in rust · Naar foto + Eigen foto · Vrouwtje Juveniel Vaak donkere veerranden op de borst en donkerdere poten. Een donkere snavel komt ook bij juvenielen voor. + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Compacte blauw-oranje vogel met een grote kop, korte staart en lange, rechte snavel. Vliegt vaak laag over het water. Helderblauwe rug en stuit, oranje onderzijde en witte keel en zijhals. Volwassen vrouwtjes hebben doorgaans oranje aan de basis van de ondersnavel. De vlucht over het water is snel en vaak laag, geregeld met een scherpe hoge roep. Let op Een donkere ondersnavel komt ook bij jonge IJsvogels voor. Bekijk bij goed licht de borstveren en poten om de leeftijd in te schatten. Kritische determinatieverschillen 1 Keel, snavel en silhouet Helpt Waar kijken Goed belicht zijaanzicht Deze soort Witte keel, oranje borst en rechte snavel. Korte staart en gedrongen bouw. Bijeneter Gele keel, blauwgroene onderzijde en licht gebogen snavel. Slankere bouw en langere staart. Bruikbaar als Bekijk de keel en snavelvorm samen. Uitzonderingen Tegenlicht kan kleur maskeren. Gebruik dan bouw en staartverhouding. Maakt sterker IJsvogel vliegt vaak laag over water. Bijeneter gebruikt ook zweefvlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Een volwassen mannetje heeft doorgaans een donkere ondersnavel. Bij volwassen vrouwtjes is de basis doorgaans oranjerood. Leeftijd Bij een juveniel kunnen donkere veerranden de borst doffer en geschubd doen lijken. Ook de poten zijn vaak donkerder. Zang en roep ZANG EN ROEP Roep Korte, hoge, scherpe roep, ook hoorbaar tijdens de vlucht. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel die het hele jaar kan worden gezien. Aantallen schommelen na strenge winters. Aantal 950–1.100 broedparen (2024); in de winter 1.500–4.000 vogels (2012/13–2014/15); 500–2.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Wintervogels nemen sinds 1980 toe, ook in de laatste twaalf jaar. Strenge winters geven sterke schommelingen.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Jaagt vooral op kleine vis. Duikt vanaf een uitkijkpost het water in. Broeden Graaft een nestgang van minstens een halve meter in een steile oever, wortelkluit of broedwand. De eileg loopt van eind maart tot diep in de zomer; meestal twee broedsels van 6–7 eieren. Trek Veel volwassen vogels blijven in de buurt van hun broedgebied. Jonge vogels zwerven uit en bij vorst verplaatsen vogels zich naar open water.",
+   "broeden_periode": "Eind maart tot diep in de zomer; pieken half april, half juni en begin juli",
+   "broeden_tegels": "Eieren 6–7 Broedduur 18–21 dagen Jongen in nest 22–28 dagen Broedsels per jaar Meestal 2, soms 3 of 4"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Schaars Broeden Broedt hier BROEDEN Eind maart tot diep in de zomer; pieken half april, half juni en begin juli Eieren 6–7 Broedduur 18–21 dagen Jongen in nest 22–28 dagen Broedsels per jaar Meestal 2, soms 3 of 4 Zelf gegraven gang van minstens een halve meter, in een steile oever, een wortelkluit of een kunstmatige broedwand Voedsel Kleine vissen, ook waterinsecten Gedrag Duikt vanaf een tak of biddend boven het water Trek Blijft meestal in de buurt van het broedgebied. Vanaf de nazomer komen er vogels uit het buitenland bij. Strenge vorst kan veel vogels het leven kosten. KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel die het hele jaar kan worden gezien. Aantallen schommelen na strenge winters. Aantal 950–1.100 broedparen (2024); in de winter 1.500–4.000 vogels (2012/13–2014/15); 500–2.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Wintervogels nemen sinds 1980 toe, ook in de laatste twaalf jaar. Strenge winters geven sterke schommelingen. Voedsel, broeden en trek Voedsel Jaagt vooral op kleine vis. Duikt vanaf een uitkijkpost het water in. Broeden Graaft een nestgang van minstens een halve meter in een steile oever, wortelkluit of broedwand. De eileg loopt van eind maart tot diep in de zomer; meestal twee broedsels van 6–7 eieren. Trek Veel volwassen vogels blijven in de buurt van hun broedgebied. Jonge vogels zwerven uit en bij vorst verplaatsen vogels zich naar open water.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rivieren Moeras Polder Broedt in grote delen van Nederland, maar niet op de Waddeneilanden. Het talrijkst in moerasgebieden en langs beken; in goede jaren ook in grote steden Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Helder, visrijk water met zitposten, van beken en rivieren tot stilstaand water. Voor het nest zijn steile oevers, wortelkluiten of kunstmatige broedwanden nodig."
+  },
+  "panel_text": "IJsvogel Alcedo atthis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rivieren Moeras Polder Broedt in grote delen van Nederland, maar niet op de Waddeneilanden. Het talrijkst in moerasgebieden en langs beken; in goede jaren ook in grote steden Leefgebied in detail In Nederland Helder, visrijk water met zitposten, van beken en rivieren tot stilstaand water. Voor het nest zijn steile oevers, wortelkluiten of kunstmatige broedwanden nodig. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 16–18 cm Broedperiode maa – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 16–18 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – aug",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto IJsvogel Alcedo atthis · Common Kingfisher Standvogel Broedvogel 1 / 5 IJSVOGELS Mannetje in rust Mannetje Vrouwtje in rust In vlucht Volwassen · op een tak Mannetje in rust Mannetje op een tak, met een vrijwel geheel donkere ondersnavel en helderoranje borst. Meer kenmerken Foto ontbreekt Vergelijk met Bijeneter Foto’s Zang en roep Nog geen opname 3D bekijken Snel herkennen Helderblauwe rug, roestoranje onderzijde, witte keel en lange rechte snavel. Vliegt vaak laag over water. Herkenningskenmerken Lengte ca. 16–18 cm Broedperiode maa – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Mannetje Volwassen Vrouwtje Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media",
+    "guide-gallery-thumb",
+    "guide-gallery-picture",
+    "IMG"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult_m": "Mannetje Bij een volwassen mannetje doorgaans een geheel donkere ondersnavel. Mannetje in rust · Naar foto Mannetje · Naar foto + Eigen foto · Mannetje",
+   "adult": "Volwassen Volwassen · op een tak · Naar foto",
+   "adult_f": "Vrouwtje Bij een volwassen vrouwtje doorgaans een oranjerode basis aan de ondersnavel. Vrouwtje in rust · Naar foto + Eigen foto · Vrouwtje",
+   "juv": "Juveniel Vaak donkere veerranden op de borst en donkerdere poten. Een donkere snavel komt ook bij juvenielen voor. + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Compacte blauw-oranje vogel met een grote kop, korte staart en lange, rechte snavel. Vliegt vaak laag over het water. Helderblauwe rug en stuit, oranje onderzijde en witte keel en zijhals. Volwassen vrouwtjes hebben doorgaans oranje aan de basis van de ondersnavel. De vlucht over het water is snel en vaak laag, geregeld met een scherpe hoge roep. Let op Een donkere ondersnavel komt ook bij jonge IJsvogels voor. Bekijk bij goed licht de borstveren en poten om de leeftijd in te schatten. Kritische determinatieverschillen 1 Keel, snavel en silhouet Helpt Waar kijken Goed belicht zijaanzicht Deze soort Witte keel, oranje borst en rechte snavel. Korte staart en gedrongen bouw. Bijeneter Gele keel, blauwgroene onderzijde en licht gebogen snavel. Slankere bouw en langere staart. Bruikbaar als Bekijk de keel en snavelvorm samen. Uitzonderingen Tegenlicht kan kleur maskeren. Gebruik dan bouw en staartverhouding. Maakt sterker IJsvogel vliegt vaak laag over water. Bijeneter gebruikt ook zweefvlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Een volwassen mannetje heeft doorgaans een donkere ondersnavel. Bij volwassen vrouwtjes is de basis doorgaans oranjerood. Leeftijd Bij een juveniel kunnen donkere veerranden de borst doffer en geschubd doen lijken. Ook de poten zijn vaak donkerder.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Roep Korte, hoge, scherpe roep, ook hoorbaar tijdens de vlucht."
+  },
+  "panel_text": "Verenkleed en vlucht Mannetje Bij een volwassen mannetje doorgaans een geheel donkere ondersnavel. Mannetje in rust · Naar foto Mannetje · Naar foto + Eigen foto · Mannetje Volwassen Volwassen · op een tak · Naar foto Vrouwtje Bij een volwassen vrouwtje doorgaans een oranjerode basis aan de ondersnavel. Vrouwtje in rust · Naar foto + Eigen foto · Vrouwtje Juveniel Vaak donkere veerranden op de borst en donkerdere poten. Een donkere snavel komt ook bij juvenielen voor. + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Compacte blauw-oranje vogel met een grote kop, korte staart en lange, rechte snavel. Vliegt vaak laag over het water. Helderblauwe rug en stuit, oranje onderzijde en witte keel en zijhals. Volwassen vrouwtjes hebben doorgaans oranje aan de basis van de ondersnavel. De vlucht over het water is snel en vaak laag, geregeld met een scherpe hoge roep. Let op Een donkere ondersnavel komt ook bij jonge IJsvogels voor. Bekijk bij goed licht de borstveren en poten om de leeftijd in te schatten. Kritische determinatieverschillen 1 Keel, snavel en silhouet Helpt Waar kijken Goed belicht zijaanzicht Deze soort Witte keel, oranje borst en rechte snavel. Korte staart en gedrongen bouw. Bijeneter Gele keel, blauwgroene onderzijde en licht gebogen snavel. Slankere bouw en langere staart. Bruikbaar als Bekijk de keel en snavelvorm samen. Uitzonderingen Tegenlicht kan kleur maskeren. Gebruik dan bouw en staartverhouding. Maakt sterker IJsvogel vliegt vaak laag over water. Bijeneter gebruikt ook zweefvlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Een volwassen mannetje heeft doorgaans een donkere ondersnavel. Bij volwassen vrouwtjes is de basis doorgaans oranjerood. Leeftijd Bij een juveniel kunnen donkere veerranden de borst doffer en geschubd doen lijken. Ook de poten zijn vaak donkerder. Zang en roep ZANG EN ROEP Roep Korte, hoge, scherpe roep, ook hoorbaar tijdens de vlucht. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel die het hele jaar kan worden gezien. Aantallen schommelen na strenge winters. Aantal 950–1.100 broedparen (2024); in de winter 1.500–4.000 vogels (2012/13–2014/15); 500–2.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Wintervogels nemen sinds 1980 toe, ook in de laatste twaalf jaar. Strenge winters geven sterke schommelingen.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Jaagt vooral op kleine vis. Duikt vanaf een uitkijkpost het water in. Broeden Graaft een nestgang van minstens een halve meter in een steile oever, wortelkluit of broedwand. De eileg loopt van eind maart tot diep in de zomer; meestal twee broedsels van 6–7 eieren. Trek Veel volwassen vogels blijven in de buurt van hun broedgebied. Jonge vogels zwerven uit en bij vorst verplaatsen vogels zich naar open water.",
+   "broeden_periode": "Eind maart tot diep in de zomer; pieken half april, half juni en begin juli",
+   "broeden_tegels": "Eieren 6–7 Broedduur 18–21 dagen Jongen in nest 22–28 dagen Broedsels per jaar Meestal 2, soms 3 of 4"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Schaars Broeden Broedt hier BROEDEN Eind maart tot diep in de zomer; pieken half april, half juni en begin juli Eieren 6–7 Broedduur 18–21 dagen Jongen in nest 22–28 dagen Broedsels per jaar Meestal 2, soms 3 of 4 Zelf gegraven gang van minstens een halve meter, in een steile oever, een wortelkluit of een kunstmatige broedwand Voedsel Kleine vissen, ook waterinsecten Gedrag Duikt vanaf een tak of biddend boven het water Trek Blijft meestal in de buurt van het broedgebied. Vanaf de nazomer komen er vogels uit het buitenland bij. Strenge vorst kan veel vogels het leven kosten. KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel die het hele jaar kan worden gezien. Aantallen schommelen na strenge winters. Aantal 950–1.100 broedparen (2024); in de winter 1.500–4.000 vogels (2012/13–2014/15); 500–2.000 doortrekkers (2007/08–2011/12). Trend Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Wintervogels nemen sinds 1980 toe, ook in de laatste twaalf jaar. Strenge winters geven sterke schommelingen. Voedsel, broeden en trek Voedsel Jaagt vooral op kleine vis. Duikt vanaf een uitkijkpost het water in. Broeden Graaft een nestgang van minstens een halve meter in een steile oever, wortelkluit of broedwand. De eileg loopt van eind maart tot diep in de zomer; meestal twee broedsels van 6–7 eieren. Trek Veel volwassen vogels blijven in de buurt van hun broedgebied. Jonge vogels zwerven uit en bij vorst verplaatsen vogels zich naar open water.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"IJsvogel\" → lijstrij sp075 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rivieren Moeras Polder Broedt in grote delen van Nederland, maar niet op de Waddeneilanden. Het talrijkst in moerasgebieden en langs beken; in goede jaren ook in grote steden Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Helder, visrijk water met zitposten, van beken en rivieren tot stilstaand water. Voor het nest zijn steile oevers, wortelkluiten of kunstmatige broedwanden nodig."
+  },
+  "panel_text": "IJsvogel Alcedo atthis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rivieren Moeras Polder Broedt in grote delen van Nederland, maar niet op de Waddeneilanden. Het talrijkst in moerasgebieden en langs beken; in goede jaren ook in grote steden Leefgebied in detail In Nederland Helder, visrijk water met zitposten, van beken en rivieren tot stilstaand water. Voor het nest zijn steile oevers, wortelkluiten of kunstmatige broedwanden nodig. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}
