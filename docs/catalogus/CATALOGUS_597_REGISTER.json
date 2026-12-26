@@ -997,7 +997,18 @@
    "release": "HOLD",
    "basis": "579061e8bc597395ecf55200038f04e72779194c",
    "bewijs": "docs/catalogus/b42/",
-   "ci": "zie PR-rij B42"
+   "ci": "64/64 op f30cf70c53e42b709011210159668c01c0c9b509"
+  },
+  {
+   "id": "B42-R1",
+   "bereik": "sp087",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B42_SP085-SP090_2026-12-26_DRAFT.md#8",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B42-R1)",
+   "release": "HOLD",
+   "basis": "f30cf70c53e42b709011210159668c01c0c9b509",
+   "bewijs": "docs/catalogus/b42/r1/",
+   "ci": "zie PR-rij B42-R1"
   }
  ],
  "soorten": {
@@ -3279,7 +3290,7 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp086": {
    "uitkomst": {
@@ -3299,12 +3310,12 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp087": {
    "uitkomst": {
-    "herkenning": "AANGEVULD, zie dossier §2.2",
-    "maten": "lengte ca. 80–105 en spanwijdte ca. 155–180 cm (NABU, NLWKN; BESLUIT B42-1); gewicht verborgen; norm v1.12",
+    "herkenning": "AANGEVULD, zie dossier §2.2; badge en juvenieltekst onderbouwd met HANZAB (B42-R1, §8.3)",
+    "maten": "lengte ca. 80–105 en spanwijdte ca. 155–180 cm (NABU, NLWKN; eigenaarbesluit B42-1, bronverschil open); gewicht verborgen; norm v1.12",
     "leefwijze": "NIET IN APP (exoot, H3-01); voorstel in dossier §2.5",
     "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
     "status": "12.000–16.000 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
@@ -3325,7 +3336,7 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp088": {
    "uitkomst": {
@@ -3349,7 +3360,7 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp089": {
    "uitkomst": {
@@ -3371,7 +3382,7 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp090": {
    "uitkomst": {
@@ -3394,7 +3405,7 @@
     "B42-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B42 inclusief B42-R1 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -3736,6 +3747,11 @@
    "datum": "2026-12-26",
    "punt": "B41-akkoord",
    "besluit": "B41 inclusief R1 (sp079–sp084) geaccepteerd als cataloguscheckpoint op efb92d277003039de3f79a2d884cb23e5b5eadca; CI 64/64. Bronvragen en apppunt B41-15 blijven open. B41-14: eierentegel Purperreiger inkorten tot Meestal 4–5, aparte commit. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B42-R1",
+   "besluit": "B42-1: Canadese Gans ca. 80–105 en ca. 155–180 cm behouden; herkomst van het verschil met Vogelbescherming en onafhankelijkheid van NABU en NLWKN open. B42-6: appnaam Canadese Gans blijft staan, naamkeuze open. B42-4: Leefwijze voor exoten is een aparte app-opdracht. B42 blijft kandidaat"
   }
  ],
  "vast_testadres": {

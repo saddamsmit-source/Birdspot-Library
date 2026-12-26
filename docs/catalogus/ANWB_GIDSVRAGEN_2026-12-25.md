@@ -109,7 +109,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 \*\*\*\*\*\* B41 inclusief R1, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
-\*\*\*\*\*\*\* Kandidaat B42, wacht op onafhankelijke eindcontrole.
+\*\*\*\*\*\*\* Kandidaat B42, inclusief B42-R1; wacht op onafhankelijke eindcontrole.
 
 ## Geen gerichte gidsvraag
 

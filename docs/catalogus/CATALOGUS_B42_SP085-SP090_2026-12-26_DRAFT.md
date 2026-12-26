@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B42** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B42-R1** · kandidaat; voor sp087 gaat §8 voor op §1, §2 en §6 waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `579061e8bc597395ecf55200038f04e72779194c` (B41-14, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -149,3 +149,66 @@ Kolgans, Kleine Rietgans, Krakeend en Roerdomp zijn niet opnieuw onderzocht. `b4
 4. **Alle zes**: spanwijdte en gewicht, als die er staan (B42-9)
 
 Noteer per passage het paginanummer.
+
+## 8. B42-R1 · broncontrole Canadese Gans (26-12-2026)
+
+Basis en herstelpunt: `f30cf70c53e42b709011210159668c01c0c9b509` (B42). Akkoord van Kevin op 26-12-2026 voor deze correctieronde. Alleen sp087; de Nijlgans is niet aangeraakt.
+
+### 8.1 Bronnen, rechtstreeks gelezen op 26-12-2026
+
+| Bron | Wat er staat |
+|---|---|
+| [HANZAB](https://www.nzbirdsonline.org.nz/assets/95597/1691919787-016_canada-20goose.pdf#page=9), Marchant & Higgins (red.) 1990, *Handbook of Australian, New Zealand & Antarctic Birds*, deel 1B, soorthoofdstuk Canada Goose, Field Identification (p. 1189 volgens de opbouw van het hoofdstuk) | lengte 55–100 cm, spanwijdte 122–183 cm, gewicht 3–6 kg; geslachten vergelijkbaar, vrouwtje iets kleiner; juveniel lijkt op volwassen, maar is in het veld te onderscheiden |
+| [Sovon, Canadese ganzen](https://www.sovon.nl/onderzoek/onderzoeksthemas/ganzen-en-faunaschade/exoten-ganzen/canadese-ganzen) | *Branta canadensis* = Grote Canadese Gans; *Branta hutchinsii* = Kleine Canadese Gans; twee soorten met elk meerdere ondersoorten; geen maten in cm |
+| [NABU](https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/kanadagans/) | 80–105 cm, 155–180 cm; geen bron bij de maten |
+| [NLWKN](https://www.nlwkn.niedersachsen.de/sommergaense/ergebnisse_2018_2024/kanadagans/kanadagans-bestande-verbreitung-und-bruterfolg-244454.html) | ca. 80–105 cm, ca. 155–180 cm, ca. 3670–5410 g; geen bron bij de maten |
+| [Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-canadese-gans) | *Branta canadensis*: 55–110 cm, 122–183 cm; geen herkomst en geen ondersoorten genoemd |
+
+NABU en NLWKN waren in B42 alleen als zoekfragment gelezen; nu de pagina's zelf. Alle lezingen lopen via WebFetch, dat samenvat.
+
+### 8.2 B42-1 · maten: eigenaarbesluit
+
+**Ca. 80–105 cm lengte en ca. 155–180 cm spanwijdte blijven staan.**
+
+- NABU en NLWKN publiceren allebei deze bereiken. Of ze onafhankelijk van elkaar zijn, blijft **open**; geen van beide noemt een bron.
+- Vogelbescherming vermeldt voor *Branta canadensis* 55–110 en 122–183 cm. De herkomst van het verschil blijft **open**.
+- Kleinere vormen zijn een mogelijke verklaring. **Daarvoor ontbreekt bewijs.** De zin in §2.1 die VB om die reden buiten de berekening plaatste, vervalt als onderbouwing; de waarde rust nu op het eigenaarbesluit.
+- Nieuw gezien: HANZAB geeft dezelfde spanwijdte als VB (122–183 cm) en een bijna gelijke lengte (55–100 cm). Het ruimere bereik staat dus in meer dan één bron. Of VB het daaruit heeft, is niet vastgesteld.
+
+### 8.3 B42-3 · kleed en geslacht
+
+| Kaarttekst (ongewijzigd) | Onderbouwing |
+|---|---|
+| Badge "Man en vrouw lijken op elkaar" | HANZAB, Field Identification: geslachten vergelijkbaar; vrouwtje iets kleiner |
+| Juveniel: "Lijkt op een volwassen vogel." | HANZAB, Field Identification: juveniel lijkt op volwassen |
+
+**Nuance, open:** dezelfde passage zegt dat jonge vogels in het veld wel te onderscheiden zijn. Het hoofdstuk Plumages noemt fijnere, bleke schubtekening op de bovendelen en lichaamszijden. De kaart zegt dat nu niet. Mogelijke aanvulling, niet uitgevoerd: "Lijkt op een volwassen vogel, met fijnere, bleke schubtekening."
+
+### 8.4 B42-6 · naam
+
+Sovon noemt *Branta canadensis* de Grote Canadese Gans en *Branta hutchinsii* de Kleine Canadese Gans. De zichtbare appnaam "Canadese Gans" blijft staan. De naamkeuze blijft **open**.
+
+### 8.5 Stand
+
+| Code | Stand |
+|---|---|
+| B42-1 | waarden besloten; **open:** herkomst van het verschil met VB en onafhankelijkheid van NABU en NLWKN |
+| B42-3 | badge en juvenieltekst onderbouwd; **open:** aanvulling van de juvenieltekst en ANWB-toets |
+| B42-6 | bronnen vastgelegd; **open:** naamkeuze |
+| B42-2, B42-4, B42-5, B42-7 t/m B42-11 | ongewijzigd open; B42-4 is een aparte app-opdracht |
+
+De ANWB-vragen van B41 en B42 blijven in de gidslijst staan (101 open codes).
+
+### 8.6 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b42/r1/diff597.json`) | alleen sp087, velden `guideReview.sources` en `guideReview.note`; Leefwijze, profielen, vergelijkingen, suggesties en kaart gelijk |
+| 320 en 390 px, vóór en ná | 8 soortkaartschermen per stand; zichtbare tekst en maten vóór = ná; maten, badge en juvenieltekst bevestigd; 0 paginafouten, geen overflow |
+| Schermbewijs | 32 PNG's in `b42/r1/schermbewijs-b42-r1.zip`, uitpakcontrole akkoord |
+| `build_knowledge.py --check` | OK, 108 profielen, 605 bronnen |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator | 21 tests volledig opnieuw: **13 PASS, 8 FAIL**. Dezelfde acht zijn opnieuw gedraaid op de basis `f30cf70` en falen daar op dezelfde plek. Geen nieuwe afwijking |
+| Bekende basisfouten | r21 (regel 36), r22 (65), r23 (25), r45 (132), r46 (122), `observation_grid` (219), `observation_collection` (130) en `feature_reconciliation` (F06, F07) |
+| CI | zie PR-rij B42-R1 |
+| Preview, toestel, ANWB, audio, GBIF | NOT TESTED |
