@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 72,
   "technisch_getoetst": 72,
-  "eigenaar_geaccepteerd": 61,
+  "eigenaar_geaccepteerd": 67,
   "volgende_id": "sp073"
  },
  "batches": [
@@ -894,7 +894,7 @@
    "bereik": "sp067–sp072",
    "datum": "2026-12-25",
    "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "ce31de3f86fd64597286c8b76f3e92e56026c4d2",
    "bewijs": "docs/catalogus/b39/",
@@ -905,7 +905,7 @@
    "bereik": "sp069 en sp071",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md#9",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "592d62614865a112e7641bc3f6aec1c2cc4e5948",
    "bewijs": "docs/catalogus/b39/r1/",
@@ -916,11 +916,11 @@
    "bereik": "sp069 en sp071",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md#10",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39-R2)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "ac106b99b24b998e3f6171b9b983b69eb71e340e",
    "bewijs": "docs/catalogus/b39/r2/",
-   "ci": "zie PR-rij B39-R2"
+   "ci": "64/64 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4"
   }
  ],
  "soorten": {
@@ -2791,7 +2791,7 @@
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   },
   "sp068": {
    "uitkomst": {
@@ -2815,7 +2815,7 @@
     "B01-8",
     "B39-18"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   },
   "sp069": {
    "uitkomst": {
@@ -2839,7 +2839,7 @@
     "B01-8",
     "B39-18"
    ],
-   "status_catalogus": "KANDIDAAT B39-R2 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   },
   "sp070": {
    "uitkomst": {
@@ -2861,7 +2861,7 @@
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   },
   "sp071": {
    "uitkomst": {
@@ -2884,7 +2884,7 @@
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39-R2 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   },
   "sp072": {
    "uitkomst": {
@@ -2907,7 +2907,7 @@
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B39 inclusief R1 en R2 op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4, eigenaar 26-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -3220,6 +3220,11 @@
    "datum": "2026-12-26",
    "punt": "B39-16",
    "besluit": "Lengte sp069 Gele Kwikstaart ca. 16–17 → ca. 15–16 cm volgens norm v1.12 §1.1; ANWB telt als afzonderlijke bron (gemiddeld 15,33–16,33 cm). Herkomst van de gelijke bereiken VB en ANWB onbekend. sp071 Boomleeuwerik blijft ca. 14–15 cm; B39-13 blijft open"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B39-akkoord",
+   "besluit": "B39 inclusief R1 en R2 (sp067–sp072) geaccepteerd als cataloguscheckpoint op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4; CI 64/64. B39-18 en overige bronvragen blijven open. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {

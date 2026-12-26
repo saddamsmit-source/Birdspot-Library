@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B39-R2** · kandidaat; §10 gaat voor op §9, en §9 op §1, §3, §7 en §8, waar ze verschillen |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** (B39 inclusief R1 en R2, Kevin, 26-12-2026, §11); §10 gaat voor op §9, en §9 op §1, §3, §7 en §8, waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `ce31de3f86fd64597286c8b76f3e92e56026c4d2` (B38-R1, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -267,3 +267,13 @@ De soortkaart blijft **ca. 14–15 cm** en de juvenieltekst uit B39-R1 blijft st
 | Node | 76/76 PASS, tests ongewijzigd |
 | Browser en validator (zelfde tien als §9.4) | 10/10 PASS |
 | CI | zie PR-rij B39-R2 |
+
+## 11. Eigenaarakkoord B39 inclusief R1 en R2 (26-12-2026)
+
+Kevin accepteert sp067 Taigaboomkruiper, sp068 Witte Kwikstaart, sp069 Gele Kwikstaart, sp070 Veldleeuwerik, sp071 Boomleeuwerik en sp072 Graspieper als cataloguscheckpoint op `d3c9dc9ff2fd56ed3949a85df8de95a944e652d4`. CI op die SHA: 64/64.
+
+- Eigenaar-geaccepteerd: 61 → **67 van 597**. Behandeld: 72.
+- **B39-18 blijft open.** De tip bij "Witte en Gele Kwikstaart · volwassen in rust" blijft ongewijzigd staan.
+- Ook de overige open punten in §7, §9.3 en §10.4 blijven open. Het akkoord sluit geen bronvragen.
+- B36 (sp054–sp058) blijft kandidaat; B36-1 (lengte Fluiter) blijft een apart maatbesluit.
+- Release HOLD: #517, preview, merge en uitrol ongemoeid.
