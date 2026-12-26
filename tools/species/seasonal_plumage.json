@@ -1,6 +1,6 @@
 {
   "_note": "Seizoensverenkleed per soort (broedkleed, winterkleed, eclips). Toegepast door tools/species/apply_plumage.py. Bron: veldgidskennis; zie docs/data/METHODE.md.",
-  "Tachybaptus ruficollis": {"breeding": "Kastanjebruine wangen en hals; donkere kruin; opvallend geelgroene mondhoekvlek", "winter": "Lichter beigebruin met lichte wangen; vage mondhoekvlek"},
+  "Tachybaptus ruficollis": {"breeding": "Donkerbruin, met roodbruine wangen en hals en een opvallende witgele vlek aan de snavelbasis", "winter": "Donkerbruin van boven; wangen, hals, flanken en onderzijde lichtbruin of beige. De lichte snavelvlek ontbreekt."},
   "Podiceps cristatus": {"breeding": "Opvallende zwarte kopveren en roodbruine, zwartgerande kraag.", "winter": "Witte wangen en voorhals; de opvallende zomerkraag ontbreekt."},
   "Phalacrocorax carbo": {"breeding": "Witte dijvlekken en meer wit rond kop en hals; dit sierkleed verdwijnt tijdens het broedseizoen.", "winter": "Donkerder kop en hals, zonder de opvallende witte dijvlekken van het prachtkleed."},
   "Ardea cinerea": {},
@@ -90,6 +90,6 @@
   "Chlidonias leucopterus": {"breeding": "Zwart lijf en ondervleugel; spierwitte voorvleugel en staart", "winter": "Wit met donkere oorvlek en kruin"},
   "Chlidonias hybrida": {"breeding": "Zwarte kap, witte wangen, donkergrijze buik", "winter": "Lichtgrijs met gestreepte achterkruin"},
   "Clangula hyemalis": {"breeding": "Mannetje donkerbruin met witte gezichtsvlek", "winter": "Mannetje wit met grijze wangvlek, donkere borst en lange staartpennen"},
-  "Anthus spinoletta": {"breeding": "Grijze kop, roze getinte ongestreepte borst", "winter": "Bruiner met gestreepte borst en lichte wenkbrauw"},
+  "Anthus spinoletta": {"breeding": "Grijze kop en een roze getinte borst, minder gestreept dan in de winter", "winter": "Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw"},
   "Motacilla alba": {"breeding": "Zwarte kruin, keel en bef", "winter": "Grijze kruin, witte keel en een donkere borstband"}
 }

@@ -1,0 +1,210 @@
+{
+ "sp075>sp257-320": {
+  "route": "soortkaart IJsvogel: knop \"Foto ontbreekt Vergelijk met Bijeneter Foto’s\"",
+  "eerste_suggestie_id": "sp257",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Bijeneter Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "IJsvogelAlcedo atthis",
+   "BijeneterMerops apiaster"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i IJsvogel Alcedo atthis i Bijeneter Merops apiaster Wijzig soort Open soortkaart Snel verschil Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp257>sp075-320": {
+  "route": "soortkaart Bijeneter: knop \"Foto ontbreekt Vergelijk met IJsvogel Foto’s\"",
+  "eerste_suggestie_id": "sp075",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met IJsvogel Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BijeneterMerops apiaster",
+   "IJsvogelAlcedo atthis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Bijeneter Merops apiaster i IJsvogel Alcedo atthis Wijzig soort Open soortkaart Snel verschil Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp075>sp257-390": {
+  "route": "soortkaart IJsvogel: knop \"Foto ontbreekt Vergelijk met Bijeneter Foto’s\"",
+  "eerste_suggestie_id": "sp257",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Bijeneter Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "IJsvogelAlcedo atthis",
+   "BijeneterMerops apiaster"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i IJsvogel Alcedo atthis i Bijeneter Merops apiaster Wijzig soort Open soortkaart Snel verschil Kenmerk IJsvogel Bijeneter Keel Wit met een witte zijhalsvlek Felgeel en omrand door een donkere oog-/keeltekening Snavel Lang, smal en recht Langer ogend en licht neerwaarts gebogen Lichaam en staart Compact met korte staart en oranje buik Langgerekter met langere staart en blauwgroene onderzijde De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp257>sp075-390": {
+  "route": "soortkaart Bijeneter: knop \"Foto ontbreekt Vergelijk met IJsvogel Foto’s\"",
+  "eerste_suggestie_id": "sp075",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met IJsvogel Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BijeneterMerops apiaster",
+   "IJsvogelAlcedo atthis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Keel en snavel Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Bijeneter Merops apiaster i IJsvogel Alcedo atthis Wijzig soort Open soortkaart Snel verschil Kenmerk Bijeneter IJsvogel Keel Felgeel en omrand door een donkere oog-/keeltekening Wit met een witte zijhalsvlek Snavel Langer ogend en licht neerwaarts gebogen Lang, smal en recht Lichaam en staart Langgerekter met langere staart en blauwgroene onderzijde Compact met korte staart en oranje buik De twee bestaande rustfoto’s tonen de herkenbare verschillen. Kijk naar keel, snavel en staart in plaats van alleen naar de blauwe kleur. Beide zijn opvallend kleurrijk. Keelkleur, snavelvorm en staartverhouding geven het onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp073",
+  "sp074",
+  "sp075",
+  "sp076",
+  "sp077",
+  "sp078"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp073",
+  "sp074",
+  "sp075",
+  "sp076",
+  "sp077",
+  "sp078"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp077",
+  "sp078",
+  "sp075"
+ ],
+ "profielvelden_per_soort": {
+  "sp077": [
+   "basis",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp078": [
+   "detail",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp075": [
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_FUUT",
+  "VB_MEERKOET",
+  "BZH_MEERKOET",
+  "SOV_MEERKOET",
+  "VB_IJSVOGEL",
+  "SOV_IJSVOGEL",
+  "BZH_IJSVOGEL",
+  "SOV_FUUT",
+  "BZH_FUUT"
+ ],
+ "velden_per_soort": {
+  "sp073": [
+   "regions",
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.juv",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp074": [
+   "regions",
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.breeding",
+   "plumage.winter",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp075": [
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp076": [
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.juv",
+   "plumage.breeding",
+   "plumage.winter",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp077": [
+   "size",
+   "guideReview.date",
+   "guideReview.sources"
+  ],
+  "sp078": [
+   "guideReview.date",
+   "guideReview.sources"
+  ]
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 46–51 cm Spanwijdte 85–90 cm Broedperiode maa – okt",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 46–51 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 85–90 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – okt",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – okt"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Fuut Podiceps cristatus · Great Crested Grebe Standvogel Broedvogel 1 / 2 FUTEN Portret Juveniel Portret Fuut — Zwemmende fuut in zomerkleed. Witte hals, donkere kuif en bruinrode wangkrans. Meer kenmerken Vergelijk met Roodhalsfuut Herkenningskenmerken Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke duikvogel met lange hals, spitse snavel en witte wangen. Let op de lichte zone boven de donkere teugel. Herkenningskenmerken Lengte 46–51 cm Spanwijdte 85–90 cm Broedperiode maa – okt Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Bruine rug, lichte onderzijde en rood oog. Man en vrouw hebben hetzelfde kleed. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Zwart-witte strepen op kop en hals; de foto toont een al groter jong. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Opvallende zwarte kopveren en roodbruine, zwartgerande kraag. + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Witte wangen en voorhals; de opvallende zomerkraag ontbreekt. + Eigen foto · Winterkleed",
+   "meer_kenmerken": "Meer kenmerken Slanke duikvogel met een lange hals en spitse snavel. Volwassen vogels hebben in prachtkleed een roodbruine kraag en donkere koppluimen. Lange, slanke hals en smalle, puntige snavel. In prachtkleed roodbruine kraag met donkere buitenrand. Bekijk in winterkleed van opzij het wit boven de donkere lijn tussen oog en snavel. Let op Vergelijk wintervogels met Roodhalsfuut op halsdikte en snavelvorm samen. Een foto in prachtkleed is geen voorbeeld van het winterkleed. Kritische determinatieverschillen 1 Snavel en hals in winterkleed Helpt Waar kijken Kop en hals in zijaanzicht Deze soort Slanke hals en smalle spitse snavel. Roodhalsfuut Roodhalsfuut heeft een dikkere hals en een forsere, donkere snavel met gele basis. Bruikbaar als Goed zicht op kop, snavelbasis en hals. Uitzonderingen Afstand en licht beïnvloeden de zichtbaarheid van snavelkleur. Maakt sterker Bekijk ook de verdeling van wit en donker rond het oog. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge futen hebben zwart-witte strepen op kop en hals. Geslacht Mannetje en vrouwtje zien er in hetzelfde kleed gelijk uit.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Bruine rug, lichte onderzijde en rood oog. Man en vrouw hebben hetzelfde kleed. Portret · Naar foto + Eigen foto · Volwassen Juveniel Zwart-witte strepen op kop en hals; de foto toont een al groter jong. Juveniel · Naar foto + Eigen foto · Juveniel Broedkleed voorjaar en zomer Opvallende zwarte kopveren en roodbruine, zwartgerande kraag. + Eigen foto · Broedkleed Winterkleed najaar en winter Witte wangen en voorhals; de opvallende zomerkraag ontbreekt. + Eigen foto · Winterkleed Eigen gidsfoto’s Meer kenmerken Slanke duikvogel met een lange hals en spitse snavel. Volwassen vogels hebben in prachtkleed een roodbruine kraag en donkere koppluimen. Lange, slanke hals en smalle, puntige snavel. In prachtkleed roodbruine kraag met donkere buitenrand. Bekijk in winterkleed van opzij het wit boven de donkere lijn tussen oog en snavel. Let op Vergelijk wintervogels met Roodhalsfuut op halsdikte en snavelvorm samen. Een foto in prachtkleed is geen voorbeeld van het winterkleed. Kritische determinatieverschillen 1 Snavel en hals in winterkleed Helpt Waar kijken Kop en hals in zijaanzicht Deze soort Slanke hals en smalle spitse snavel. Roodhalsfuut Roodhalsfuut heeft een dikkere hals en een forsere, donkere snavel met gele basis. Bruikbaar als Goed zicht op kop, snavelbasis en hals. Uitzonderingen Afstand en licht beïnvloeden de zichtbaarheid van snavelkleur. Maakt sterker Bekijk ook de verdeling van wit en donker rond het oog. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge futen hebben zwart-witte strepen op kop en hals. Geslacht Mannetje en vrouwtje zien er in hetzelfde kleed gelijk uit. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en jaarrond aanwezig. De verspreiding verandert buiten de broedtijd. Trend De Nederlandse broedpopulatie nam sinds 1990 af. Voor de laatste twaalf jaar meldt Sovon geen significante verandering, zowel bij broedvogels als bij getelde watervogels.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Duikt vooral naar vis. Broeden Jonge futen worden soms op de rug van een ouder gedragen.",
+   "broeden_periode": "mrt–okt",
+   "broeden_tegels": "Eieren Meestal 3–4; bereik 1–6 Broedduur 25–29 dagen Verzorging jongen Jongen verlaten snel het nest; nog 10–11 weken gevoerd. Broedsels per jaar 1, soms 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus, september, oktober Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–okt Eieren Meestal 3–4; bereik 1–6 Broedduur 25–29 dagen Verzorging jongen Jongen verlaten snel het nest; nog 10–11 weken gevoerd. Broedsels per jaar 1, soms 2 Drijvend plantenplatform, vast aan oeverbegroeiing. Voedsel Vooral vis; ook ongewervelden. Gedrag Duikt naar prooi; kleine jongen reizen op de rug van ouders. Trek Na broeden vaak naar grote wateren; bij vorst belangrijker aan de kust. KENNISPROFIEL Status en trend Voorkomen Broedvogel en jaarrond aanwezig. De verspreiding verandert buiten de broedtijd. Trend De Nederlandse broedpopulatie nam sinds 1990 af. Voor de laatste twaalf jaar meldt Sovon geen significante verandering, zowel bij broedvogels als bij getelde watervogels. Voedsel, broeden en trek Voedsel Duikt vooral naar vis. Broeden Jonge futen worden soms op de rug van een ouder gedragen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Kust Visrijke plassen, vaarten en stadsgrachten met begroeide oevers; buiten de broedtijd ook grote meren en kustwater. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Waterrijke gebieden, van grachten en parkvijvers tot meren en moerassen."
+  },
+  "panel_text": "Fuut Podiceps cristatus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Kust Visrijke plassen, vaarten en stadsgrachten met begroeide oevers; buiten de broedtijd ook grote meren en kustwater. Leefgebied in detail In Nederland Waterrijke gebieden, van grachten en parkvijvers tot meren en moerassen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 46–51 cm Spanwijdte 85–90 cm Broedperiode maa – okt",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 46–51 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 85–90 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – okt",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – okt"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Fuut Podiceps cristatus · Great Crested Grebe Standvogel Broedvogel 1 / 2 FUTEN Portret Juveniel Portret Fuut — Zwemmende fuut in zomerkleed. Witte hals, donkere kuif en bruinrode wangkrans. Meer kenmerken Vergelijk met Roodhalsfuut Herkenningskenmerken Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke duikvogel met lange hals, spitse snavel en witte wangen. Let op de lichte zone boven de donkere teugel. Herkenningskenmerken Lengte 46–51 cm Spanwijdte 85–90 cm Broedperiode maa – okt Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Bruine rug, lichte onderzijde en rood oog. Man en vrouw hebben hetzelfde kleed. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Zwart-witte strepen op kop en hals; de foto toont een al groter jong. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Opvallende zwarte kopveren en roodbruine, zwartgerande kraag. + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Witte wangen en voorhals; de opvallende zomerkraag ontbreekt. + Eigen foto · Winterkleed",
+   "meer_kenmerken": "Meer kenmerken Slanke duikvogel met een lange hals en spitse snavel. Volwassen vogels hebben in prachtkleed een roodbruine kraag en donkere koppluimen. Lange, slanke hals en smalle, puntige snavel. In prachtkleed roodbruine kraag met donkere buitenrand. Bekijk in winterkleed van opzij het wit boven de donkere lijn tussen oog en snavel. Let op Vergelijk wintervogels met Roodhalsfuut op halsdikte en snavelvorm samen. Een foto in prachtkleed is geen voorbeeld van het winterkleed. Kritische determinatieverschillen 1 Snavel en hals in winterkleed Helpt Waar kijken Kop en hals in zijaanzicht Deze soort Slanke hals en smalle spitse snavel. Roodhalsfuut Roodhalsfuut heeft een dikkere hals en een forsere, donkere snavel met gele basis. Bruikbaar als Goed zicht op kop, snavelbasis en hals. Uitzonderingen Afstand en licht beïnvloeden de zichtbaarheid van snavelkleur. Maakt sterker Bekijk ook de verdeling van wit en donker rond het oog. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge futen hebben zwart-witte strepen op kop en hals. Geslacht Mannetje en vrouwtje zien er in hetzelfde kleed gelijk uit.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Bruine rug, lichte onderzijde en rood oog. Man en vrouw hebben hetzelfde kleed. Portret · Naar foto + Eigen foto · Volwassen Juveniel Zwart-witte strepen op kop en hals; de foto toont een al groter jong. Juveniel · Naar foto + Eigen foto · Juveniel Broedkleed voorjaar en zomer Opvallende zwarte kopveren en roodbruine, zwartgerande kraag. + Eigen foto · Broedkleed Winterkleed najaar en winter Witte wangen en voorhals; de opvallende zomerkraag ontbreekt. + Eigen foto · Winterkleed Eigen gidsfoto’s Meer kenmerken Slanke duikvogel met een lange hals en spitse snavel. Volwassen vogels hebben in prachtkleed een roodbruine kraag en donkere koppluimen. Lange, slanke hals en smalle, puntige snavel. In prachtkleed roodbruine kraag met donkere buitenrand. Bekijk in winterkleed van opzij het wit boven de donkere lijn tussen oog en snavel. Let op Vergelijk wintervogels met Roodhalsfuut op halsdikte en snavelvorm samen. Een foto in prachtkleed is geen voorbeeld van het winterkleed. Kritische determinatieverschillen 1 Snavel en hals in winterkleed Helpt Waar kijken Kop en hals in zijaanzicht Deze soort Slanke hals en smalle spitse snavel. Roodhalsfuut Roodhalsfuut heeft een dikkere hals en een forsere, donkere snavel met gele basis. Bruikbaar als Goed zicht op kop, snavelbasis en hals. Uitzonderingen Afstand en licht beïnvloeden de zichtbaarheid van snavelkleur. Maakt sterker Bekijk ook de verdeling van wit en donker rond het oog. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Jonge futen hebben zwart-witte strepen op kop en hals. Geslacht Mannetje en vrouwtje zien er in hetzelfde kleed gelijk uit. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en jaarrond aanwezig. De verspreiding verandert buiten de broedtijd. Trend De Nederlandse broedpopulatie nam sinds 1990 af. Voor de laatste twaalf jaar meldt Sovon geen significante verandering, zowel bij broedvogels als bij getelde watervogels.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Duikt vooral naar vis. Broeden Jonge futen worden soms op de rug van een ouder gedragen.",
+   "broeden_periode": "mrt–okt",
+   "broeden_tegels": "Eieren Meestal 3–4; bereik 1–6 Broedduur 25–29 dagen Verzorging jongen Jongen verlaten snel het nest; nog 10–11 weken gevoerd. Broedsels per jaar 1, soms 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus, september, oktober Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–okt Eieren Meestal 3–4; bereik 1–6 Broedduur 25–29 dagen Verzorging jongen Jongen verlaten snel het nest; nog 10–11 weken gevoerd. Broedsels per jaar 1, soms 2 Drijvend plantenplatform, vast aan oeverbegroeiing. Voedsel Vooral vis; ook ongewervelden. Gedrag Duikt naar prooi; kleine jongen reizen op de rug van ouders. Trek Na broeden vaak naar grote wateren; bij vorst belangrijker aan de kust. KENNISPROFIEL Status en trend Voorkomen Broedvogel en jaarrond aanwezig. De verspreiding verandert buiten de broedtijd. Trend De Nederlandse broedpopulatie nam sinds 1990 af. Voor de laatste twaalf jaar meldt Sovon geen significante verandering, zowel bij broedvogels als bij getelde watervogels. Voedsel, broeden en trek Voedsel Duikt vooral naar vis. Broeden Jonge futen worden soms op de rug van een ouder gedragen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Fuut\" → lijstrij sp077 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Kust Visrijke plassen, vaarten en stadsgrachten met begroeide oevers; buiten de broedtijd ook grote meren en kustwater. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Waterrijke gebieden, van grachten en parkvijvers tot meren en moerassen."
+  },
+  "panel_text": "Fuut Podiceps cristatus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Kust Visrijke plassen, vaarten en stadsgrachten met begroeide oevers; buiten de broedtijd ook grote meren en kustwater. Leefgebied in detail In Nederland Waterrijke gebieden, van grachten en parkvijvers tot meren en moerassen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

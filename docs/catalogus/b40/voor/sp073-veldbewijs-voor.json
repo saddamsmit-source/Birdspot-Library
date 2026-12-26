@@ -1,0 +1,221 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 14–16 cm Spanwijdte 25–27 cm Gewicht 20–25 g Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 14–16 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 25–27 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 20–25 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Boompieper Anthus trivialis · Tree Pipit Zomergast Broedvogel PIEPERS Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Gestreept bruin, paraglides zingend van boomtop omlaag. Herkenningskenmerken Lengte 14–16 cm Spanwijdte 25–27 cm Gewicht 20–25 g Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Geelbruin gestreept boven; gele-beige borst met bruine streep; vlezige poten + Eigen foto · Volwassen",
+   "juv": "Juveniel Breder gestreept + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Krachtige zang eindigend op \"sja-sja-sja\"; roep schor \"spiez\""
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Geelbruin gestreept boven; gele-beige borst met bruine streep; vlezige poten + Eigen foto · Volwassen Juveniel Breder gestreept + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Krachtige zang eindigend op \"sja-sja-sja\"; roep schor \"spiez\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 4–6 Broedduur 12–14 dagen Jongen in nest 12–13 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN mei–jul Eieren 4–6 Broedduur 12–14 dagen Jongen in nest 12–13 dagen Broedsels per jaar 1–2 Komnest op de grond onder gras of struik Voedsel Insecten en spinnen Gedrag Zingt in een zangvlucht vanaf een boomtop en landt weer op een tak Trek Zomergast (apr–sep); overwintert in Afrika",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Heide Bosranden, kapvlakten en heideterreinen; verspreide broedvogel"
+  },
+  "panel_text": "Boompieper Anthus trivialis Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Heide Bosranden, kapvlakten en heideterreinen; verspreide broedvogel Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 14–16 cm Spanwijdte 25–27 cm Gewicht 20–25 g Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 14–16 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 25–27 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 20–25 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Boompieper Anthus trivialis · Tree Pipit Zomergast Broedvogel PIEPERS Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Gestreept bruin, paraglides zingend van boomtop omlaag. Herkenningskenmerken Lengte 14–16 cm Spanwijdte 25–27 cm Gewicht 20–25 g Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Geelbruin gestreept boven; gele-beige borst met bruine streep; vlezige poten + Eigen foto · Volwassen",
+   "juv": "Juveniel Breder gestreept + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Krachtige zang eindigend op \"sja-sja-sja\"; roep schor \"spiez\""
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Geelbruin gestreept boven; gele-beige borst met bruine streep; vlezige poten + Eigen foto · Volwassen Juveniel Breder gestreept + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Krachtige zang eindigend op \"sja-sja-sja\"; roep schor \"spiez\" Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "mei–jul",
+   "broeden_tegels": "Eieren 4–6 Broedduur 12–14 dagen Jongen in nest 12–13 dagen Broedsels per jaar 1–2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN mei–jul Eieren 4–6 Broedduur 12–14 dagen Jongen in nest 12–13 dagen Broedsels per jaar 1–2 Komnest op de grond onder gras of struik Voedsel Insecten en spinnen Gedrag Zingt in een zangvlucht vanaf een boomtop en landt weer op een tak Trek Zomergast (apr–sep); overwintert in Afrika",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Boompieper\" → lijstrij sp073 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Heide Bosranden, kapvlakten en heideterreinen; verspreide broedvogel"
+  },
+  "panel_text": "Boompieper Anthus trivialis Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Heide Bosranden, kapvlakten en heideterreinen; verspreide broedvogel Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

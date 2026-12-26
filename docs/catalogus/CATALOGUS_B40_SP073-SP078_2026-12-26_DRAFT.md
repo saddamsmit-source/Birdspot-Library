@@ -1,0 +1,144 @@
+# Cataloguscontrole 597 · B40 · sp073 Boompieper t/m sp078 Meerkoet
+
+| | |
+|---|---|
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40** · kandidaat |
+| Datum | 26-12-2026 |
+| Basis en herstelpunt | `d38cea83f55d76a5afb2c811893ff0b9051da716` (B14-bundel, #490) |
+| Maatnorm | kwaliteitsnorm v1.12 §1.1 |
+| Release | HOLD. B36 en B36-1 apart. #517 niet aangeraakt |
+
+## 1. Bronnen
+
+Gelezen 26-12-2026 met WebFetch. Dat geeft een samenvatting terug, niet de volledige brontekst; voor de eindcontrole blijft de bron zelf leidend.
+
+| Soort | Vogelbescherming (VB) | Sovon | Blasco-Zumeta & Heinze (BZH) | NABU |
+|---|---|---|---|---|
+| sp073 Boompieper | gelezen | 10090, kopie 20-10-2026 | 10090 | — |
+| sp074 Waterpieper | gelezen | 10141, kopie zonder datum (10140 bevat geen gegevens) | **geen pagina op het geprobeerde adres** | Bergpieper |
+| sp075 IJsvogel | gelezen | 8310, kopie 14-10-2026 | 08310 | — |
+| sp076 Dodaars | gelezen | 70 | 00070 | — |
+| sp077 Fuut | gelezen | 90 | 00090 | — |
+| sp078 Meerkoet | gelezen | 4290, kopie 10-10-2026 | 04290 | — |
+
+NOT TESTED: ANWB, GBIF en audio. Niet opnieuw gelezen: Naturalis (Fuut) en RSPB (Roodhalsfuut); teksten daaruit steunen op de eerdere controle.
+
+## 2. Wijzigingen per soort (oud → nieuw)
+
+### 2.1 Zichtbare maten
+
+| Soort | Bereiken | Gemiddelde | Oud | Nieuw |
+|---|---|---|---|---|
+| sp073 | VB 14–16; BZH 14–15 | 14–15,5 | 14–16 cm | ca. 14–16 cm (notatie) |
+| sp074 | VB 15–17; NABU 16–17 | 15,5–17 | 15–17 cm | **ca. 16–17 cm** |
+| sp075 | VB 17–19,5; BZH 15–17 | 16–18,25 | ca. 16–18 cm | ongewijzigd |
+| sp076 | VB 25–29; BZH 25–29 | 25–29 | 23–29 cm | **ca. 25–29 cm** |
+| sp077 | VB 46–51; BZH 46–51 | 46–51 | 46–51 cm | **ca. 45–50 cm** |
+| sp078 | VB 36–42; BZH 38–45 | 37–43,5 | ca. 35–45 cm | ongewijzigd |
+
+- **Fuut.** Beide bronnen geven 46–51 cm. Alleen de afrondstap van 5 cm (vanaf 30 cm) maakt daar ca. 45–50 van. Is het één herkomst, dan blijft volgens §1.1 de oude waarde 46–51 cm staan. Zie **B40-1**.
+- **Dodaars.** Ook hier zijn de twee bereiken gelijk. Bij één herkomst zou 23–29 cm blijven staan; voor die 23 cm is geen bron gelezen. Zie B40-1.
+- **Verborgen, want zonder bereik in de gelezen bronnen:** spanwijdte en gewicht van sp073 en sp074; gewicht van sp076. De waarden staan nog in de data.
+- **Blijft zichtbaar volgens §1.1 (één uitgever, gelijk aan de bestaande waarde):** spanwijdte Dodaars 40–45, Fuut 85–90 en Meerkoet 70–80 cm (VB). Spanwijdte IJsvogel 24–26 cm (VB) was al verborgen en blijft dat.
+
+### 2.2 Herkenning en kleed
+
+| Soort | Wijziging | Bron |
+|---|---|---|
+| sp073 | snel herkennen: fijnere flankstrepen, dikkere snavel, parachutevlucht; volwassen kleed in hele zinnen; juveniel "Breder gestreept" → bruinig met smalle lichte veerranden | VB, BZH |
+| sp074 | "langs bergbeken en kust" vervallen; nu wenkbrauw, lichte onderzijde, donkere poten en zoet water. Broedkleed "ongestreepte borst" → minder gestreept dan in de winter | VB, NABU, Sovon |
+| sp075 | bevestigd, tekst ongewijzigd | VB, BZH |
+| sp076 | alle kleden in hele zinnen; winterkleed: de lichte snavelvlek **ontbreekt** (was "vage mondhoekvlek"); juveniel met kopstrepen en oranje snavel | VB, BZH |
+| sp077 | bevestigd, tekst ongewijzigd | VB, BZH |
+| sp078 | bevestigd; profiel: smalle witte vleugelachterrand in vlucht | VB, BZH |
+
+### 2.3 Verspreiding, aantallen en trend
+
+| Soort | Broedparen | Winter | Doortrek | Trend (Sovon) |
+|---|---|---|---|---|
+| sp073 | 44.000–72.000 (2018–2020) | — | 10.000–50.000 | toename sinds 1990 en laatste 12 jaar |
+| sp074 | geen broedvogel | 5.000–10.000 (VB, 2012/13–2014/15) | 2.000–10.000 (VB) | winter: toename sinds 1980 en laatste 12 jaar |
+| sp075 | 950–1.100 (2024) | 1.500–4.000 | 500–2.000 | toename sinds 1990; laatste 12 jaar geen verandering; winter toename |
+| sp076 | 2.100–3.000 (2018–2020) | 5.800–7.700 | 6.900–8.400 | broedvogels toename sinds 1990 en laatste 12 jaar; watervogels geen verandering |
+| sp077 | 11.000–16.000 (2018–2020) | 22.300–30.000 | 28.800–37.000 | broedvogels afname sinds 1990; laatste 12 jaar geen verandering |
+| sp078 | 120.000–150.000 (2018–2020) | 420.000–450.000 | 390.000–470.000 | sinds 1990 geen verandering; laatste 12 jaar toename |
+
+- Verspreidingsteksten van sp073–sp076 zijn herschreven naar het beschreven leefgebied.
+- **Gebiedsfilter:** Boompieper krijgt `duinen` erbij. Waterpieper gaat van `kust, wad, rivierengebied` naar `rivierengebied, moeras, polder`: VB en Sovon beschrijven zoete, natte gebieden en VB koppelt zout water aan de Oeverpieper.
+- De cijfers van sp073, sp074 en sp076 staan alleen hier: zonder gidsfoto is er geen kennisprofiel (KB-01).
+
+### 2.4 Leefwijze
+
+Periode is de eileg volgens Sovon; bij verschil volgen de broedgegevens Sovon.
+
+| Soort | Oud (periode · eieren · broeden · jongen · broedsels) | Nieuw |
+|---|---|---|
+| sp073 | mei–jul · 4–6 · 12–14 · 12–13 · 1–2 | **apr–jul** · **meestal 5** · 12–14 · **10–12** · 1–2 |
+| sp075 | apr–aug · 6–7 · 19–21 · 23–27 · 2–3 | **mrt–aug** · 6–7 · **18–21** · **22–28** · **meestal 2, soms 3 of 4** |
+| sp076 | apr–sep · 4–6 · 20–21 · 44–48 · 2 | **apr–aug** · **5–6** · 20–21 · 44–48 · **1–2, soms 3** |
+| sp077 | mrt–okt · 3–4 · 25–29 · 10–11 weken gevoerd · 1, soms 2 | **apr–jul** · rest gelijk |
+| sp078 | mrt–jul · 5–10 · 21–25 · 56 · 1, soms 2 | gelijk; piek toegevoegd |
+
+- **Dodaars:** 44–48 dagen stond onder het label "Jongen in nest". Het is de tijd tot vliegvlug; het label is nu "Vliegvlug na", zoals bij de Meerkoet.
+- Voedsel, gedrag, trek en geluid zijn aangevuld uit VB, Sovon en NABU. Klankweergaven zonder gelezen bron zijn vervangen, zoals "bi-bi-bi-bi-birrr" bij de Dodaars en "tiet" bij de IJsvogel.
+
+## 3. Vergelijkingen (beide richtingen, 320/390)
+
+| Paar | Toets |
+|---|---|
+| Graspieper ↔ Boompieper | flankstreping en achternagel in lijn met VB en BZH |
+| Graspieper ↔ Waterpieper | wenkbrauw, leefgebied en seizoen in lijn met VB; pootkleur (NABU) staat er niet in |
+| IJsvogel ↔ Bijeneter | IJsvogelkant in lijn met VB en BZH |
+| Fuut ↔ Roodhalsfuut | Fuutkant in lijn; Roodhalsfuut niet opnieuw onderzocht |
+| Meerkoet ↔ Waterhoen (volwassen; jonge vogels) | Meerkoetkant in lijn met VB en BZH |
+| Dodaars | geen vergelijkingsblok en geen suggestie (B40-10) |
+
+`b40/vergelijkingsdiff.json`: 211 = 211 blokken, 0 wijzigingen.
+
+## 4. Schermbewijs (lokaal Chromium, 320 en 390)
+
+232 PNG's in `b40/schermbewijs-b40.zip`, met manifest en `zipcontrole.json`. Preview en toestel NOT TESTED.
+
+- 48 soortkaartschermen en 20 vergelijkingstrajecten per stand: 0 paginafouten, geen overflow, vergelijkingstekst vóór = ná.
+- `b40/zichtbaarheid.json`: niet direct zichtbaar zijn alleen geluidsteksten (profiel gaat voor; bij Fuut en Meerkoet achter **i** door de opnames) en de samengevoegde status van de Dodaars, die gesplitst op het scherm staat. Verborgen maten verschijnen nergens.
+
+## 5. Diff en controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b40/diff597.json`) | records en Leefwijze alleen sp073–sp078; profielen alleen sp075, sp077 en sp078; vergelijkingen, suggesties en kaart gelijk |
+| `build_knowledge.py --check` | OK, 108 profielen, 604 bronnen |
+| Node `tests/*.mjs` | 76/76 PASS, tests ongewijzigd |
+| Browser en validator | kennisbaseline_validator, kennisbaseline, species_detail, shared_species_detail, species_data, species_approved_designs, guide_photo_features, F3-R23, lookalike_r20, aviandra_month_map, soortaudit: **11/11 PASS**. Na de labelcorrectie bij de Dodaars zijn kennisbaseline, species_detail, shared_species_detail, aviandra_month_map en species_data opnieuw gedraaid: 5/5 PASS |
+| Falen ook op de basis | lookalike_r21, r22 en r46, observation_grid, observation_collection, feature_reconciliation (F06, F07): zelfde regel of zelfde onderdeel als op de basis (B40-15) |
+| CI op de eind-SHA | zie PR-rij B40 |
+
+## 6. Open punten B40
+
+| Code | Soort | Punt |
+|---|---|---|
+| **B40-1** | Fuut, Dodaars | **Besluit gevraagd.** VB en BZH geven per soort een identiek bereik; de herkomst is onbekend. Als twee bronnen: Fuut ca. 45–50 en Dodaars ca. 25–29 cm (nu in de app). Als één herkomst: Fuut 46–51 en Dodaars 23–29 cm. ANWB-vraag naar de lengte |
+| **B40-2** | Boompieper | Trend: VB noemt achteruitgang in Nederland, Sovon een toename sinds 1990. Alleen in het dossier, want er is geen profiel |
+| **B40-3** | Waterpieper | Trend: VB noemt een duidelijke afname sinds midden jaren negentig, Sovon een toename sinds 1980. Aantallen alleen bij VB |
+| B40-4 | sp073, sp075–sp077 | Broedgegevens, app volgt Sovon. sp073: VB eieren 4–6, broeden vanaf half mei, nestjongen 12–14 d. sp075: VB start februari/maart, broedduur 19–21 d. sp076: VB eieren 4–6. sp077: VB maart–oktober |
+| B40-5 | Waterpieper | Bestaande juveniele tekst ("Gestreepter") heeft geen gelezen bron. ANWB-vraag |
+| B40-6 | Boompieper | Juveniel alleen bij BZH. ANWB-vraag |
+| B40-7 | Dodaars | Juveniel en het ontbreken van de snavelvlek in de winter alleen bij BZH. ANWB-vraag |
+| B40-8 | alle zes | Spanwijdte en gewicht: geen bereik van twee uitgevers. ANWB-vraag |
+| B40-9 | Dodaars | Hoe vaak staat op "Algemeen"; VB noemt de soort een vrij schaarse broedvogel (2.100–3.000 paren). Niet gewijzigd: loopt via de statusroute en vraagt een apart besluit |
+| B40-10 | sp073, sp074, sp076 | Geen gidsfoto, dus geen profiel. Vergelijking Waterpieper ↔ Oeverpieper en Dodaars ↔ Geoorde Fuut ontbreekt. Aparte foto- en vergelijkingsronde |
+| B40-11 | IJsvogel | Einde eileg: Sovon schrijft "diep in de zomer". De maandbalk loopt tot en met augustus; dat is een interpretatie |
+| B40-12 | IJsvogel | Lengtebereiken van VB en BZH raken elkaar alleen bij 17 cm. ANWB-vraag naar de lengte |
+| B40-13 | Fuut, Dodaars | VB noemt in de lopende tekst andere aantallen (13.000–16.000 en 1.800–2.500 paren) dan in de tabel. App en dossier volgen Sovon |
+| B40-14 | alle zes | GBIF en audio NOT TESTED |
+| B40-15 | tests | lookalike_r21, r22 en r46, observation_grid, observation_collection en feature_reconciliation (F06, F07) falen lokaal, op de basis precies zo. Aparte opdracht nodig |
+| Overgeërfd | — | B39-1 t/m B39-8, B39-10 t/m B39-15, B39-18, B38-3, B38-5 t/m B38-9, B37-15, B36-1, B36-4, B36-10, B36-11, IP-4, TH-1, B35-10, B34-21, B01-8 |
+
+## 7. Vragen aan Kevin: ANWB-gids
+
+1. **Boompieper**: hoe ziet een jonge vogel eruit? (B40-6)
+2. **Waterpieper**: hoe ziet een jonge vogel eruit, en welke pootkleur staat erbij? (B40-5)
+3. **IJsvogel**: welke lengte staat erbij? (B40-12)
+4. **Dodaars**: verdwijnt de lichte snavelvlek in de winter, hoe ziet een jonge vogel eruit en welke lengte staat erbij? (B40-7, B40-1)
+5. **Fuut**: welke lengte staat erbij? (B40-1)
+6. **Meerkoet en de andere vijf**: spanwijdte en gewicht, als die er staan (B40-8)

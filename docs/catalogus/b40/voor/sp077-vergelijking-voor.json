@@ -1,0 +1,210 @@
+{
+ "sp077>sp195-320": {
+  "route": "soortkaart Fuut: knop \"Vergelijk met Roodhalsfuut Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp195",
+  "eerste_suggestie": "Vergelijk met Roodhalsfuut Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "FuutPodiceps cristatus",
+   "RoodhalsfuutPodiceps grisegena"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fuut Podiceps cristatus Geen foto voor portret Roodhalsfuut Podiceps grisegena Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp195>sp077-320": {
+  "route": "soortkaart Roodhalsfuut: knop \"Foto ontbreekt Vergelijk met Fuut Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp077",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fuut Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodhalsfuutPodiceps grisegena",
+   "FuutPodiceps cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Roodhalsfuut Podiceps grisegena i Fuut Podiceps cristatus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp077>sp195-390": {
+  "route": "soortkaart Fuut: knop \"Vergelijk met Roodhalsfuut Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp195",
+  "eerste_suggestie": "Vergelijk met Roodhalsfuut Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "FuutPodiceps cristatus",
+   "RoodhalsfuutPodiceps grisegena"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fuut Podiceps cristatus Geen foto voor portret Roodhalsfuut Podiceps grisegena Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fuut Roodhalsfuut Hals Slank en langer ogend Dikker en gedrongener Snavel Smal en spits Forser, donker met gele basis Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp195>sp077-390": {
+  "route": "soortkaart Roodhalsfuut: knop \"Foto ontbreekt Vergelijk met Fuut Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp077",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fuut Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodhalsfuutPodiceps grisegena",
+   "FuutPodiceps cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Winterkleed Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Vergelijk meerdere winterkenmerken bij goed licht. Het ontbrekende winterfotopaar blijft verborgen; herkenningstekst staat bij beide soorten. Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Roodhalsfuut Podiceps grisegena i Fuut Podiceps cristatus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodhalsfuut Fuut Hals Dikker en gedrongener Slank en langer ogend Snavel Forser, donker met gele basis Smal en spits Bij wintervogels helpen de snavelvorm en halsdikte bij het onderscheid. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

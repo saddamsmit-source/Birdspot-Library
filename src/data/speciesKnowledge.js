@@ -844,10 +844,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Fuut",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/fuut",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "kleed, geslachtsgelijkenis, maten, roep, broeden en voorkomen",
-   "checked": "2026-11-19",
+   "confirms": "kleed, geslachten gelijk, lengte 46–51 cm, spanwijdte 85–90 cm, roep, voedsel, broeden, aantallen, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1483,10 +1483,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Meerkoet",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/meerkoet",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "kleed, geluid, afmetingen, leefgebied en voedsel",
-   "checked": "2026-11-20",
+   "confirms": "kleed, vleugelachterrand, lengte 36–42 cm, spanwijdte 70–80 cm, roep, voedsel, broeden, aantallen, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1505,10 +1505,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Blasco-Zumeta & Heinze — Eurasian Coot",
    "url": "https://www.blascozumeta.com/specie_files/04290_ENG_Fulica_atra_aranzadi.pdf",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Europa",
-   "confirms": "juveniel en volwassen kleed, voorhoofdsschild en geslacht",
-   "checked": "2026-11-20",
+   "confirms": "lengte 38–45 cm, juveniel en volwassen kleed, voorhoofdsschild en geslacht",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1516,10 +1516,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Sovon — Meerkoet",
    "url": "https://stats.sovon.nl/stats/soort/4290",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, opgeslagen kopie van 10-10-2026, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "broedvogel en wintergast, verspreiding bij zoet water",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broed- en watervogeltrend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2396,10 +2396,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — IJsvogel",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-19",
+   "confirms": "kleed, geslacht, roep, lengte 17–19,5 cm, spanwijdte 24–26 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2440,10 +2440,10 @@ const DATA = {
    "register": "nieuw",
    "label": "Sovon — IJsvogel",
    "url": "https://stats.sovon.nl/stats/soort/8310/",
-   "edition": "Online bron",
+   "edition": "online bron, opgeslagen kopie van 14-10-2026, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "Nederlandse verspreiding en broedvogelmonitoring",
-   "checked": "2026-11-19",
+   "confirms": "aantallen, broed- en wintertrend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2473,10 +2473,10 @@ const DATA = {
    "register": "BIO05",
    "label": "Blasco-Zumeta & Heinze — Common Kingfisher",
    "url": "https://www.blascozumeta.com/specie_files/08310_Aldedo_atthis_E.pdf",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Iberisch referentiemateriaal",
-   "confirms": "Lengte, veldkenmerken, leeftijd en geslacht",
-   "checked": "2026-11-19",
+   "confirms": "lengte 15–17 cm, snavelkleur per geslacht, leeftijd",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -4882,10 +4882,10 @@ const DATA = {
    "register": "F3-R21",
    "label": "Sovon — Fuut",
    "url": "https://stats.sovon.nl/stats/soort/90",
-   "edition": "Online geraadpleegd 19-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
    "scope": "Nederland",
-   "confirms": "Broedvogel- en watervogeltrend, verspreiding en aantallen met afzonderlijke meetperioden",
-   "checked": "2026-11-19",
+   "confirms": "aantallen, broed- en watervogeltrend, verspreiding, broedbiologie, seizoensverplaatsing",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6637,6 +6637,17 @@ const DATA = {
    "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Naturalis Biodiversity Center"
+  },
+  "BZH_FUUT": {
+   "register": "nieuwe soortreferentie",
+   "label": "Blasco-Zumeta & Heinze — Fuut",
+   "url": "https://www.blascozumeta.com/specie_files/00090_ENG_Podiceps_cristatus_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B40)",
+   "scope": "Europa",
+   "confirms": "lengte 46–51 cm, geslachten gelijk, juveniel, broed- en winterkleed",
+   "checked": "2026-12-26",
+   "certainty": "hoog",
+   "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   }
  },
  "profiles": {
@@ -15124,11 +15135,31 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 46–51 cm lengte en 85–90 cm spanwijdte.",
+     "text": "Vogelbescherming noemt 85–90 cm spanwijdte.",
      "sources": [
       "VB_FUUT"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 45–50 cm",
+      "values": [
+       {
+        "source": "VB_FUUT",
+        "min": 46,
+        "max": 51
+       },
+       {
+        "source": "BZH_FUUT",
+        "min": 46,
+        "max": 51
+       }
+      ],
+      "note": "Twee uitgevers met hetzelfde bereik; vanaf 30 cm afgerond in stappen van 5 cm (kwaliteitsnorm §1.1)."
+     }
+    ]
    },
    "habitat": [
     {
@@ -15149,7 +15180,15 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam sinds 1990 af. Voor de laatste twaalf jaar meldt Sovon geen significante verandering, zowel bij broedvogels als bij getelde watervogels.",
+     "text": "11.000–16.000 broedparen (2018–2020); in de winter 22.300–30.000 vogels en in september 28.800–37.000 doortrekkers (2016/17–2020/21).",
+     "sources": [
+      "SOV_FUUT",
+      "VB_FUUT"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een afname van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Getelde watervogels: geen significante verandering sinds 1980 en in de laatste twaalf jaar.",
      "sources": [
       "SOV_FUUT"
      ],
@@ -15165,16 +15204,38 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Jonge futen worden soms op de rug van een ouder gedragen.",
+     "text": "De eileg loopt van begin april tot eind juli, vooral in mei en begin juni; meestal 3–4 eieren. Jongen rijden vaak op de rug van een ouder.",
      "sources": [
+      "SOV_FUUT",
       "VB_FUUT"
      ],
      "kind": "broeden"
+    },
+    {
+     "text": "Na de broedtijd verzamelen veel Futen zich op grote open wateren om te ruien. Bij strenge vorst wijken ze uit naar zout water.",
+     "sources": [
+      "SOV_FUUT",
+      "VB_FUUT"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "field": "lengte",
+     "app": "Toont ca. 45–50 cm",
+     "source": "Vogelbescherming en Blasco-Zumeta & Heinze noemen allebei 46–51 cm. De gids rondt maten vanaf 30 cm af op 5 cm; een gedeelde herkomst van de bereiken is niet uitgesloten.",
+     "sources": [
+      "VB_FUUT",
+      "BZH_FUUT"
+     ]
+    }
+   ],
    "open": [
-    "Een geverifieerde vluchtfoto ontbreekt. De volwassen hoofdfoto heeft een neutraal geslachtslabel."
+    "Een geverifieerde vluchtfoto ontbreekt. De volwassen hoofdfoto heeft een neutraal geslachtslabel.",
+    "Broedperiode: Vogelbescherming maart–oktober, Sovon eileg begin april–eind juli; de app volgt Sovon.",
+    "Broedparen: Vogelbescherming noemt in de lopende tekst 13.000–16.000 en in de tabel 11.000–16.000; de app volgt Sovon.",
+    "Gewicht: geen bereik; niet zichtbaar."
    ],
    "caution": {
     "text": "Vergelijk wintervogels met Roodhalsfuut op halsdikte en snavelvorm samen. Een foto in prachtkleed is geen voorbeeld van het winterkleed.",
@@ -17703,6 +17764,14 @@ const DATA = {
       "BZH_MEERKOET"
      ],
      "topic": "geslacht"
+    },
+    {
+     "text": "In vlucht is een smalle witte achterrand aan de vleugel te zien.",
+     "sources": [
+      "VB_MEERKOET",
+      "BZH_MEERKOET"
+     ],
+     "topic": "vlucht"
     }
    ],
    "voice": [
@@ -17762,11 +17831,19 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam in de laatste twaalf jaar toe; vanaf 1990 is geen significante verandering vastgesteld. Bij getelde watervogels is over de laatste twaalf jaar geen significante verandering vastgesteld.",
-     "kind": "trend",
+     "text": "120.000–150.000 broedparen (2018–2020); in de winter 420.000–450.000 vogels (2016/17–2020/21).",
+     "sources": [
+      "SOV_MEERKOET",
+      "VB_MEERKOET"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een toename van minder dan 5% per jaar. Getelde watervogels: geen significante verandering sinds 1980 en in de laatste twaalf jaar.",
      "sources": [
       "SOV_MEERKOET"
-     ]
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -17776,6 +17853,22 @@ const DATA = {
       "VB_MEERKOET"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "De eileg loopt van half maart tot in juli, vooral eind april en in mei; meestal 5–10 eieren.",
+     "sources": [
+      "SOV_MEERKOET",
+      "VB_MEERKOET"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Veel Nederlandse vogels blijven. In de winter komen er vogels uit noordoostelijke streken bij; bij strenge vorst zoeken ze ijsvrij water op.",
+     "sources": [
+      "SOV_MEERKOET",
+      "VB_MEERKOET"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [
@@ -17790,7 +17883,9 @@ const DATA = {
      "resolution": "Beide bronbereiken en de oorspronkelijke appwaarde behouden; de circa-band is geen biologisch minimum en maximum."
     }
    ],
-   "open": []
+   "open": [
+    "Spanwijdte 70–80 cm: alleen Vogelbescherming; blijft zichtbaar volgens kwaliteitsnorm §1.1. Gewicht: geen bereik; niet zichtbaar."
+   ]
   },
   "sp079": {
    "summary": {
@@ -21549,13 +21644,13 @@ const DATA = {
         "max": 17
        }
       ],
-      "note": "Afgeronde onder- en bovengrens op basis van de twee bronwaarden. Een bron met één maat telt als gelijke onder- en bovengrens."
+      "note": "Twee uitgevers met een bereik; gemiddeld 16–18,25 cm."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Visrijk water met geschikte zitposten. Voor broeden zijn afgravingen of steile oevers met geschikt substraat belangrijk.",
+     "text": "Helder, visrijk water met zitposten, van beken en rivieren tot stilstaand water. Voor het nest zijn steile oevers, wortelkluiten of kunstmatige broedwanden nodig.",
      "sources": [
       "VB_IJSVOGEL",
       "SOV_IJSVOGEL"
@@ -21573,9 +21668,18 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie groeide sinds 1990; over de laatste twaalf jaar is geen significante verandering vastgesteld. Dit zegt niets over de afzonderlijke wintertrend.",
+     "text": "950–1.100 broedparen (2024); in de winter 1.500–4.000 vogels (2012/13–2014/15); 500–2.000 doortrekkers (2007/08–2011/12).",
      "sources": [
-      "SOV_IJSVOGEL"
+      "SOV_IJSVOGEL",
+      "VB_IJSVOGEL"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Wintervogels nemen sinds 1980 toe, ook in de laatste twaalf jaar. Strenge winters geven sterke schommelingen.",
+     "sources": [
+      "SOV_IJSVOGEL",
+      "VB_IJSVOGEL"
      ],
      "kind": "trend"
     }
@@ -21589,10 +21693,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Graafnest met een tunnel naar een nestkamer, bijvoorbeeld in een steile oeverwand.",
+     "text": "Graaft een nestgang van minstens een halve meter in een steile oever, wortelkluit of broedwand. De eileg loopt van eind maart tot diep in de zomer; meestal twee broedsels van 6–7 eieren.",
      "sources": [
-      "VB_IJSVOGEL",
-      "SOV_IJSVOGEL"
+      "SOV_IJSVOGEL",
+      "VB_IJSVOGEL"
      ],
      "kind": "broeden"
     },
@@ -21606,14 +21710,20 @@ const DATA = {
    ],
    "discrepancies": [
     {
-     "source": "Vogelbescherming noemt 17–19,5 cm, Blasco-Zumeta & Heinze 15–17 cm. De gids toont een afgeronde schatting uit beide waarden.",
+     "field": "lengte",
+     "app": "Toont ca. 16–18 cm",
+     "source": "Vogelbescherming noemt 17–19,5 cm, Blasco-Zumeta & Heinze 15–17 cm. De gids toont de afgeronde gemiddelde grenzen.",
      "sources": [
       "VB_IJSVOGEL",
       "BZH_IJSVOGEL"
      ]
     }
    ],
-   "open": []
+   "open": [
+    "Broedduur: Vogelbescherming 19–21 dagen, Sovon 18–21; de app volgt Sovon. Sovon noemt geen aantal eieren.",
+    "Einde broedperiode: Sovon schrijft \"diep in de zomer\"; de maandbalk loopt daarom tot en met augustus.",
+    "Spanwijdte 24–26 cm: alleen Vogelbescherming; niet zichtbaar. Gewicht: geen bereik."
+   ]
   },
   "sp106": {
    "summary": {

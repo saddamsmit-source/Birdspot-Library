@@ -1,0 +1,177 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 16–17 cm",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 16–17 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode [verborgen]"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Waterpieper Anthus spinoletta · Water Pipit Wintergast PIEPERS Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijsbruine pieper met een duidelijke lichte wenkbrauw, een lichte onderzijde en donkere poten. In de winter vooral bij zoet water. Herkenningskenmerken Lengte ca. 16–17 cm Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsbruin van boven, met een duidelijke witte wenkbrauw, opvallende vleugelstrepen, witte buitenste staartpennen en donkergrijze poten. + Eigen foto · Volwassen",
+   "juv": "Juveniel Gestreepter + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Grijze kop en een roze getinte borst, minder gestreept dan in de winter + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw + Eigen foto · Winterkleed",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Kort, iets hees \"psist\", lastig van Oeverpieper te onderscheiden."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsbruin van boven, met een duidelijke witte wenkbrauw, opvallende vleugelstrepen, witte buitenste staartpennen en donkergrijze poten. + Eigen foto · Volwassen Juveniel Gestreepter + Eigen foto · Juveniel Broedkleed voorjaar en zomer Grijze kop en een roze getinte borst, minder gestreept dan in de winter + Eigen foto · Broedkleed Winterkleed najaar en winter Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw + Eigen foto · Winterkleed Eigen gidsfoto’s Zang en roep ZANG EN ROEP Kort, iets hees \"psist\", lastig van Oeverpieper te onderscheiden. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "",
+   "broeden_tegels": ""
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Schaars Broeden Broedt niet in NL Voedsel Vooral insecten, spinnen, wormen en kleine slakken Gedrag Zoekt lopend voedsel op slikrandjes en in dichte, natte begroeiing Trek Komt uit de bergen van Midden-Europa. De eerste vogels verschijnen meestal half oktober; de voorjaarstrek valt in maart en begin april.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rivieren Moeras Polder Wintergast bij zoet water: uiterwaarden, oevers van plassen en rivieren, moeras, veenweidegebied en natte duinvalleien. Bij vorst op plekken met open water"
+  },
+  "panel_text": "Waterpieper Anthus spinoletta Wintergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rivieren Moeras Polder Wintergast bij zoet water: uiterwaarden, oevers van plassen en rivieren, moeras, veenweidegebied en natte duinvalleien. Bij vorst op plekken met open water Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 16–17 cm",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 16–17 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode [verborgen]"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Waterpieper Anthus spinoletta · Water Pipit Wintergast PIEPERS Foto ontbreekt Vergelijk met Graspieper Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijsbruine pieper met een duidelijke lichte wenkbrauw, een lichte onderzijde en donkere poten. In de winter vooral bij zoet water. Herkenningskenmerken Lengte ca. 16–17 cm Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Broedkleed voorjaar en zomer Winterkleed najaar en winter Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsbruin van boven, met een duidelijke witte wenkbrauw, opvallende vleugelstrepen, witte buitenste staartpennen en donkergrijze poten. + Eigen foto · Volwassen",
+   "juv": "Juveniel Gestreepter + Eigen foto · Juveniel",
+   "breeding": "Broedkleed voorjaar en zomer Grijze kop en een roze getinte borst, minder gestreept dan in de winter + Eigen foto · Broedkleed",
+   "winter": "Winterkleed najaar en winter Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw + Eigen foto · Winterkleed",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Kort, iets hees \"psist\", lastig van Oeverpieper te onderscheiden."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsbruin van boven, met een duidelijke witte wenkbrauw, opvallende vleugelstrepen, witte buitenste staartpennen en donkergrijze poten. + Eigen foto · Volwassen Juveniel Gestreepter + Eigen foto · Juveniel Broedkleed voorjaar en zomer Grijze kop en een roze getinte borst, minder gestreept dan in de winter + Eigen foto · Broedkleed Winterkleed najaar en winter Grijsbruin van boven, met een lichte, gestreepte onderzijde en een opvallende lichte wenkbrauw + Eigen foto · Winterkleed Eigen gidsfoto’s Zang en roep ZANG EN ROEP Kort, iets hees \"psist\", lastig van Oeverpieper te onderscheiden. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "",
+   "broeden_tegels": ""
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Schaars Broeden Broedt niet in NL Voedsel Vooral insecten, spinnen, wormen en kleine slakken Gedrag Zoekt lopend voedsel op slikrandjes en in dichte, natte begroeiing Trek Komt uit de bergen van Midden-Europa. De eerste vogels verschijnen meestal half oktober; de voorjaarstrek valt in maart en begin april.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Waterpieper\" → lijstrij sp074 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rivieren Moeras Polder Wintergast bij zoet water: uiterwaarden, oevers van plassen en rivieren, moeras, veenweidegebied en natte duinvalleien. Bij vorst op plekken met open water"
+  },
+  "panel_text": "Waterpieper Anthus spinoletta Wintergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rivieren Moeras Polder Wintergast bij zoet water: uiterwaarden, oevers van plassen en rivieren, moeras, veenweidegebied en natte duinvalleien. Bij vorst op plekken met open water Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}
