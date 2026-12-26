@@ -6612,6 +6612,28 @@
       "checked": "2026-12-25",
       "certainty": "hoog",
       "publisher": "Naturschutzbund Deutschland"
+    },
+    "ANWB_GELE_KWIK": {
+      "register": "ANWB",
+      "label": "ANWB Vogelgids — Gele Kwikstaart",
+      "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+      "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; p. 280–281. Het adres verwijst naar het bronverslag, niet naar de gids",
+      "scope": "Europa",
+      "confirms": "lengte 15–16 cm; vrouwtje vooral op de borst valer (p. 280); onvolwassen vogel in het najaar licht beigewit van onderen met weinig of geen geel (p. 280); plaat van een juveniel met donkere tekening aan keel en bovenborst (p. 281); aangeleverd door Kevin",
+      "checked": "2026-12-26",
+      "certainty": "middel",
+      "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+    },
+    "NAT_GELE_KWIK": {
+      "register": "nieuwe soortreferentie",
+      "label": "Naturalis, Vogels van Europa — Gele Kwikstaart",
+      "url": "https://vogels-europa.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?epi=6&id=6038",
+      "edition": "online geraadpleegd 26-12-2026 (B39-R1)",
+      "scope": "Europa",
+      "confirms": "vrouwtje: groenige kop, smallere witte wenkbrauwstreep, blekere keel en borst; algemene beschrijving, niet per ondersoort; lengte 16,5 cm als losse maat",
+      "checked": "2026-12-26",
+      "certainty": "hoog",
+      "publisher": "Naturalis Biodiversity Center"
     }
   },
   "sp021": {
@@ -21201,9 +21223,10 @@
         "reliability": "ondersteunend"
       },
       {
-        "text": "Een juveniel heeft vaak weinig geel, met lichte vleugelstrepen en donkere tekening op de bovenborst.",
+        "text": "Een juveniel kan lichte vleugelstrepen en een donkere tekening aan keel en bovenborst tonen.",
         "sources": [
-          "BZH_GELE_KWIKSTAART"
+          "BZH_GELE_KWIKSTAART",
+          "ANWB_GELE_KWIK"
         ],
         "reliability": "ondersteunend"
       }
@@ -21251,17 +21274,27 @@
     ],
     "detail": [
       {
-        "text": "Een volwassen vrouwtje is doffer dan een mannetje in broedkleed, met een grijsbruine kruin en een vuilwitte wenkbrauw. Kleur en koptekening variëren per vorm; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
+        "text": "Een vrouwtje heeft een groenige kop, een smallere witte wenkbrauwstreep en doorgaans een blekere keel en borst dan het mannetje. Kleur en koptekening variëren per vorm; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
         "sources": [
-          "BZH_GELE_KWIKSTAART",
+          "NAT_GELE_KWIK",
+          "ANWB_GELE_KWIK",
           "VB_ENGELSE_KWIK",
           "VB_NOORDSE_KWIK"
         ],
         "topic": "geslacht"
       },
       {
-        "text": "Vers juveniel kleed kan lichte vleugelstrepen en een smalle donkere band hoog op de borst tonen. Eerstejaars vogels kunnen in het najaar vrijwel zonder geel zijn.",
+        "text": "Een juveniel kan lichte vleugelstrepen en een donkere tekening aan keel en bovenborst tonen.",
         "sources": [
+          "BZH_GELE_KWIKSTAART",
+          "ANWB_GELE_KWIK"
+        ],
+        "topic": "leeftijd"
+      },
+      {
+        "text": "Onvolwassen in het najaar: de onderzijde kan licht beigewit zijn, met weinig of geen geel.",
+        "sources": [
+          "ANWB_GELE_KWIK",
           "BZH_GELE_KWIKSTAART"
         ],
         "topic": "leeftijd"
@@ -21301,7 +21334,21 @@
               "max": 17
             }
           ],
-          "note": "Twee uitgevers met een bereik; gemiddeld 15,5–16,5 cm."
+          "note": "Twee uitgevers met een bereik; gemiddeld 15,5–16,5 cm.",
+          "excluded": [
+            {
+              "source": "ANWB_GELE_KWIK",
+              "min": 15,
+              "max": 16,
+              "reason": "Extra bron, nog niet meegerekend: het bereik is gelijk aan dat van Vogelbescherming (mogelijk gedeelde herkomst) en meerekenen geeft ca. 15–16 cm. Wacht op eigenaarbesluit B39-16."
+            },
+            {
+              "source": "NAT_GELE_KWIK",
+              "min": 16.5,
+              "max": 16.5,
+              "reason": "Losse maat zonder bereik; broncontext (kwaliteitsnorm §1.1)."
+            }
+          ]
         }
       ]
     },
@@ -21379,8 +21426,9 @@
     ],
     "open": [
       "Eieren: Vogelbescherming 4–6, Sovon meestal 5–6; de app volgt Sovon.",
-      "Geslacht en leeftijd steunen op Blasco-Zumeta & Heinze, dat de Iberische ondersoort beschrijft.",
-      "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar."
+      "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar.",
+      "Lengte: de huidige band combineert Vogelbescherming met een Iberische bron. Met ANWB erbij, of zonder de Iberische bron, wordt het ca. 15–16 cm; besluit B39-16.",
+      "De lichte vleugelstrepen bij een juveniel staan alleen in een Iberische bron. Naturalis beschrijft het vrouwtje algemeen, niet per ondersoort."
     ]
   },
   "sp075": {

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B39** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B39-R1** · kandidaat; §9 gaat voor op §1, §3, §7 en §8 waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `ce31de3f86fd64597286c8b76f3e92e56026c4d2` (B38-R1, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -155,3 +155,64 @@ Voedsel, gedrag, trek en geluid zijn aangevuld uit VB en Sovon. Weggehaald: zing
 7. **Alle zes**: spanwijdte en gewicht, als die er staan (B39-7)
 
 De vragen staan ook in `ANWB_GIDSVRAGEN_2026-12-25.md`.
+
+## 9. B39-R1 · Gele Kwikstaart en Boomleeuwerik (26-12-2026)
+
+Basis en herstelpunt: `592d62614865a112e7641bc3f6aec1c2cc4e5948` (B38-akkoord). ANWB-gegevens aangeleverd door Kevin; Claude heeft de pagina's niet zelf gezien. **Editie en ISBN blijven open.** BZH Boomleeuwerik (09740) en Naturalis Gele Kwikstaart zijn op 26-12-2026 gelezen met WebFetch. De notitie in §1 dat BZH geen Boomleeuwerik-pagina had, gold alleen voor het toen geprobeerde adres.
+
+### 9.1 Wijzigingen
+
+| Soort | Veld | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| sp071 | `juv` | Geschubd | In het jeugdkleed vallen de lichte randen aan de vleugeldekveren op. | BZH p. 1 |
+| sp069 | `adult_f`, profiel geslacht | grijsbruine kruin, vuilwitte wenkbrauw (Iberische bron) | groenige kop, smallere witte wenkbrauwstreep, doorgaans blekere keel en borst dan het mannetje | Naturalis; ANWB p. 280 voor de valere borst |
+| sp069 | `juv`, kernkenmerk, profiel leeftijd | smalle donkere band of vlekken; "vaak weinig geel" | donkere tekening aan keel en bovenborst **kan** te zien zijn; smalle band vervallen | ANWB p. 281 (plaat) |
+| sp069 | profiel leeftijd | eerstejaars vogels in het najaar | apart punt "Onvolwassen in het najaar": licht beigewit, weinig of geen geel | ANWB p. 280 |
+
+- **Boomleeuwerik, leeftijd.** Volgens BZH is de leeftijd na de rui niet meer aan het verenkleed te bepalen. De lichte dekveerranden gelden dus alleen voor het jeugdkleed.
+- **Boomleeuwerik, plaat.** ANWB p. 261 bevat geen expliciet als juveniel aangeduide vogel en dient alleen voor algemene herkenning.
+- **Gele Kwikstaart, reikwijdte.** Naturalis beschrijft het vrouwtje algemeen en niet per ondersoort. De tekst past dus bij de Nederlandse vorm, maar is er geen specifieke beschrijving van. De lichte vleugelstrepen bij juvenielen staan alleen in de Iberische bron en blijven als open rest onder B39-6.
+
+### 9.2 Lengte volgens norm v1.12 §1.1
+
+**sp071 Boomleeuwerik: ongewijzigd, ca. 14–15 cm**
+
+| Lezing | Bereiken | Gemiddelde | Uitkomst |
+|---|---|---|---|
+| **Vier losse bronnen (gebruikt)** | VB, NABU en ANWB elk 13,5–15; BZH 14–16 | 13,63–15,25 | **ca. 14–15 cm** |
+| Drie gelijke bereiken als één herkomst | 13,5–15; BZH 14–16 | 13,75–15,5 | ca. 14–16 cm |
+
+**sp069 Gele Kwikstaart: tegel niet gewijzigd, besluit gevraagd (B39-16)**
+
+| Lezing | Bereiken | Gemiddelde | Uitkomst |
+|---|---|---|---|
+| Huidig | VB 15–16; BZH 16–17 | 15,5–16,5 | ca. 16–17 cm |
+| ANWB telt los mee | VB 15–16; ANWB 15–16; BZH 16–17 | 15,33–16,33 | **ca. 15–16 cm** |
+| VB en ANWB als één herkomst | 15–16; BZH 16–17 | 15,5–16,5 | ca. 16–17 cm |
+| Zonder BZH, wegens andere ondersoort (§1.1 punt 7) | VB 15–16; ANWB 15–16 | 15–16 | **ca. 15–16 cm** |
+
+**Advies: ca. 15–16 cm.** §1.1 punt 7 zegt dat maten van verschillende ondersoorten niet gecombineerd worden, en BZH beschrijft *iberiae*. De twee bronnen die niet aan die ondersoort gebonden zijn, geven 15–16 cm. Zijn VB en ANWB toch één herkomst, dan blijft één uitgever over; dan laat §1.1 de bestaande waarde staan. Naturalis geeft 16,5 cm als losse maat; dat is context. ANWB staat tot het besluit met reden onder `excluded`.
+
+### 9.3 Punten na R1
+
+| Code | Stand |
+|---|---|
+| **B39-16** | **besluit gevraagd:** lengte Gele Kwikstaart naar ca. 15–16 cm, of ca. 16–17 cm houden |
+| B39-13 | open: gedeelde herkomst van VB, NABU en ANWB. Bij één herkomst wordt de Boomleeuwerik ca. 14–16 cm |
+| B39-9 | opgelost: jeugdkleed heeft een gelezen bron |
+| B39-6 | gidsvraag beantwoord. Rest: lichte vleugelstrepen bij juvenielen alleen uit Iberische bron |
+| B39-17 | open: de vergelijking "Witte en Gele Kwikstaart · jonge vogels" noemt "vaak weinig geel" zonder juveniel en eerste winter te scheiden. Niet gewijzigd, valt buiten deze opdracht |
+| B39-1 | open: richting van imitatie bij de boomkruipers. De veldtip om uiterlijk, zang en roep samen te beoordelen blijft staan |
+
+### 9.4 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b39/r1/diff597.json`) | alleen sp069 en sp071 (records) en sp069 (profiel); Leefwijze, vergelijkingen, suggesties en kaart gelijk |
+| Vergelijkingen | 211 = 211 blokken, 0 cellen gewijzigd; paneelteksten vóór = ná |
+| 320 en 390 px, vóór en ná | 16 schermen en 20 trajecten per stand: 0 paginafouten, geen overflow |
+| Kleedteksten | nieuwe teksten op beide breedtes zichtbaar; "Geschubd" en "smalle donkere band" nergens meer |
+| Schermbewijs | 104 PNG's in `b39/r1/schermbewijs-b39-r1.zip`, uitpakcontrole akkoord |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator: kennisbaseline_validator, kennisbaseline, species_detail, shared_species_detail, lookalike_r20, lookalike_r47, species_data, species_approved_designs, guide_photo_features, soortaudit | 10/10 PASS |
+| CI | zie PR-rij B39-R1 |

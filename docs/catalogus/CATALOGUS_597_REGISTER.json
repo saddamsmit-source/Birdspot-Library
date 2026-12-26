@@ -898,7 +898,18 @@
    "release": "HOLD",
    "basis": "ce31de3f86fd64597286c8b76f3e92e56026c4d2",
    "bewijs": "docs/catalogus/b39/",
-   "ci": "zie PR-rij B39"
+   "ci": "64/64 op 51b3e65347bf381868e5013334243cae73eb05a8"
+  },
+  {
+   "id": "B39-R1",
+   "bereik": "sp069 en sp071",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md#9",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39-R1)",
+   "release": "HOLD",
+   "basis": "592d62614865a112e7641bc3f6aec1c2cc4e5948",
+   "bewijs": "docs/catalogus/b39/r1/",
+   "ci": "zie PR-rij B39-R1"
   }
  ],
  "soorten": {
@@ -2790,14 +2801,15 @@
     "B39-5",
     "B39-7",
     "B39-14",
-    "B01-8"
+    "B01-8",
+    "B39-17"
    ],
    "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
   },
   "sp069": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
-    "maten": "lengte ca. 16–17 cm (VB, BZH), ongewijzigd; norm v1.12; overige maten VERBORGEN (B39-7)",
+    "maten": "lengte ca. 16–17 cm ongewijzigd; BESLUIT B39-16 (advies ca. 15–16 cm); norm v1.12; overige maten VERBORGEN (B39-7)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
     "kennisprofiel": "AANGEVULD",
     "status": "42.000–74.000 paren (2018–2020); Rode Lijst gevoelig; statusveld ongewijzigd",
@@ -2805,7 +2817,7 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "p. 280–281 verwerkt (aangeleverd door Kevin 26-12-2026); editie en ISBN ONTBREKEN"
    },
    "open": [
     "B39-4",
@@ -2813,9 +2825,11 @@
     "B39-6",
     "B39-7",
     "B39-14",
-    "B01-8"
+    "B01-8",
+    "B39-16",
+    "B39-17"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B39-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp070": {
    "uitkomst": {
@@ -2842,7 +2856,7 @@
   "sp071": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
-    "maten": "lengte ca. 14–15 cm (VB, NABU); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "maten": "lengte ca. 14–15 cm (VB, NABU, ANWB, BZH), ongewijzigd; herkomst open (B39-13); norm v1.12; overige maten VERBORGEN (B39-7)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
     "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
     "status": "5.200–6.600 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
@@ -2850,18 +2864,17 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "p. 260–261 verwerkt (aangeleverd door Kevin 26-12-2026); editie en ISBN ONTBREKEN"
    },
    "open": [
     "B39-4",
     "B39-7",
-    "B39-9",
     "B39-11",
     "B39-13",
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B39-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp072": {
    "uitkomst": {
@@ -2917,7 +2930,8 @@
   "B36-14 (sp055: alarmroep inhoudelijk bevestigd met ANWB Vogelgids; editie en pagina ontbreken; kandidaat B36; 25-12-2026)",
   "B37-1 (sp060: lengte ca. 13–14 cm uit BZH en NABU; lengteverschil vervallen; twee testverwachtingen in test_lookalike_r17.mjs bijgewerkt; B37-R1, 25-12-2026)",
   "B37-2 (maatnorm: losse maat is broncontext en telt niet mee; kwaliteitsnorm v1.12 §1.1; B37-R1, 25-12-2026)",
-  "B38-8 voor sp063 (vrouwtje en juveniel bevestigd met ANWB Vogelgids; editie en pagina ontbreken; sp064 blijft deels open; B38-R1, 25-12-2026)"
+  "B38-8 voor sp063 (vrouwtje en juveniel bevestigd met ANWB Vogelgids; editie en pagina ontbreken; sp064 blijft deels open; B38-R1, 25-12-2026)",
+  "B39-9 (jeugdkleed Boomleeuwerik met BZH 09740 p. 1; B39-R1, 26-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
