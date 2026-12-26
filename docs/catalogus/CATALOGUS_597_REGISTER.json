@@ -942,7 +942,18 @@
    "release": "HOLD",
    "basis": "9c53cecb9d8d362f7140af4bcf800225f37f4b29",
    "bewijs": "docs/catalogus/b40/r1/",
-   "ci": "zie PR-rij B40-R1"
+   "ci": "64/64 op f9a99c553faf842a7be36132c6c7c48ac4213510"
+  },
+  {
+   "id": "B40-R2",
+   "bereik": "sp074, sp075 en sp076",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B40_SP073-SP078_2026-12-26_DRAFT.md#9",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B40-R2)",
+   "release": "HOLD",
+   "basis": "f9a99c553faf842a7be36132c6c7c48ac4213510",
+   "bewijs": "docs/catalogus/b40/r2/",
+   "ci": "zie PR-rij B40-R2"
   }
  ],
  "soorten": {
@@ -2973,15 +2984,14 @@
     "B40-8",
     "B40-10",
     "B40-14",
-    "B01-8",
-    "B40-16"
+    "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
   },
   "sp075": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §2.2",
-    "maten": "lengte ca. 16–18 cm ongewijzigd; BESLUIT B40-12 (advies ca. 16–19 cm); norm v1.12; overige maten VERBORGEN (B40-8)",
+    "maten": "lengte ca. 16–19 cm (VB, ANWB, BZH; eigenaarbesluit B40-12); meetdefinitie en herkomst open (B40-18); norm v1.12; overige maten VERBORGEN (B40-8)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "AANGEVULD",
     "status": "950–1.100 paren (2024); statusveld ongewijzigd",
@@ -2995,11 +3005,11 @@
     "B40-4",
     "B40-8",
     "B40-11",
-    "B40-12",
     "B40-14",
-    "B01-8"
+    "B01-8",
+    "B40-18"
    ],
-   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
   },
   "sp076": {
    "uitkomst": {
@@ -3012,7 +3022,7 @@
     "vergelijkingen": "geen blok (B40-10)",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "lengte en winterplaat verwerkt (aangeleverd door Kevin 26-12-2026); editie, ISBN en paginanummer ONTBREKEN"
+    "anwb": "lengte, soorttekst (juveniel) en winterplaat verwerkt (aangeleverd door Kevin 26-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B40-4",
@@ -3024,7 +3034,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
   },
   "sp077": {
    "uitkomst": {
@@ -3105,7 +3115,9 @@
   "B39-16 (lengte Gele Kwikstaart ca. 15–16 cm, eigenaarbesluit; B39-R2, 26-12-2026)",
   "B39-17 (weinig of geen geel gekoppeld aan onvolwassen vogels in het najaar; B39-R2, 26-12-2026)",
   "B40-5 (jeugdkleed Waterpieper met BZH 10141 p. 2; pootkleur met ANWB p. 274; B40-R1, 26-12-2026)",
-  "B40-1 voor sp076 (lengte Dodaars ca. 24–29 cm; sp077 Fuut blijft open; B40-R1, 26-12-2026)"
+  "B40-1 voor sp076 (lengte Dodaars ca. 24–29 cm; sp077 Fuut blijft open; B40-R1, 26-12-2026)",
+  "B40-12 (lengte IJsvogel ca. 16–19 cm, eigenaarbesluit; B40-R2, 26-12-2026)",
+  "B40-16 en B40-17 (pootkleur en broedkleed Waterpieper; B40-R2, 26-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
@@ -3387,6 +3399,11 @@
    "datum": "2026-12-26",
    "punt": "B39-akkoord",
    "besluit": "B39 inclusief R1 en R2 (sp067–sp072) geaccepteerd als cataloguscheckpoint op d3c9dc9ff2fd56ed3949a85df8de95a944e652d4; CI 64/64. B39-18 en overige bronvragen blijven open. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B40-12",
+   "besluit": "Lengte sp075 IJsvogel ca. 16–18 → ca. 16–19 cm volgens norm v1.12 §1.1; VB 17–19,5, ANWB 17–19,5 (inclusief snavel) en BZH 15–17 cm, gemiddeld 16,33–18,67 cm. Meetdefinitie bij VB en BZH en herkomst van de gelijke bereiken blijven open (B40-18). Ook akkoord: tekstcorrecties sp074 (B40-16, B40-17) en bronvastlegging sp076 (B40-7)"
   }
  ],
  "vast_testadres": {

@@ -21642,10 +21642,15 @@ const DATA = {
      {
       "field": "length",
       "unit": "cm",
-      "display": "ca. 16–18 cm",
+      "display": "ca. 16–19 cm",
       "values": [
        {
         "source": "VB_IJSVOGEL",
+        "min": 17,
+        "max": 19.5
+       },
+       {
+        "source": "ANWB_IJSVOGEL",
         "min": 17,
         "max": 19.5
        },
@@ -21655,15 +21660,7 @@ const DATA = {
         "max": 17
        }
       ],
-      "note": "Twee uitgevers met een bereik; gemiddeld 16–18,25 cm.",
-      "excluded": [
-       {
-        "source": "ANWB_IJSVOGEL",
-        "min": 17,
-        "max": 19.5,
-        "reason": "Extra bron, nog niet meegerekend: het bereik is gelijk aan dat van Vogelbescherming (mogelijk gedeelde herkomst) en meerekenen geeft ca. 16–19 cm. Wacht op eigenaarbesluit B40-12."
-       }
-      ]
+      "note": "Drie uitgevers met een bereik; gemiddeld 16,33–18,67 cm (eigenaarbesluit B40-12). ANWB meet inclusief snavel; bij de andere twee is de meetdefinitie niet vastgesteld. De herkomst van de gelijke bereiken van Vogelbescherming en ANWB is onbekend."
      }
     ]
    },
@@ -21730,10 +21727,11 @@ const DATA = {
    "discrepancies": [
     {
      "field": "lengte",
-     "app": "Toont ca. 16–18 cm",
-     "source": "Vogelbescherming noemt 17–19,5 cm, Blasco-Zumeta & Heinze 15–17 cm. De gids toont de afgeronde gemiddelde grenzen.",
+     "app": "Toont ca. 16–19 cm",
+     "source": "Vogelbescherming en ANWB noemen allebei 17–19,5 cm (ANWB inclusief snavel), Blasco-Zumeta & Heinze 15–17 cm. De gids toont de afgeronde gemiddelde grenzen.",
      "sources": [
       "VB_IJSVOGEL",
+      "ANWB_IJSVOGEL",
       "BZH_IJSVOGEL"
      ]
     }
@@ -21742,7 +21740,7 @@ const DATA = {
     "Broedduur: Vogelbescherming 19–21 dagen, Sovon 18–21; de app volgt Sovon. Sovon noemt geen aantal eieren.",
     "Einde broedperiode: Sovon schrijft \"diep in de zomer\" zonder maand. Dat de maandbalk tot en met augustus loopt, is een benadering.",
     "Spanwijdte 24–26 cm: alleen Vogelbescherming; niet zichtbaar. Gewicht: geen bereik.",
-    "Lengte: ANWB geeft 17–19,5 cm inclusief snavel, gelijk aan Vogelbescherming. Apart meegeteld wordt het ca. 16–19 cm; als één herkomst blijft het ca. 16–18 cm. Besluit B40-12."
+    "Lengte: de meetdefinitie bij Vogelbescherming en Blasco-Zumeta & Heinze is niet vastgesteld, en de herkomst van de gelijke bereiken van Vogelbescherming en ANWB is onbekend."
    ]
   },
   "sp106": {

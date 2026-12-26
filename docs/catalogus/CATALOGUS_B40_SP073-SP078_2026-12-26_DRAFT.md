@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40-R1** · kandidaat; §8 gaat voor op §1, §2, §6 en §7 waar ze verschillen |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40-R2** · kandidaat; §9 gaat voor op §8, en §8 op §1, §2, §6 en §7, waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `d38cea83f55d76a5afb2c811893ff0b9051da716` (B14-bundel, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -214,3 +214,68 @@ Basis en herstelpunt: `9c53cecb9d8d362f7140af4bcf800225f37f4b29` (B40). ANWB-geg
 | Node | 76/76 PASS, tests ongewijzigd |
 | Browser en validator | zelfde zeventien als §5: 11 PASS; dezelfde zes falen als op de basis, op dezelfde plek (B40-15) |
 | CI | zie PR-rij B40-R1 |
+
+## 9. B40-R2 · Waterpieper, Dodaars en IJsvogel (26-12-2026)
+
+Basis en herstelpunt: `f9a99c553faf842a7be36132c6c7c48ac4213510` (B40-R1). Akkoord van Kevin op 26-12-2026. ANWB-gegevens aangeleverd door Kevin; Claude heeft de pagina's niet zelf gezien. **Editie en ISBN ontbreken**, net als de paginanummers van Dodaars en IJsvogel.
+
+### 9.1 sp074 Waterpieper · B40-16 en B40-17
+
+| Veld | Oud | Nieuw | Bron |
+|---|---|---|---|
+| Broedkleed | Grijze kop en een roze getinte borst, minder gestreept dan in de winter | Grijze kop en een roze, vrijwel ongestreepte borst. | BZH 10141, p. 1 Identification en p. 2 Ageing: ongestreept; Naturalis Birds of Europe 3.1 (id=130823), Field characters: ongevlekt of bijna |
+| Snel herkennen | donkere poten | **meestal** donkere poten | ANWB p. 274 en plaat; Naturalis |
+| Volwassen | donkergrijze poten | **meestal donkere** poten | idem, zodat beide teksten hetzelfde zeggen |
+| Winterkleed | — | toegevoegd: De poten zijn soms vrij licht of lijken rozeachtig. | vrij licht: ANWB; rozeachtig: Naturalis |
+
+De juvenieltekst over de gestreepte borst is behouden. BZH noemt alleen donkere poten, zonder seizoensverschil. B40-16 en B40-17 zijn hiermee verwerkt.
+
+### 9.2 sp076 Dodaars · B40-7: herkomst per onderdeel
+
+| Onderdeel | Bewijs | In de app |
+|---|---|---|
+| Juveniel: korte donkere strepen achter en onder het oog | ANWB-**soorttekst** | ja |
+| Juveniel: geelroze snavelbasis | ANWB-**soorttekst**. BZH 00070 noemt een oranje snavel | ja, volgens ANWB |
+| Juveniel: lichtbruine wangen | BZH 00070, p. 1 Ageing | ja |
+| Winterkleed: lichte vlek bij de snavelbasis | ANWB-**winterplaat** | ja |
+| Winterkleed: geen **gele** mondhoek | BZH 00070, p. 1 Identification | nee |
+
+**Licht is niet hetzelfde als geel.** BZH meldt dat de gele mondhoek in de winter ontbreekt en bespreekt een lichte vlek niet. Dat spreekt de ANWB-plaat niet tegen. De regel "verschil open" in §8.3 en "bronverschil met BZH open" in §8.4 vervallen. Kleedteksten en ca. 24–29 cm zijn ongewijzigd; alleen de interne bronnotitie is aangepast.
+
+### 9.3 sp075 IJsvogel · B40-12: eigenaarbesluit, afgesloten
+
+Kevin besluit op 26-12-2026: **ca. 16–18 cm → ca. 16–19 cm**.
+
+| Bron | Bereik | Meetdefinitie |
+|---|---|---|
+| Vogelbescherming | 17–19,5 cm | niet vastgesteld |
+| ANWB | 17–19,5 cm | inclusief snavel |
+| BZH | 15–17 cm | niet vastgesteld |
+| **Gemiddelde (§1.1)** | **16,33–18,67 → ca. 16–19 cm** | |
+
+Ondergrens (17 + 17 + 15) / 3 = 16,33; bovengrens (19,5 + 19,5 + 17) / 3 = 18,67. Open blijven de meetdefinitie bij Vogelbescherming en BZH, en of de twee gelijke bereiken een gedeelde herkomst hebben (**B40-18**). De eilegtekst uit B40-R1 is behouden.
+
+### 9.4 Stand
+
+| Code | Stand |
+|---|---|
+| B40-12, B40-16, B40-17 | afgesloten |
+| B40-7 | juveniel en winterkleed: bron vastgelegd. **Open:** eerste winter en dons jong |
+| **B40-18** | nieuw, open: meetdefinitie en herkomst van de lengtebereiken van de IJsvogel |
+| B40-1 | open: lengte Fuut (ca. 45–50 cm in de app) |
+| B40-9 | open: label "Algemeen" bij de Dodaars |
+| B40-2 t/m B40-4, B40-6, B40-8, B40-10, B40-11, B40-13 t/m B40-15 | ongewijzigd open |
+
+### 9.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b40/r2/diff597.json`) | sp074: herkenning, drie kleedvelden en bronnen; sp075: lengte, bronnotitie en profiel; sp076: alleen bronnotitie. Leefwijze, suggesties en kaart gelijk |
+| Vergelijkingen | 211 = 211 blokken, 0 wijzigingen; paneelteksten vóór = ná |
+| 320 en 390 px, vóór en ná | 24 schermen en 8 trajecten per stand: 0 paginafouten, geen overflow; nieuwe teksten zichtbaar, oude weg |
+| Schermbewijs | 112 PNG's in `b40/r2/schermbewijs-b40-r2.zip`, uitpakcontrole akkoord |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator | zelfde zeventien als §5: **11 PASS, 6 FAIL** |
+| Bekende basisfouten | de 6 FAIL: lookalike_r21, r22 en r46, observation_grid, observation_collection en feature_reconciliation (F06, F07). Zelfde regel of onderdeel als op de basis (B40-15); ze tellen niet als PASS |
+| CI | zie PR-rij B40-R2 |
+| Preview, toestel, audio, GBIF | NOT TESTED |
