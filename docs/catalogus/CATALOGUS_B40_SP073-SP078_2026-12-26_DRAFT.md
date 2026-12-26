@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40-R2** · kandidaat; §9 gaat voor op §8, en §8 op §1, §2, §6 en §7, waar ze verschillen |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** (B40 inclusief R1 en R2, Kevin, 26-12-2026, §10); §9 gaat voor op §8, en §8 op §1, §2, §6 en §7, waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `d38cea83f55d76a5afb2c811893ff0b9051da716` (B14-bundel, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -117,7 +117,7 @@ Periode is de eileg volgens Sovon; bij verschil volgen de broedgegevens Sovon.
 
 | Code | Soort | Punt |
 |---|---|---|
-| **B40-1** | Fuut, Dodaars | **Besluit gevraagd.** VB en BZH geven per soort een identiek bereik; de herkomst is onbekend. Als twee bronnen: Fuut ca. 45–50 en Dodaars ca. 25–29 cm (nu in de app). Als één herkomst: Fuut 46–51 en Dodaars 23–29 cm. ANWB-vraag naar de lengte |
+| **B40-1** | Fuut, Dodaars | **Actuele stand: §9.4** (Dodaars ca. 24–29 cm afgehandeld in §8.2; alleen de lengte van de Fuut is open). Oorspronkelijke tekst: VB en BZH geven per soort een identiek bereik; de herkomst is onbekend. Als twee bronnen: Fuut ca. 45–50 en Dodaars ca. 25–29 cm (nu in de app). Als één herkomst: Fuut 46–51 en Dodaars 23–29 cm. ANWB-vraag naar de lengte |
 | **B40-2** | Boompieper | Trend: VB noemt achteruitgang in Nederland, Sovon een toename sinds 1990. Alleen in het dossier, want er is geen profiel |
 | **B40-3** | Waterpieper | Trend: VB noemt een duidelijke afname sinds midden jaren negentig, Sovon een toename sinds 1980. Aantallen alleen bij VB |
 | B40-4 | sp073, sp075–sp077 | Broedgegevens, app volgt Sovon. sp073: VB eieren 4–6, broeden vanaf half mei, nestjongen 12–14 d. sp075: VB start februari/maart, broedduur 19–21 d. sp076: VB eieren 4–6. sp077: VB maart–oktober |
@@ -169,7 +169,7 @@ Basis en herstelpunt: `9c53cecb9d8d362f7140af4bcf800225f37f4b29` (B40). ANWB-geg
 
 **Dodaars, bronherkomst.** VB en BZH geven hetzelfde bereik; een gedeelde herkomst is niet aangetoond en niet uitgesloten. De uitkomst hangt daar niet van af: tellen die twee als één bron, dan is het gemiddelde 24–29 en dus ook ca. 24–29 cm. De ANWB wijkt af en is dus geen kopie van dat bereik. Geen maatbesluit nodig.
 
-**IJsvogel (B40-12): tegel niet gewijzigd, besluit gevraagd**
+**IJsvogel (B40-12): stand bij B40-R1. Vervangen door het eigenaarbesluit in §9.3: ca. 16–19 cm**
 
 | Lezing | Bereiken | Gemiddelde | Uitkomst |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Basis en herstelpunt: `9c53cecb9d8d362f7140af4bcf800225f37f4b29` (B40). ANWB-geg
 | B40-7 | eerste winter en dons jong | **open**; niet in de app |
 | B40-9 | label "Algemeen" Dodaars | **open**, apart besluit |
 | B40-11 | einde eileg IJsvogel | formulering volgt Sovon; maandbalk is een benadering |
-| B40-12 | lengte IJsvogel | gidsvraag **bevestigd**; **besluit gevraagd** |
+| B40-12 | lengte IJsvogel | gidsvraag **bevestigd**; besloten, zie §9.3 (ca. 16–19 cm) |
 | **B40-16** | pootkleur in de app | nieuw, open: de Waterpieper-kaart zegt "donkere poten" en "donkergrijze poten". Volgens de ANWB kunnen ze in winterkleed vrij licht zijn. Niet gewijzigd, buiten de opdracht. Advies: "meestal donkere poten" |
 
 ### 8.5 Controles
@@ -279,3 +279,12 @@ Ondergrens (17 + 17 + 15) / 3 = 16,33; bovengrens (19,5 + 19,5 + 17) / 3 = 18,67
 | Bekende basisfouten | de 6 FAIL: lookalike_r21, r22 en r46, observation_grid, observation_collection en feature_reconciliation (F06, F07). Zelfde regel of onderdeel als op de basis (B40-15); ze tellen niet als PASS |
 | CI | zie PR-rij B40-R2 |
 | Preview, toestel, audio, GBIF | NOT TESTED |
+
+## 10. Eigenaarakkoord B40 inclusief R1 en R2 (26-12-2026)
+
+Kevin accepteert sp073 Boompieper, sp074 Waterpieper, sp075 IJsvogel, sp076 Dodaars, sp077 Fuut en sp078 Meerkoet als cataloguscheckpoint op `5848bd4f8c60e888191c1c4717a75774685a53c2`. CI op die SHA: 64/64.
+
+- Eigenaar-geaccepteerd: 67 → **73 van 597**. Behandeld: 78.
+- **Blijft open:** B40-18 (meetdefinitie en herkomst lengte IJsvogel), B40-9 (label "Algemeen" bij de Dodaars), B40-1 (lengte Fuut) en de overige open punten in §9.4. Het akkoord sluit geen bronvragen.
+- B36 (sp054–sp058) blijft kandidaat; B36-1 (lengte Fluiter) blijft een apart maatbesluit.
+- Release HOLD: #517, preview, merge en uitrol ongemoeid.

@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 78,
   "technisch_getoetst": 78,
-  "eigenaar_geaccepteerd": 67,
+  "eigenaar_geaccepteerd": 73,
   "volgende_id": "sp079"
  },
  "batches": [
@@ -927,7 +927,7 @@
    "bereik": "sp073–sp078",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B40_SP073-SP078_2026-12-26_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B40)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "d38cea83f55d76a5afb2c811893ff0b9051da716",
    "bewijs": "docs/catalogus/b40/",
@@ -938,7 +938,7 @@
    "bereik": "sp074, sp075 en sp076",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B40_SP073-SP078_2026-12-26_DRAFT.md#8",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B40-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "9c53cecb9d8d362f7140af4bcf800225f37f4b29",
    "bewijs": "docs/catalogus/b40/r1/",
@@ -949,11 +949,11 @@
    "bereik": "sp074, sp075 en sp076",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B40_SP073-SP078_2026-12-26_DRAFT.md#9",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B40-R2)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "f9a99c553faf842a7be36132c6c7c48ac4213510",
    "bewijs": "docs/catalogus/b40/r2/",
-   "ci": "zie PR-rij B40-R2"
+   "ci": "64/64 op 5848bd4f8c60e888191c1c4717a75774685a53c2"
   }
  ],
  "soorten": {
@@ -2964,7 +2964,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   },
   "sp074": {
    "uitkomst": {
@@ -2986,7 +2986,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   },
   "sp075": {
    "uitkomst": {
@@ -3009,7 +3009,7 @@
     "B01-8",
     "B40-18"
    ],
-   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   },
   "sp076": {
    "uitkomst": {
@@ -3034,7 +3034,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40-R2 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   },
   "sp077": {
    "uitkomst": {
@@ -3057,7 +3057,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   },
   "sp078": {
    "uitkomst": {
@@ -3077,7 +3077,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -3404,6 +3404,11 @@
    "datum": "2026-12-26",
    "punt": "B40-12",
    "besluit": "Lengte sp075 IJsvogel ca. 16–18 → ca. 16–19 cm volgens norm v1.12 §1.1; VB 17–19,5, ANWB 17–19,5 (inclusief snavel) en BZH 15–17 cm, gemiddeld 16,33–18,67 cm. Meetdefinitie bij VB en BZH en herkomst van de gelijke bereiken blijven open (B40-18). Ook akkoord: tekstcorrecties sp074 (B40-16, B40-17) en bronvastlegging sp076 (B40-7)"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B40-akkoord",
+   "besluit": "B40 inclusief R1 en R2 (sp073–sp078) geaccepteerd als cataloguscheckpoint op 5848bd4f8c60e888191c1c4717a75774685a53c2; CI 64/64. B40-1 (Fuut), B40-9, B40-18 en overige bronvragen blijven open. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {

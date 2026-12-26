@@ -102,7 +102,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 \*\*\*\* B39, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
-\*\*\*\*\* Kandidaat B40, wacht op onafhankelijke eindcontrole.
+\*\*\*\*\* B40, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
 ## Geen gerichte gidsvraag
 
