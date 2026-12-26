@@ -1,0 +1,228 @@
+{
+ "sp080>sp079-320": {
+  "route": "soortkaart Waterral: knop \"Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp079",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterralRallus aquaticus",
+   "WaterhoenGallinula chloropus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterral Rallus aquaticus i Waterhoen Gallinula chloropus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp079>sp080-320": {
+  "route": "soortkaart Waterhoen: knop \"Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterral",
+  "eerste_suggestie_id": "sp078",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid",
+  "kiezer_top8": [
+   "sp080",
+   "sp201",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "WaterhoenGallinula chloropus",
+   "WaterralRallus aquaticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Waterhoen Gallinula chloropus Geen foto voor portret Waterral Rallus aquaticus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp080>sp079-390": {
+  "route": "soortkaart Waterral: knop \"Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp079",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "WaterralRallus aquaticus",
+   "WaterhoenGallinula chloropus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Waterral Rallus aquaticus i Waterhoen Gallinula chloropus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterral Waterhoen Snavel Langer, slanker en roodachtig Korter, rood met gele punt Flank Lichte en donkere dwarsbanden Witte lengtestreep Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp079>sp080-390": {
+  "route": "soortkaart Waterhoen: knop \"Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Waterral",
+  "eerste_suggestie_id": "sp078",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid",
+  "kiezer_top8": [
+   "sp080",
+   "sp201",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "WaterhoenGallinula chloropus",
+   "WaterralRallus aquaticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en flank Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt. Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Waterhoen Gallinula chloropus Geen foto voor portret Waterral Rallus aquaticus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Waterhoen Waterral Snavel Korter, rood met gele punt Langer, slanker en roodachtig Flank Witte lengtestreep Lichte en donkere dwarsbanden Waterral heeft een langere snavel, bruin gestreepte rug en gebandeerde flanken. Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

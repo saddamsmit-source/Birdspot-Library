@@ -1,0 +1,130 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp079",
+  "sp080",
+  "sp081"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp079",
+  "sp080",
+  "sp081",
+  "sp082",
+  "sp083",
+  "sp084"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp079",
+  "sp081",
+  "sp082",
+  "sp083",
+  "sp084"
+ ],
+ "profielvelden_per_soort": {
+  "sp079": [
+   "basis",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp081": [
+   "basis",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp082": [
+   "status",
+   "life",
+   "open"
+  ],
+  "sp083": [
+   "status",
+   "life",
+   "open"
+  ],
+  "sp084": [
+   "status",
+   "life",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_WATERHOEN",
+  "VB_BLAUWREIG",
+  "BZH_WATERHOEN",
+  "BZH_BLAUWREIG",
+  "MME_BLAUWREIG",
+  "SOV_BLAUWREIG",
+  "VB_KLEINE_ZILVERREIGER",
+  "SOV_KLEINE_ZILVERREIGER",
+  "VB_GROTE_ZILVERREIGER",
+  "BZH_GROTE_ZILVERREIGER",
+  "SOV_GROTE_ZILVERREIGER",
+  "VB_PURPERREIGER",
+  "BZH_PURPERREIGER",
+  "SOV_PURPERREIGER",
+  "SOV_WATERHOEN",
+  "BZH_KLEINE_ZILVERREIGER"
+ ],
+ "velden_per_soort": {
+  "sp079": [
+   "guideReview.date",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp080": [
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.juv",
+   "distribution",
+   "guideReview.date",
+   "guideReview.dimensions",
+   "guideReview.similarSexes",
+   "guideReview.sources",
+   "guideReview.note"
+  ],
+  "sp081": [
+   "guideReview.date",
+   "guideReview.sources",
+   "guideReview.note"
+  ]
+ }
+}

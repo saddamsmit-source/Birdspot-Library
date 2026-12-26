@@ -1494,10 +1494,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Waterhoen",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/waterhoen",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "snavel, voorhoofdsschild en witte flanktekening",
-   "checked": "2026-11-20",
+   "confirms": "kleed, lengte 27–31 cm, spanwijdte 50–55 cm, geluid, voedsel, broeden, aantallen, trek, trend",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1538,10 +1538,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Blauwe Reiger",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/blauwe-reiger",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, opgeslagen kopie van 25-12-2026, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "herkenning, vlucht, lengte en leefwijze",
-   "checked": "2026-11-20",
+   "confirms": "kleed, vlucht, lengte 80–102 cm, spanwijdte 110–145 cm (wijkt af), geluid, voedsel, broeden, aantallen, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1571,10 +1571,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Javier Blasco-Zumeta & Gerd-Michael Heinze — Common Moorhen",
    "url": "https://blascozumeta.com/specie_files/04240_ENG_Gallinula_chloropus_aranzadi.pdf",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Europa",
-   "confirms": "lengte, juveniel, geslacht en onderstaart",
-   "checked": "2026-11-20",
+   "confirms": "lengte 25–31 cm, volwassen en juveniel kleed, geslachten gelijk",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1582,10 +1582,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Javier Blasco-Zumeta & Gerd-Michael Heinze — Grey Heron",
    "url": "https://www.blascozumeta.com/specie_files/01220_ENG_Ardea_cinerea_aranzadi.pdf",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Europa",
-   "confirms": "leeftijd, geslacht en vergelijking met Purperreiger",
-   "checked": "2026-11-20",
+   "confirms": "lengte 90–98 cm, volwassen en juveniel kleed, geslachten gelijk",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1615,10 +1615,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Magyar Madártani és Természetvédelmi Egyesület — Grey Heron",
    "url": "https://www.mme.hu/en/magyarorszagmadarai/madaradatbazis-ardcin",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Hongarije",
-   "confirms": "spanwijdte",
-   "checked": "2026-11-11",
+   "confirms": "lengte 90–98 cm, spanwijdte 175–195 cm",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Magyar Madártani és Természetvédelmi Egyesület"
   },
@@ -1637,10 +1637,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Sovon Vogelonderzoek Nederland — Blauwe Reiger",
    "url": "https://stats.sovon.nl/stats/soort/1220",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "broedvogel en wintergast",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broed- en watervogeltrend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3331,10 +3331,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Kleine Zilverreiger",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid en leefwijze",
-   "checked": "2026-11-20",
+   "confirms": "kleed, lengte 55–65 cm, spanwijdte 88–106 cm, geluid, voedsel, broeden, aantallen, trek, Rode Lijst",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3353,10 +3353,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Kleine Zilverreiger",
    "url": "https://stats.sovon.nl/stats/soort/1190/",
-   "edition": "Online bron",
+   "edition": "online bron, opgeslagen kopie van 2-10-2026, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Verspreiding, seizoensvoorkomen en Nederlandse broedtrend met afzonderlijke meetperiode",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broed- en watervogeltrend, Rode Lijst, broedbiologie, seizoen",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3364,10 +3364,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Grote Zilverreiger",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-zilverreiger",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid en leefwijze",
-   "checked": "2026-11-20",
+   "confirms": "kleed, lengte 80–102 cm, spanwijdte 140–170 cm, geluid, voedsel, broeden, aantallen, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3375,10 +3375,10 @@ const DATA = {
    "register": "EU07",
    "label": "Blasco-Zumeta & Heinze — Grote Zilverreiger",
    "url": "https://blascozumeta.com/specie_files/01210_ENG_Ardea_alba_aranzadi.pdf",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Westelijke populatie",
-   "confirms": "Lengte, verenkleed, seizoen en leeftijd",
-   "checked": "2026-11-20",
+   "confirms": "lengte 85–102 cm, broedkleed, winterkleed, juveniel, geslachten gelijk",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -3386,10 +3386,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Grote Zilverreiger",
    "url": "https://stats.sovon.nl/stats/soort/1210/",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Verspreiding, seizoensvoorkomen en Nederlandse broedtrend met afzonderlijke meetperiode",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broed- en watervogeltrend, verspreiding, broedbiologie, herkomst",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3397,10 +3397,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Purperreiger",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/purperreiger",
-   "edition": "Online bron",
+   "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid en leefwijze",
-   "checked": "2026-11-20",
+   "confirms": "kleed, vlucht, lengte 78–90 cm, spanwijdte 120–150 cm, geluid, voedsel, broeden, aantallen, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3408,10 +3408,10 @@ const DATA = {
    "register": "EU07",
    "label": "Blasco-Zumeta & Heinze — Purperreiger",
    "url": "https://blascozumeta.com/specie_files/01240_ENG_Ardea_purpurea_aranzadi.pdf",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Europa",
-   "confirms": "Lengte, leeftijd en lichaamsbouw",
-   "checked": "2026-11-20",
+   "confirms": "lengte 70–90 cm, volwassen en juveniel kleed, geslacht",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -3419,10 +3419,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Purperreiger",
    "url": "https://stats.sovon.nl/stats/soort/1240/",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Verspreiding, seizoensvoorkomen en Nederlandse broedtrend met afzonderlijke meetperiode",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broedtrend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4893,10 +4893,10 @@ const DATA = {
    "register": "F3-R22",
    "label": "Sovon — Waterhoen",
    "url": "https://stats.sovon.nl/stats/soort/4240",
-   "edition": "Online geraadpleegd 20-11-2026",
+   "edition": "online bron, opgeslagen kopie van 14-10-2026, geraadpleegd 26-12-2026 (B41)",
    "scope": "Nederland",
-   "confirms": "Broed- en watervogeltrend met afzonderlijke meetperioden, seizoensvoorkomen",
-   "checked": "2026-11-20",
+   "confirms": "aantallen, broed- en watervogeltrend, broedbiologie, trek",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4904,10 +4904,10 @@ const DATA = {
    "register": "EU07",
    "label": "Blasco-Zumeta & Heinze — Kleine Zilverreiger",
    "url": "https://www.blascozumeta.com/specie_files/01190_Egretta_garzetta_E.pdf",
-   "edition": "Online soort-PDF, pp. 1–2",
+   "edition": "online bron, geraadpleegd 26-12-2026 (B41)",
    "scope": "Europese herkenning en kleden; geen Aragonese fenologie naar Nederland",
-   "confirms": "Lengte, gelijke geslachten, juveniele snavel/poten en volwassen sierveren",
-   "checked": "2026-11-20",
+   "confirms": "lengte 55–65 cm, broedkleed, winterkleed, juveniel, geslachten gelijk",
+   "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -18022,7 +18022,7 @@ const DATA = {
         "max": 31
        }
       ],
-      "note": "Afgeronde middenband als indicatie van het formaat."
+      "note": "Twee uitgevers met een bereik; brongemiddelde 26–31 cm. Vanaf 30 cm rondt kwaliteitsnorm §1.1 af op 5 cm, dus de bovengrens wordt 30 cm."
      }
     ],
     "size": {
@@ -18051,11 +18051,19 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam vanaf 1990 af, maar groeide over de laatste twaalf jaar. De getelde watervogels laten eveneens een toename over de laatste twaalf jaar zien.",
-     "kind": "trend",
+     "text": "28.000–40.000 broedparen (2018–2020); in de winter 97.000–120.000 vogels (2016/17–2020/21).",
+     "sources": [
+      "SOV_WATERHOEN",
+      "VB_WATERHOEN"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Bij de getelde watervogels is het beeld hetzelfde: afname sinds 1980, toename in de laatste twaalf jaar.",
      "sources": [
       "SOV_WATERHOEN"
-     ]
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -18065,10 +18073,44 @@ const DATA = {
       "VB_WATERHOEN"
      ],
      "kind": "gedrag"
+    },
+    {
+     "text": "Eet waterplanten, grassen, insecten, spinnen en dikkopjes.",
+     "sources": [
+      "VB_WATERHOEN"
+     ],
+     "kind": "voedsel"
+    },
+    {
+     "text": "De eileg loopt van eind maart tot in augustus, vooral van half april tot begin juli; meestal twee broedsels van 5–11 eieren. Jongen vliegen na ongeveer 49 dagen.",
+     "sources": [
+      "SOV_WATERHOEN"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "De meeste vogels blijven in Nederland. De aantallen zijn het hoogst van november tot januari.",
+     "sources": [
+      "SOV_WATERHOEN"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "field": "trend",
+     "app": "Toont de Sovon-trend",
+     "source": "Vogelbescherming noemt een geleidelijke afname van broedvogels en een sterke afname buiten de broedtijd; Sovon meldt in de laatste twaalf jaar voor beide een toename. Sovon is leidend.",
+     "sources": [
+      "VB_WATERHOEN",
+      "SOV_WATERHOEN"
+     ]
+    }
+   ],
+   "open": [
+    "Eieren: Vogelbescherming 5–9, Sovon 5–11; broedsels: één tot drie en meestal twee. De app volgt Sovon.",
+    "Spanwijdte 50–55 cm: alleen Vogelbescherming; blijft zichtbaar volgens kwaliteitsnorm §1.1. Gewicht: geen bereik; niet zichtbaar."
+   ]
   },
   "sp081": {
    "summary": {
@@ -18202,7 +18244,7 @@ const DATA = {
         "max": 195
        }
       ],
-      "note": "Afgeronde middenband als indicatie van het formaat.",
+      "note": "Twee uitgevers met hetzelfde bereik. De maat van Vogelbescherming overlapt daar niet mee en telt niet mee.",
       "excluded": [
        {
         "source": "VB_BLAUWREIG",
@@ -18233,11 +18275,19 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam vanaf 1985 af, maar groeide over de laatste twaalf jaar. Ook de getelde watervogels namen over die laatste periode toe.",
-     "kind": "trend",
+     "text": "11.000–12.000 broedparen (2025); in de winter 20.100–28.200 vogels en in september 29.400–37.500 doortrekkers (2016/17–2020/21).",
+     "sources": [
+      "SOV_BLAUWREIG",
+      "VB_BLAUWREIG"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1985 een afname, in de laatste twaalf jaar een toename; beide minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen significante verandering.",
      "sources": [
       "SOV_BLAUWREIG"
-     ]
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -18248,10 +18298,41 @@ const DATA = {
       "RSPB_BLAUWREIG"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Broedt meestal in kolonies in hoge bomen. De eileg begint in februari en valt vooral in maart en april; één broedsel van meestal 4–5 eieren. Jongen vliegen na 42–55 dagen.",
+     "sources": [
+      "SOV_BLAUWREIG",
+      "VB_BLAUWREIG"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Een deel blijft, een deel trekt naar Engeland, Frankrijk of verder zuidelijk. Vogels uit Scandinavië en Duitsland trekken door of overwinteren hier.",
+     "sources": [
+      "VB_BLAUWREIG",
+      "SOV_BLAUWREIG"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "field": "spanwijdte",
+     "app": "Toont ca. 175–195 cm",
+     "source": "Vogelbescherming noemt 110–145 cm; RSPB en MME 175–195 cm. De bereiken overlappen niet.",
+     "sources": [
+      "VB_BLAUWREIG",
+      "RSPB_BLAUWREIG",
+      "MME_BLAUWREIG"
+     ]
+    }
+   ],
+   "open": [
+    "Broedgegevens: Vogelbescherming 4–6 eieren en 23–28 dagen broeden, Sovon 4–5 en 25–28; de app volgt Sovon.",
+    "De RSPB-pagina toonde op 26-12-2026 in de gelezen kopie geen maten; de waarden komen uit de raadpleging van 11-11-2026.",
+    "Lengte: Blasco-Zumeta & Heinze en MME noemen net als RSPB 90–98 cm. Alle vier de bereiken apart meetellen geeft 87,5–99 cm en na afronding ca. 90–100; mogelijk gedeelde herkomst, daarom blijft ca. 85–100 staan tot een besluit."
+   ]
   },
   "sp099": {
    "summary": {
@@ -25968,7 +26049,15 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De broedpopulatie nam vanaf 1980 sterk toe en nam ook in de laatste twaalf jaar toe. Bij de watervogeltellingen is de trend over de laatste twaalf jaar niet eenduidig vast te stellen (~).",
+     "text": "130–150 broedparen (2025); in de winter 370–560 vogels en in september 600–830 doortrekkers (2016/17–2020/21). Rode Lijst: gevoelig.",
+     "sources": [
+      "SOV_KLEINE_ZILVERREIGER",
+      "VB_KLEINE_ZILVERREIGER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1980 een toename van meer dan 5% per jaar, in de laatste twaalf jaar minder dan 5% per jaar. Getelde watervogels: toename sinds 1980, in de laatste twaalf jaar geen aantoonbare trend.",
      "sources": [
       "SOV_KLEINE_ZILVERREIGER"
      ],
@@ -25984,8 +26073,9 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Nestelt vaak in kolonies. Bouwt een takkennest in bomen, struiken, riet of op de grond.",
+     "text": "Nestelt vaak in kolonies, in struiken of bomen, soms in riet of op de grond. De eileg valt in mei en juni; één broedsel van meestal 3–5 eieren.",
      "sources": [
+      "SOV_KLEINE_ZILVERREIGER",
       "VB_KLEINE_ZILVERREIGER"
      ],
      "kind": "broeden"
@@ -26000,7 +26090,9 @@ const DATA = {
    ],
    "discrepancies": [],
    "open": [
-    "Juvenielenrol: iNaturalist vermeldt Juvenile, maar afwezige sierveren alleen onderscheiden geen volwassen wintervogel. Onafhankelijke leeftijdscontrole en goed zicht op snavel/poten blijven open."
+    "Juvenielenrol: iNaturalist vermeldt Juvenile, maar afwezige sierveren alleen onderscheiden geen volwassen wintervogel. Onafhankelijke leeftijdscontrole en goed zicht op snavel/poten blijven open.",
+    "Broedduur: Sovon ongeveer 22 dagen, Vogelbescherming 21–25; de app toont het bereik.",
+    "Winter: Sovon meldt dat broedvogels in Nederland of niet ver weg overwinteren, Vogelbescherming dat bij strenge winters bijna alle vogels naar Afrika trekken."
    ]
   },
   "sp083": {
@@ -26144,7 +26236,15 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De broedpopulatie nam in de laatste twaalf jaar sterk toe; de langetermijntrend vanaf 1980 is niet eenduidig vast te stellen (~). Bij de watervogeltellingen namen de aantallen in de laatste twaalf jaar toe.",
+     "text": "570–630 broedparen (2025); in de winter 8.100–16.500 vogels en in oktober 9.600–18.600 doortrekkers (2016/17–2020/21).",
+     "sources": [
+      "SOV_GROTE_ZILVERREIGER",
+      "VB_GROTE_ZILVERREIGER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: in de laatste twaalf jaar een toename van meer dan 5% per jaar; sinds 1980 geen aantoonbare trend. Getelde watervogels: toename sinds 1980, ook in de laatste twaalf jaar.",
      "sources": [
       "SOV_GROTE_ZILVERREIGER"
      ],
@@ -26160,8 +26260,9 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Broedt vaak in kolonies en nestelt in oud riet of wilgen.",
+     "text": "Broedt vaak in gemengde kolonies, in lage bomen, wilgen of oud riet. De eileg valt in mei; één broedsel van meestal 3–5 eieren.",
      "sources": [
+      "SOV_GROTE_ZILVERREIGER",
       "VB_GROTE_ZILVERREIGER"
      ],
      "kind": "broeden"
@@ -26186,7 +26287,9 @@ const DATA = {
     }
    ],
    "open": [
-    "Europese juvenielenfoto ontbreekt: de eerdere nestfoto uit Californië is in F3-R23 ingetrokken wegens geografische/taxonomische scope. Bestand en brongegevens bewaard; geen onafhankelijke determinatie van de Amerikaanse vorm geclaimd."
+    "Europese juvenielenfoto ontbreekt: de eerdere nestfoto uit Californië is in F3-R23 ingetrokken wegens geografische/taxonomische scope. Bestand en brongegevens bewaard; geen onafhankelijke determinatie van de Amerikaanse vorm geclaimd.",
+    "Eieren: Vogelbescherming 3–4, Sovon 3–5; periode: april–juni en eileg in mei. De app volgt Sovon en noemt het broedseizoen apart.",
+    "Jongen: Vogelbescherming volgroeid na 40–60 dagen, Sovon ongeveer 45 dagen in het nest."
    ]
   },
   "sp084": {
@@ -26330,9 +26433,18 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam zowel vanaf 1980 als in de laatste twaalf jaar toe. Dit betreft broedterritoria, geen wintertelling.",
+     "text": "1.400–1.475 broedparen (2025). In de winter hooguit enkele vogels.",
      "sources": [
-      "SOV_PURPERREIGER"
+      "SOV_PURPERREIGER",
+      "VB_PURPERREIGER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "De broedpopulatie neemt sinds 1980 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Tussen 1970 en 1990 daalde het aantal van minstens 900 naar ongeveer 220 paren.",
+     "sources": [
+      "SOV_PURPERREIGER",
+      "VB_PURPERREIGER"
      ],
      "kind": "trend"
     }
@@ -26346,22 +26458,26 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Maakt een takkennest in kolonies in uitgestrekt oud riet of in wilgenstruiken.",
+     "text": "Maakt een nest in kolonies in uitgestrekt oud riet of in wilgenstruiken. De eileg loopt van eind april tot in juni; één broedsel van meestal 4–5 eieren.",
      "sources": [
+      "SOV_PURPERREIGER",
       "VB_PURPERREIGER"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Trekt vooral in augustus en september naar Afrika. Voorjaarstrek vindt van maart tot in mei plaats.",
+     "text": "Komt vooral in april aan en vertrekt in augustus en september, meestal in de avond, naar Afrika ten zuiden van de Sahara.",
      "sources": [
+      "SOV_PURPERREIGER",
       "VB_PURPERREIGER"
      ],
      "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Eieren: Vogelbescherming 2–8, Sovon meestal 4–5; de app noemt beide."
+   ]
   },
   "sp090": {
    "summary": {

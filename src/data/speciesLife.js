@@ -1139,43 +1139,45 @@ export const LIFE = Object.freeze({
  },
  "sp079": {
   "breeding": {
-   "period": "mrt–aug",
+   "period": "Eind maart tot in augustus, vooral van half april tot begin juli",
    "nest": "Kom van waterplanten, verborgen in oevervegetatie.",
-   "eggs": "Meestal 5–9",
+   "eggs": "Meestal 5–11",
    "incubation": "19–22 dagen",
    "fledging": "Ongeveer 49 dagen",
-   "broods": "1–3",
+   "broods": "Meestal 2, soms 3 of 4",
    "fledgingLabel": "Vliegvlug na",
    "months": "mrt-aug"
   },
   "diet": "Planten, grassen en kleine ongewervelden.",
   "behaviour": "Loopt met opgerichte staart; oudere jongen helpen soms bij een volgend nest.",
-  "migration": "Veel vogels blijven; verplaatsing bij vorst en aanvulling uit Duitsland en Denemarken.",
+  "migration": "De meeste vogels blijven in Nederland. In de winter komen er vogels uit noordelijke en oostelijke broedgebieden bij; bij strenge vorst zoeken ze open water op.",
   "voice": "Ver dragende territoriumroep en uiteenlopende korte roepen; ook in nachtelijke vlucht."
  },
  "sp080": {
   "breeding": {
-   "period": "apr–aug",
-   "nest": "Komnest in dichte rietvegetatie",
+   "period": "Begin april tot in juli, vooral van eind april tot eind juni",
+   "nest": "Meestal vlak bij of boven het water, in dichte begroeiing",
    "eggs": "6–11",
    "incubation": "19–22 dagen",
-   "fledging": "20–30 dagen",
-   "broods": "2",
-   "months": "apr-aug"
+   "fledging": "49–56 dagen",
+   "broods": "1–2",
+   "fledgingLabel": "Vliegvlug na",
+   "months": "apr-jul"
   },
-  "diet": "Waterinsecten, wormen en slakken",
-  "behaviour": "Verborgen in riet; meer gehoord dan gezien",
-  "migration": "Standvogel; in de winter ook vogels uit het noorden",
-  "voice": "Gierend, varkenachtig geknor en gepiep"
+  "diet": "Alleseter: onder meer kikkers, slakken, insecten, visjes, garnalen, plantendelen en aas",
+  "behaviour": "Jongen verlaten het nest direct na het uitkomen en worden nog 20 tot 30 dagen door de ouders verzorgd",
+  "migration": "Een deel blijft het hele jaar. Vooral van augustus tot oktober komen er trekkers uit Noord- en Oost-Europa aan. Nederlandse broedvogels trekken vooral naar Engeland en Frankrijk.",
+  "voice": "Gegil dat aan een speenvarken doet denken en een langgerekt \"kiep… kiep… kiep\""
  },
  "sp081": {
   "breeding": {
-   "period": "feb–mei",
+   "period": "Februari tot in mei, vooral in maart en april",
    "nest": "Takkennest, vaak in een boomkolonie.",
-   "eggs": "Meestal 4–6",
-   "incubation": "23–28 dagen",
-   "fledging": "Ongeveer 45 dagen; blijft daarna nog bij het nest.",
-   "broods": "Meestal 1, zelden 2 (BTO)",
+   "eggs": "Meestal 4–5",
+   "incubation": "25–28 dagen",
+   "fledging": "42–55 dagen",
+   "broods": "1",
+   "fledgingLabel": "Vliegvlug na",
    "months": "feb-mei"
   },
   "diet": "Vis, amfibieën, kreeftachtigen; ook muizen en mollen.",
@@ -1185,7 +1187,7 @@ export const LIFE = Object.freeze({
  },
  "sp082": {
   "breeding": {
-   "period": "mei–jun",
+   "period": "Mei en juni",
    "nest": "Takkennest in struik of boom, soms op de grond of in riet. Vaak in een gemengde kolonie.",
    "eggs": "3–5",
    "incubation": "21–25 dagen",
@@ -1201,9 +1203,9 @@ export const LIFE = Object.freeze({
  },
  "sp083": {
   "breeding": {
-   "period": "apr–jun",
+   "period": "Eileg in mei; broedseizoen van april tot in juni",
    "nest": "Koloniebroeder. Nestelt in overjarig riet, soms in wilgen.",
-   "eggs": "3–4",
+   "eggs": "3–5",
    "incubation": "25–26 dagen",
    "fledging": "40–60 dagen",
    "broods": "1",
@@ -1217,7 +1219,7 @@ export const LIFE = Object.freeze({
  },
  "sp084": {
   "breeding": {
-   "period": "apr–jun",
+   "period": "Eind april tot in juni",
    "nest": "Kolonies in oud riet en wilgenstruweel.",
    "eggs": "Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming)",
    "incubation": "25–30 dagen",

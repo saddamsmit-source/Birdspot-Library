@@ -1,0 +1,221 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 23–28 cm Spanwijdte 38–45 cm Gewicht 80–180 g Broedperiode apr – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 23–28 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 38–45 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 80–180 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – aug",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Waterral Rallus aquaticus · Water Rail Standvogel Broedvogel RALLEN Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Bruinstreepig boven, blauwgrijs borst, rode snavel, in rietkragen. Herkenningskenmerken Lengte 23–28 cm Spanwijdte 38–45 cm Gewicht 80–180 g Broedperiode apr – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Kastanjebruin gestreept boven; blauwgrijs borst en keel; gestreepte flanken; rode snavel + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruiner; minder blauwgrijs + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Gierend, varkenachtig geknor en gepiep"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Kastanjebruin gestreept boven; blauwgrijs borst en keel; gestreepte flanken; rode snavel + Eigen foto · Volwassen Juveniel Bruiner; minder blauwgrijs + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Gierend, varkenachtig geknor en gepiep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "apr–aug",
+   "broeden_tegels": "Eieren 6–11 Broedduur 19–22 dagen Jongen in nest 20–30 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Schaars Broeden Broedt hier BROEDEN apr–aug Eieren 6–11 Broedduur 19–22 dagen Jongen in nest 20–30 dagen Broedsels per jaar 2 Komnest in dichte rietvegetatie Voedsel Waterinsecten, wormen en slakken Gedrag Verborgen in riet; meer gehoord dan gezien Trek Standvogel; in de winter ook vogels uit het noorden",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rietland Moeras Rietkragen en moerasvegetatie; verspreide broedvogel in NL"
+  },
+  "panel_text": "Waterral Rallus aquaticus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rietland Moeras Rietkragen en moerasvegetatie; verspreide broedvogel in NL Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 23–28 cm Spanwijdte 38–45 cm Gewicht 80–180 g Broedperiode apr – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 23–28 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 38–45 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 80–180 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – aug",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Waterral Rallus aquaticus · Water Rail Standvogel Broedvogel RALLEN Foto ontbreekt Vergelijk met Waterhoen Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Bruinstreepig boven, blauwgrijs borst, rode snavel, in rietkragen. Herkenningskenmerken Lengte 23–28 cm Spanwijdte 38–45 cm Gewicht 80–180 g Broedperiode apr – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Kastanjebruin gestreept boven; blauwgrijs borst en keel; gestreepte flanken; rode snavel + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruiner; minder blauwgrijs + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Gierend, varkenachtig geknor en gepiep"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Kastanjebruin gestreept boven; blauwgrijs borst en keel; gestreepte flanken; rode snavel + Eigen foto · Volwassen Juveniel Bruiner; minder blauwgrijs + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Gierend, varkenachtig geknor en gepiep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "broeden_periode": "apr–aug",
+   "broeden_tegels": "Eieren 6–11 Broedduur 19–22 dagen Jongen in nest 20–30 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Schaars Broeden Broedt hier BROEDEN apr–aug Eieren 6–11 Broedduur 19–22 dagen Jongen in nest 20–30 dagen Broedsels per jaar 2 Komnest in dichte rietvegetatie Voedsel Waterinsecten, wormen en slakken Gedrag Verborgen in riet; meer gehoord dan gezien Trek Standvogel; in de winter ook vogels uit het noorden",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Waterral\" → lijstrij sp080 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rietland Moeras Rietkragen en moerasvegetatie; verspreide broedvogel in NL"
+  },
+  "panel_text": "Waterral Rallus aquaticus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rietland Moeras Rietkragen en moerasvegetatie; verspreide broedvogel in NL Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

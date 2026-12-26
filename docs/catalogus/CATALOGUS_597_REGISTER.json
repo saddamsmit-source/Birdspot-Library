@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 78,
+  "behandeld": 84,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 78,
-  "technisch_getoetst": 78,
+  "behandeld_met_open_inhoudspunten": 84,
+  "technisch_getoetst": 84,
   "eigenaar_geaccepteerd": 73,
-  "volgende_id": "sp079"
+  "volgende_id": "sp085"
  },
  "batches": [
   {
@@ -954,6 +954,17 @@
    "basis": "f9a99c553faf842a7be36132c6c7c48ac4213510",
    "bewijs": "docs/catalogus/b40/r2/",
    "ci": "64/64 op 5848bd4f8c60e888191c1c4717a75774685a53c2"
+  },
+  {
+   "id": "B41",
+   "bereik": "sp079–sp084",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B41_SP079-SP084_2026-12-26_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B41)",
+   "release": "HOLD",
+   "basis": "ae28300ad0c3833ff432bdd7009326f63cc48a0a",
+   "bewijs": "docs/catalogus/b41/",
+   "ci": "zie PR-rij B41"
   }
  ],
  "soorten": {
@@ -3078,6 +3089,143 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B40 inclusief R1 en R2 op 5848bd4f8c60e888191c1c4717a75774685a53c2, eigenaar 26-12-2026)"
+  },
+  "sp079": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 26–30 cm (brongemiddelde 26–31, VB en BZH; §1.1 stap 4); spanwijdte 50–55 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "28.000–40.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-4",
+    "B41-5",
+    "B41-8",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp080": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD, zie dossier §2.2",
+    "maten": "lengte ca. 25–28 cm (VB, BZH; herkomst B41-1); spanwijdte 38–45 cm behouden (alleen VB); gewicht verborgen; norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
+    "status": "2.800–4.700 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-1",
+    "B41-4",
+    "B41-5",
+    "B41-6",
+    "B41-8",
+    "B41-9",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp081": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 85–100 cm ongewijzigd (B41-3); spanwijdte ca. 175–195 cm behouden, VB 110–145 vastgelegd (B41-2); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "11.000–12.000 paren (2025); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-2",
+    "B41-3",
+    "B41-5",
+    "B41-6",
+    "B41-8",
+    "B41-11",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp082": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 55–65 cm, ongewijzigd; spanwijdte 88–106 cm behouden (alleen VB); gewicht B41-7; norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "130–150 paren (2025); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-5",
+    "B41-7",
+    "B41-8",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp083": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 85–100 cm, ongewijzigd; spanwijdte 140–170 cm behouden (alleen VB); gewicht B41-7; norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "570–630 paren (2025); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-5",
+    "B41-7",
+    "B41-8",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp084": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 75–90 cm, ongewijzigd; spanwijdte 120–150 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "1.400–1.475 paren (2025); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B41-5",
+    "B41-8",
+    "B41-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

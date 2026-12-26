@@ -1,0 +1,215 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 26–30 cm Spanwijdte 50–55 cm Broedperiode maa – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 26–30 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 50–55 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – aug",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Waterhoen Gallinula chloropus · Common Moorhen Standvogel Broedvogel 1 / 3 RALLEN Portret Juveniel In vlucht Portret Waterhoen — Vogel aan de oever. Rode snavel met gele punt, witte flankstreep en groenige poten. Meer kenmerken Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Donkere watervogel met witte flankstreep en witte onderstaartzijden. Rode snavel met gele punt en rood voorhoofd. Herkenningskenmerken Lengte ca. 26–30 cm Spanwijdte 50–55 cm Broedperiode maa – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Donker lichaam, rode snavelbasis en lange groenige tenen. Man en vrouw lijken op elkaar. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruiner, met een onopvallende snavel zonder het uitgesproken rode voorhoofd. Let ook op flank- en onderstaarttekening. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Donkere watervogel met witte flankstrepen en witte onderstaartzijden. Bij volwassen vogels is de snavel rood met een gele punt. Rode snavel met gele punt en rood voorhoofdsschild bij volwassen vogels. Witte flanktekening en witte onderstaart met een donkere middenstreep. Jonge vogels hebben een bruin kleed, lichte keel en een doffere snavel. Let op De snavelkleur van een jong is minder uitgesproken. Bekijk ook flank, onderstaart en snavelvorm. Kritische determinatieverschillen 1 Snavel en witte tekening Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Rode snavel met gele punt en een witte flankstreep. Meerkoet, Waterral Meerkoet heeft een witte snavel en wit schild. Waterral heeft een langere slanke snavel en gebandeerde flanken. Bruikbaar als Kijk naar kop en flank in hetzelfde beeld. Uitzonderingen De snavelkleuren zijn bij juvenielen minder uitgesproken. Maakt sterker Een opgerichte staart kan de witte onderstaarttekening zichtbaar maken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong heeft een lichtgekleurde kin en keel en een bruine bovenzijde. Geslacht De geslachten hebben gelijk verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Nachtelijke vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Donker lichaam, rode snavelbasis en lange groenige tenen. Man en vrouw lijken op elkaar. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruiner, met een onopvallende snavel zonder het uitgesproken rode voorhoofd. Let ook op flank- en onderstaarttekening. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Donkere watervogel met witte flankstrepen en witte onderstaartzijden. Bij volwassen vogels is de snavel rood met een gele punt. Rode snavel met gele punt en rood voorhoofdsschild bij volwassen vogels. Witte flanktekening en witte onderstaart met een donkere middenstreep. Jonge vogels hebben een bruin kleed, lichte keel en een doffere snavel. Let op De snavelkleur van een jong is minder uitgesproken. Bekijk ook flank, onderstaart en snavelvorm. Kritische determinatieverschillen 1 Snavel en witte tekening Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Rode snavel met gele punt en een witte flankstreep. Meerkoet, Waterral Meerkoet heeft een witte snavel en wit schild. Waterral heeft een langere slanke snavel en gebandeerde flanken. Bruikbaar als Kijk naar kop en flank in hetzelfde beeld. Uitzonderingen De snavelkleuren zijn bij juvenielen minder uitgesproken. Maakt sterker Een opgerichte staart kan de witte onderstaarttekening zichtbaar maken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong heeft een lichtgekleurde kin en keel en een bruine bovenzijde. Geslacht De geslachten hebben gelijk verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Nachtelijke vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Algemene broedvogel van zoete wateren in Nederland. Trend De Nederlandse broedpopulatie nam vanaf 1990 af, maar groeide over de laatste twaalf jaar. De getelde watervogels laten eveneens een toename over de laatste twaalf jaar zien.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Zwemmen en lopen vaak met de staart omhoog, zodat de witte onderstaart zichtbaar is.",
+   "broeden_periode": "mrt–aug",
+   "broeden_tegels": "Eieren Meestal 5–9 Broedduur 19–22 dagen Vliegvlug na Ongeveer 49 dagen Broedsels per jaar 1–3"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–aug Eieren Meestal 5–9 Broedduur 19–22 dagen Vliegvlug na Ongeveer 49 dagen Broedsels per jaar 1–3 Kom van waterplanten, verborgen in oevervegetatie. Voedsel Planten, grassen en kleine ongewervelden. Gedrag Loopt met opgerichte staart; oudere jongen helpen soms bij een volgend nest. Trek Veel vogels blijven; verplaatsing bij vorst en aanvulling uit Duitsland en Denemarken. KENNISPROFIEL Status en trend Voorkomen Algemene broedvogel van zoete wateren in Nederland. Trend De Nederlandse broedpopulatie nam vanaf 1990 af, maar groeide over de laatste twaalf jaar. De getelde watervogels laten eveneens een toename over de laatste twaalf jaar zien. Voedsel, broeden en trek Zwemmen en lopen vaak met de staart omhoog, zodat de witte onderstaart zichtbaar is.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Stad en dorp Rivieren Vijvers, sloten en moerassen met dichte oeverbegroeiing. Zoek langs de overgang van dekking naar open water. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Zoet water met dekking langs de oever, ook bij sloten en stadsvijvers."
+  },
+  "panel_text": "Waterhoen Gallinula chloropus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Stad en dorp Rivieren Vijvers, sloten en moerassen met dichte oeverbegroeiing. Zoek langs de overgang van dekking naar open water. Leefgebied in detail In Nederland Zoet water met dekking langs de oever, ook bij sloten en stadsvijvers. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 26–30 cm Spanwijdte 50–55 cm Broedperiode maa – aug",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 26–30 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 50–55 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode maa – aug",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode maa – aug"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Waterhoen Gallinula chloropus · Common Moorhen Standvogel Broedvogel 1 / 3 RALLEN Portret Juveniel In vlucht Portret Waterhoen — Vogel aan de oever. Rode snavel met gele punt, witte flankstreep en groenige poten. Meer kenmerken Foto ontbreekt Vergelijk met Meerkoet Foto’s en geluid Zang en roep Roep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Donkere watervogel met witte flankstreep en witte onderstaartzijden. Rode snavel met gele punt en rood voorhoofd. Herkenningskenmerken Lengte ca. 26–30 cm Spanwijdte 50–55 cm Broedperiode maa – aug Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Donker lichaam, rode snavelbasis en lange groenige tenen. Man en vrouw lijken op elkaar. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruiner, met een onopvallende snavel zonder het uitgesproken rode voorhoofd. Let ook op flank- en onderstaarttekening. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Donkere watervogel met witte flankstrepen en witte onderstaartzijden. Bij volwassen vogels is de snavel rood met een gele punt. Rode snavel met gele punt en rood voorhoofdsschild bij volwassen vogels. Witte flanktekening en witte onderstaart met een donkere middenstreep. Jonge vogels hebben een bruin kleed, lichte keel en een doffere snavel. Let op De snavelkleur van een jong is minder uitgesproken. Bekijk ook flank, onderstaart en snavelvorm. Kritische determinatieverschillen 1 Snavel en witte tekening Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Rode snavel met gele punt en een witte flankstreep. Meerkoet, Waterral Meerkoet heeft een witte snavel en wit schild. Waterral heeft een langere slanke snavel en gebandeerde flanken. Bruikbaar als Kijk naar kop en flank in hetzelfde beeld. Uitzonderingen De snavelkleuren zijn bij juvenielen minder uitgesproken. Maakt sterker Een opgerichte staart kan de witte onderstaarttekening zichtbaar maken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong heeft een lichtgekleurde kin en keel en een bruine bovenzijde. Geslacht De geslachten hebben gelijk verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Nachtelijke vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Donker lichaam, rode snavelbasis en lange groenige tenen. Man en vrouw lijken op elkaar. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruiner, met een onopvallende snavel zonder het uitgesproken rode voorhoofd. Let ook op flank- en onderstaarttekening. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Donkere watervogel met witte flankstrepen en witte onderstaartzijden. Bij volwassen vogels is de snavel rood met een gele punt. Rode snavel met gele punt en rood voorhoofdsschild bij volwassen vogels. Witte flanktekening en witte onderstaart met een donkere middenstreep. Jonge vogels hebben een bruin kleed, lichte keel en een doffere snavel. Let op De snavelkleur van een jong is minder uitgesproken. Bekijk ook flank, onderstaart en snavelvorm. Kritische determinatieverschillen 1 Snavel en witte tekening Helpt Waar kijken Volwassen vogels in zijaanzicht Deze soort Rode snavel met gele punt en een witte flankstreep. Meerkoet, Waterral Meerkoet heeft een witte snavel en wit schild. Waterral heeft een langere slanke snavel en gebandeerde flanken. Bruikbaar als Kijk naar kop en flank in hetzelfde beeld. Uitzonderingen De snavelkleuren zijn bij juvenielen minder uitgesproken. Maakt sterker Een opgerichte staart kan de witte onderstaarttekening zichtbaar maken. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Het oudere jong heeft een lichtgekleurde kin en keel en een bruine bovenzijde. Geslacht De geslachten hebben gelijk verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Roep Nachtelijke vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Algemene broedvogel van zoete wateren in Nederland. Trend De Nederlandse broedpopulatie nam vanaf 1990 af, maar groeide over de laatste twaalf jaar. De getelde watervogels laten eveneens een toename over de laatste twaalf jaar zien.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Zwemmen en lopen vaak met de staart omhoog, zodat de witte onderstaart zichtbaar is.",
+   "broeden_periode": "mrt–aug",
+   "broeden_tegels": "Eieren Meestal 5–9 Broedduur 19–22 dagen Vliegvlug na Ongeveer 49 dagen Broedsels per jaar 1–3"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–aug Eieren Meestal 5–9 Broedduur 19–22 dagen Vliegvlug na Ongeveer 49 dagen Broedsels per jaar 1–3 Kom van waterplanten, verborgen in oevervegetatie. Voedsel Planten, grassen en kleine ongewervelden. Gedrag Loopt met opgerichte staart; oudere jongen helpen soms bij een volgend nest. Trek Veel vogels blijven; verplaatsing bij vorst en aanvulling uit Duitsland en Denemarken. KENNISPROFIEL Status en trend Voorkomen Algemene broedvogel van zoete wateren in Nederland. Trend De Nederlandse broedpopulatie nam vanaf 1990 af, maar groeide over de laatste twaalf jaar. De getelde watervogels laten eveneens een toename over de laatste twaalf jaar zien. Voedsel, broeden en trek Zwemmen en lopen vaak met de staart omhoog, zodat de witte onderstaart zichtbaar is.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Waterhoen\" → lijstrij sp079 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Moeras Polder Stad en dorp Rivieren Vijvers, sloten en moerassen met dichte oeverbegroeiing. Zoek langs de overgang van dekking naar open water. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Zoet water met dekking langs de oever, ook bij sloten en stadsvijvers."
+  },
+  "panel_text": "Waterhoen Gallinula chloropus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Moeras Polder Stad en dorp Rivieren Vijvers, sloten en moerassen met dichte oeverbegroeiing. Zoek langs de overgang van dekking naar open water. Leefgebied in detail In Nederland Zoet water met dekking langs de oever, ook bij sloten en stadsvijvers. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

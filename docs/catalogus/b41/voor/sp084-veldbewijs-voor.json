@@ -1,0 +1,220 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 75–90 cm Spanwijdte 120–150 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 75–90 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 120–150 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Purperreiger Ardea purpurea · Purple Heron Zomergast Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Purperreiger — Volledige vogel tussen lage oevervegetatie, met lange bruinoranje hals en donkere halsstrepen. Meer kenmerken Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid Zang en roep Vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke reiger met een lange bruinoranje hals en donkere halsstrepen. In vlucht vallen de hoekige halsknik en ver uitstekende tenen op. Herkenningskenmerken Lengte ca. 75–90 cm Spanwijdte 120–150 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Donkere rug en roodbruine hals met zwarte lijnen. Man en vrouw lijken sterk op elkaar. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Jonge vogel met warm geelbruin kleed en minder uitgesproken volwassen koptekening. De foto toont een juveniel in Portugal. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Lange, dunne hals met donkere lengtestrepen bij volwassen vogels. Warme bruine tinten op hals en flanken. In vlucht steken de lange tenen achter het lichaam uit. Let op Bij tegenlicht is de warme kleur lastig te zien. Gebruik de dunne hals, de snavelvorm en het silhouet samen. Kritische determinatieverschillen 1 Hals, snavel en vliegbeeld Helpt Waar kijken Bekijk de hals en snavel van opzij. Let in vlucht op de halsknik en poten. Deze soort Dunnere hals en snavel, vaak een warm bruinoranje hals met donkere strepen. Blauwe Reiger Robuustere bouw, grijzere bovenzijde en een relatief zware snavel. Bruikbaar als Combineer bouw, kleur en houding. Uitzonderingen Bij weinig licht is kleur minder bruikbaar. Jonge vogels missen een deel van de volwassen tekening. Maakt sterker De ver uitstekende tenen ondersteunen herkenning in vlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje lijken sterk op elkaar. Een veldfoto krijgt daarom een neutraal label. Leeftijd Een juveniel is warm geelbruin met minder uitgesproken volwassen kop- en halsstrepen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Alarmroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Donkere rug en roodbruine hals met zwarte lijnen. Man en vrouw lijken sterk op elkaar. Portret · Naar foto + Eigen foto · Volwassen Juveniel Jonge vogel met warm geelbruin kleed en minder uitgesproken volwassen koptekening. De foto toont een juveniel in Portugal. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Lange, dunne hals met donkere lengtestrepen bij volwassen vogels. Warme bruine tinten op hals en flanken. In vlucht steken de lange tenen achter het lichaam uit. Let op Bij tegenlicht is de warme kleur lastig te zien. Gebruik de dunne hals, de snavelvorm en het silhouet samen. Kritische determinatieverschillen 1 Hals, snavel en vliegbeeld Helpt Waar kijken Bekijk de hals en snavel van opzij. Let in vlucht op de halsknik en poten. Deze soort Dunnere hals en snavel, vaak een warm bruinoranje hals met donkere strepen. Blauwe Reiger Robuustere bouw, grijzere bovenzijde en een relatief zware snavel. Bruikbaar als Combineer bouw, kleur en houding. Uitzonderingen Bij weinig licht is kleur minder bruikbaar. Jonge vogels missen een deel van de volwassen tekening. Maakt sterker De ver uitstekende tenen ondersteunen herkenning in vlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje lijken sterk op elkaar. Een veldfoto krijgt daarom een neutraal label. Leeftijd Een juveniel is warm geelbruin met minder uitgesproken volwassen kop- en halsstrepen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Alarmroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse zomergast en broedvogel, vooral in rietrijke gebieden. Trend De Nederlandse broedpopulatie nam zowel vanaf 1980 als in de laatste twaalf jaar toe. Dit betreft broedterritoria, geen wintertelling.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen, en daarnaast onder meer kikkers, waterinsecten en kreeftachtigen. Broeden Maakt een takkennest in kolonies in uitgestrekt oud riet of in wilgenstruiken. Trek Trekt vooral in augustus en september naar Afrika. Voorjaarstrek vindt van maart tot in mei plaats.",
+   "broeden_periode": "apr–jun",
+   "broeden_tegels": "Eieren Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming) Broedduur 25–30 dagen Jongen in nest 45–50 dagen Broedsels per jaar 1 (Sovon)"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · maart, april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Schaars Broeden Broedt hier BROEDEN apr–jun Eieren Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming) Broedduur 25–30 dagen Jongen in nest 45–50 dagen Broedsels per jaar 1 (Sovon) Kolonies in oud riet en wilgenstruweel. Voedsel Vooral vis; ook amfibieën, insecten en andere kleine dieren. Gedrag Jaagt verborgen langs begroeid water; trekt vaak in avond en nacht. Trek Meestal weg in augustus–september naar Afrika; terug in maart–mei. KENNISPROFIEL Status en trend Voorkomen Nederlandse zomergast en broedvogel, vooral in rietrijke gebieden. Trend De Nederlandse broedpopulatie nam zowel vanaf 1980 als in de laatste twaalf jaar toe. Dit betreft broedterritoria, geen wintertelling. Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen, en daarnaast onder meer kikkers, waterinsecten en kreeftachtigen. Broeden Maakt een takkennest in kolonies in uitgestrekt oud riet of in wilgenstruiken. Trek Trekt vooral in augustus en september naar Afrika. Voorjaarstrek vindt van maart tot in mei plaats.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tile",
+    "sd-tile__value"
+   ]
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rietland Moeras Uitgestrekt rietmoeras en begroeide poldersloten. In Nederland vooral een zomergast. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Uitgestrekte rietmoerassen, begroeide oevers en poldersloten met ondiep water."
+  },
+  "panel_text": "Purperreiger Ardea purpurea Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rietland Moeras Uitgestrekt rietmoeras en begroeide poldersloten. In Nederland vooral een zomergast. Leefgebied in detail In Nederland Uitgestrekte rietmoerassen, begroeide oevers en poldersloten met ondiep water. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 75–90 cm Spanwijdte 120–150 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 75–90 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 120–150 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Purperreiger Ardea purpurea · Purple Heron Zomergast Broedvogel 1 / 3 REIGERS Portret Juveniel In vlucht Portret Purperreiger — Volledige vogel tussen lage oevervegetatie, met lange bruinoranje hals en donkere halsstrepen. Meer kenmerken Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid Zang en roep Vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Slanke reiger met een lange bruinoranje hals en donkere halsstrepen. In vlucht vallen de hoekige halsknik en ver uitstekende tenen op. Herkenningskenmerken Lengte ca. 75–90 cm Spanwijdte 120–150 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Donkere rug en roodbruine hals met zwarte lijnen. Man en vrouw lijken sterk op elkaar. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Jonge vogel met warm geelbruin kleed en minder uitgesproken volwassen koptekening. De foto toont een juveniel in Portugal. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "meer_kenmerken": "Meer kenmerken Lange, dunne hals met donkere lengtestrepen bij volwassen vogels. Warme bruine tinten op hals en flanken. In vlucht steken de lange tenen achter het lichaam uit. Let op Bij tegenlicht is de warme kleur lastig te zien. Gebruik de dunne hals, de snavelvorm en het silhouet samen. Kritische determinatieverschillen 1 Hals, snavel en vliegbeeld Helpt Waar kijken Bekijk de hals en snavel van opzij. Let in vlucht op de halsknik en poten. Deze soort Dunnere hals en snavel, vaak een warm bruinoranje hals met donkere strepen. Blauwe Reiger Robuustere bouw, grijzere bovenzijde en een relatief zware snavel. Bruikbaar als Combineer bouw, kleur en houding. Uitzonderingen Bij weinig licht is kleur minder bruikbaar. Jonge vogels missen een deel van de volwassen tekening. Maakt sterker De ver uitstekende tenen ondersteunen herkenning in vlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje lijken sterk op elkaar. Een veldfoto krijgt daarom een neutraal label. Leeftijd Een juveniel is warm geelbruin met minder uitgesproken volwassen kop- en halsstrepen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Alarmroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Donkere rug en roodbruine hals met zwarte lijnen. Man en vrouw lijken sterk op elkaar. Portret · Naar foto + Eigen foto · Volwassen Juveniel Jonge vogel met warm geelbruin kleed en minder uitgesproken volwassen koptekening. De foto toont een juveniel in Portugal. Juveniel · Naar foto + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Meer kenmerken Lange, dunne hals met donkere lengtestrepen bij volwassen vogels. Warme bruine tinten op hals en flanken. In vlucht steken de lange tenen achter het lichaam uit. Let op Bij tegenlicht is de warme kleur lastig te zien. Gebruik de dunne hals, de snavelvorm en het silhouet samen. Kritische determinatieverschillen 1 Hals, snavel en vliegbeeld Helpt Waar kijken Bekijk de hals en snavel van opzij. Let in vlucht op de halsknik en poten. Deze soort Dunnere hals en snavel, vaak een warm bruinoranje hals met donkere strepen. Blauwe Reiger Robuustere bouw, grijzere bovenzijde en een relatief zware snavel. Bruikbaar als Combineer bouw, kleur en houding. Uitzonderingen Bij weinig licht is kleur minder bruikbaar. Jonge vogels missen een deel van de volwassen tekening. Maakt sterker De ver uitstekende tenen ondersteunen herkenning in vlucht. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje lijken sterk op elkaar. Een veldfoto krijgt daarom een neutraal label. Leeftijd Een juveniel is warm geelbruin met minder uitgesproken volwassen kop- en halsstrepen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Alarmroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse zomergast en broedvogel, vooral in rietrijke gebieden. Trend De Nederlandse broedpopulatie nam zowel vanaf 1980 als in de laatste twaalf jaar toe. Dit betreft broedterritoria, geen wintertelling.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen, en daarnaast onder meer kikkers, waterinsecten en kreeftachtigen. Broeden Maakt een takkennest in kolonies in uitgestrekt oud riet of in wilgenstruiken. Trek Trekt vooral in augustus en september naar Afrika. Voorjaarstrek vindt van maart tot in mei plaats.",
+   "broeden_periode": "apr–jun",
+   "broeden_tegels": "Eieren Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming) Broedduur 25–30 dagen Jongen in nest 45–50 dagen Broedsels per jaar 1 (Sovon)"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · maart, april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Schaars Broeden Broedt hier BROEDEN apr–jun Eieren Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming) Broedduur 25–30 dagen Jongen in nest 45–50 dagen Broedsels per jaar 1 (Sovon) Kolonies in oud riet en wilgenstruweel. Voedsel Vooral vis; ook amfibieën, insecten en andere kleine dieren. Gedrag Jaagt verborgen langs begroeid water; trekt vaak in avond en nacht. Trek Meestal weg in augustus–september naar Afrika; terug in maart–mei. KENNISPROFIEL Status en trend Voorkomen Nederlandse zomergast en broedvogel, vooral in rietrijke gebieden. Trend De Nederlandse broedpopulatie nam zowel vanaf 1980 als in de laatste twaalf jaar toe. Dit betreft broedterritoria, geen wintertelling. Voedsel, broeden en trek Voedsel Vangt vooral kleine vissen, en daarnaast onder meer kikkers, waterinsecten en kreeftachtigen. Broeden Maakt een takkennest in kolonies in uitgestrekt oud riet of in wilgenstruiken. Trek Trekt vooral in augustus en september naar Afrika. Voorjaarstrek vindt van maart tot in mei plaats.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tile__value"
+   ]
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Purperreiger\" → lijstrij sp084 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Rietland Moeras Uitgestrekt rietmoeras en begroeide poldersloten. In Nederland vooral een zomergast. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Uitgestrekte rietmoerassen, begroeide oevers en poldersloten met ondiep water."
+  },
+  "panel_text": "Purperreiger Ardea purpurea Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Rietland Moeras Uitgestrekt rietmoeras en begroeide poldersloten. In Nederland vooral een zomergast. Leefgebied in detail In Nederland Uitgestrekte rietmoerassen, begroeide oevers en poldersloten met ondiep water. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}
