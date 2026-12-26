@@ -106,7 +106,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 \*\*\*\*\* B40, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
-\*\*\*\*\*\* Kandidaat B41, inclusief B41-R1; wacht op onafhankelijke eindcontrole.
+\*\*\*\*\*\* B41 inclusief R1, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
 ## Geen gerichte gidsvraag
 

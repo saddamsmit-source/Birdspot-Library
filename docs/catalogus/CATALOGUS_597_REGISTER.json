@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 84,
   "technisch_getoetst": 84,
-  "eigenaar_geaccepteerd": 73,
+  "eigenaar_geaccepteerd": 79,
   "volgende_id": "sp085"
  },
  "batches": [
@@ -960,7 +960,7 @@
    "bereik": "sp079–sp084",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B41_SP079-SP084_2026-12-26_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B41)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "ae28300ad0c3833ff432bdd7009326f63cc48a0a",
    "bewijs": "docs/catalogus/b41/",
@@ -971,11 +971,11 @@
    "bereik": "sp081 t/m sp084",
    "datum": "2026-12-26",
    "dossier": "docs/catalogus/CATALOGUS_B41_SP079-SP084_2026-12-26_DRAFT.md#8",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B41-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "1554122a9d57b3c6ef64ad7e94139dee7cb79e23",
    "bewijs": "docs/catalogus/b41/r1/",
-   "ci": "zie PR-rij B41-R1"
+   "ci": "64/64 op efb92d277003039de3f79a2d884cb23e5b5eadca"
   }
  ],
  "soorten": {
@@ -3121,7 +3121,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   },
   "sp080": {
    "uitkomst": {
@@ -3146,7 +3146,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   },
   "sp081": {
    "uitkomst": {
@@ -3171,7 +3171,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   },
   "sp082": {
    "uitkomst": {
@@ -3193,7 +3193,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   },
   "sp083": {
    "uitkomst": {
@@ -3215,7 +3215,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   },
   "sp084": {
    "uitkomst": {
@@ -3237,7 +3237,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -3574,6 +3574,11 @@
    "datum": "2026-12-26",
    "punt": "B41-R1",
    "besluit": "sp084: label Vliegvlug na bij 45–50 dagen. B41-3: Blauwe Reiger ca. 85–100 cm voorlopig behouden, bronverschil open. B41-7: gewichtstegels sp082 en sp083 verborgen, data bewaard, zolang een geschikt bronbereik ontbreekt. B41 blijft kandidaat"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B41-akkoord",
+   "besluit": "B41 inclusief R1 (sp079–sp084) geaccepteerd als cataloguscheckpoint op efb92d277003039de3f79a2d884cb23e5b5eadca; CI 64/64. Bronvragen en apppunt B41-15 blijven open. B41-14: eierentegel Purperreiger inkorten tot Meestal 4–5, aparte commit. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {

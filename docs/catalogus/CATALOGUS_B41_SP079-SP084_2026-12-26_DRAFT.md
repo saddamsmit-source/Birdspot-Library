@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B41-R1** · kandidaat; §8 gaat voor op §2 en §6 waar ze verschillen |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** (B41 inclusief R1, Kevin, 26-12-2026, §9); §8 gaat voor op §2 en §6 waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `ae28300ad0c3833ff432bdd7009326f63cc48a0a` (B40-akkoord, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -198,3 +198,14 @@ Alleen `weight` is uit `guideReview.dimensions` gehaald. Gewicht en bronvermeldi
 | Bekende basisfouten | r21 (regel 36), r22 (65), r23 (25), r45 (132), r46 (122), `observation_grid` (219), `observation_collection` (130) en `feature_reconciliation` (F06, F07); op kandidaat en basis op dezelfde plek |
 | CI | zie PR-rij B41-R1 |
 | Preview, toestel, ANWB, audio, GBIF | NOT TESTED |
+
+## 9. Eigenaarakkoord B41 inclusief R1 (26-12-2026)
+
+Kevin accepteert sp079 Waterhoen, sp080 Waterral, sp081 Blauwe Reiger, sp082 Kleine Zilverreiger, sp083 Grote Zilverreiger en sp084 Purperreiger als cataloguscheckpoint op `efb92d277003039de3f79a2d884cb23e5b5eadca`. CI op die SHA: 64/64.
+
+- Eigenaar-geaccepteerd: 73 → **79 van 597**. Behandeld: 84.
+- **Blijft open:** alle bronvragen in §6 en §8.4, het bronverschil bij de lengte van de Blauwe Reiger (B41-3) en het apppunt B41-15 (woordafbreking "Verspreiding" op 320 px). Het akkoord sluit geen bronvragen.
+- **B41-14:** Kevin besluit de eierentegel van de Purperreiger in te korten tot "Meestal 4–5". Dat gebeurt in een aparte commit.
+- De ANWB-foto's voor B41 volgen apart; de gidsvragen blijven beschikbaar in `ANWB_GIDSVRAGEN_2026-12-25.md`.
+- B36 (sp054–sp058) blijft kandidaat; B36-1 blijft een apart maatbesluit.
+- Release HOLD: #517, preview, merge en uitrol ongemoeid.
