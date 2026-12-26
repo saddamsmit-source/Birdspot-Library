@@ -6648,6 +6648,17 @@ const DATA = {
    "checked": "2026-12-26",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
+  },
+  "ANWB_IJSVOGEL": {
+   "register": "ANWB",
+   "label": "ANWB Vogelgids — IJsvogel",
+   "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+   "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+   "scope": "Europa",
+   "confirms": "lengte 17–19,5 cm inclusief snavel; aangeleverd door Kevin",
+   "checked": "2026-12-26",
+   "certainty": "middel",
+   "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
   }
  },
  "profiles": {
@@ -21644,7 +21655,15 @@ const DATA = {
         "max": 17
        }
       ],
-      "note": "Twee uitgevers met een bereik; gemiddeld 16–18,25 cm."
+      "note": "Twee uitgevers met een bereik; gemiddeld 16–18,25 cm.",
+      "excluded": [
+       {
+        "source": "ANWB_IJSVOGEL",
+        "min": 17,
+        "max": 19.5,
+        "reason": "Extra bron, nog niet meegerekend: het bereik is gelijk aan dat van Vogelbescherming (mogelijk gedeelde herkomst) en meerekenen geeft ca. 16–19 cm. Wacht op eigenaarbesluit B40-12."
+       }
+      ]
      }
     ]
    },
@@ -21721,8 +21740,9 @@ const DATA = {
    ],
    "open": [
     "Broedduur: Vogelbescherming 19–21 dagen, Sovon 18–21; de app volgt Sovon. Sovon noemt geen aantal eieren.",
-    "Einde broedperiode: Sovon schrijft \"diep in de zomer\"; de maandbalk loopt daarom tot en met augustus.",
-    "Spanwijdte 24–26 cm: alleen Vogelbescherming; niet zichtbaar. Gewicht: geen bereik."
+    "Einde broedperiode: Sovon schrijft \"diep in de zomer\" zonder maand. Dat de maandbalk tot en met augustus loopt, is een benadering.",
+    "Spanwijdte 24–26 cm: alleen Vogelbescherming; niet zichtbaar. Gewicht: geen bereik.",
+    "Lengte: ANWB geeft 17–19,5 cm inclusief snavel, gelijk aan Vogelbescherming. Apart meegeteld wordt het ca. 16–19 cm; als één herkomst blijft het ca. 16–18 cm. Besluit B40-12."
    ]
   },
   "sp106": {

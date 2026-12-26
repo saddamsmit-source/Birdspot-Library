@@ -2,12 +2,12 @@
 
 Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **titel, editie en ISBN**, en per antwoord het **paginanummer** en de **exacte tekst of een foto** van de passage.
 
-- Van tien soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf, Fluiter, Goudhaantje, Vuurgoudhaan, Boomklever, Boomkruiper, Gele Kwikstaart en Boomleeuwerik (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 68 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
+- Van dertien soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf, Fluiter, Goudhaantje, Vuurgoudhaan, Boomklever, Boomkruiper, Gele Kwikstaart, Boomleeuwerik, Waterpieper, IJsvogel en Dodaars (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 65 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
 - Hieronder staan alleen vragen waar de geraadpleegde bronnen een gat laten. Staat iets niet in de gids, noteer dan "niet vermeld"; dat sluit de vraag ook.
 - Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
 - **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
 
-**Teller: 94 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37, 3 uit B38 na R1 5 uit B39 na R1 en 6 uit B40; B39-6, B39-9 en B39-13 zijn als gidsvraag beantwoord; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
+**Teller: 92 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37, 3 uit B38 na R1, 5 uit B39 na R1 en 4 uit B40 na R1; B40-5 en B40-12 zijn als gidsvraag beantwoord; B39-6, B39-9 en B39-13 zijn als gidsvraag beantwoord; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
 
 ## Verwerkt op 25-12 en 26-12-2026
 
@@ -23,6 +23,9 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp066 Boomkruiper *** | B38-6 gidsvraag beantwoord, bevestigd; B38-9 open | Zang 1–2 seconden, regelmatig, ongeveer gelijke toonhoogte; Taigaboomkruiper 2–3 seconden, dalend met triller; imitatie. Lengte 12–13,5 cm | Jeugdkleed (B38-9); spanwijdte en gewicht (B38-7) | editie, ISBN, paginanummer |
 | sp069 Gele Kwikstaart **** | B39-6 gidsvraag beantwoord, **bevestigd** | p. 280: vrouwtje vooral op de borst valer; onvolwassen vogel in het najaar licht beigewit met weinig of geen geel. p. 281 (plaat): juveniel met donkere tekening aan keel en bovenborst, geen vaste smalle band. Lengte 15–16 cm | Spanwijdte en gewicht (B39-7). Lengte verwerkt: ca. 15–16 cm (besluit B39-16, 26-12-2026) | editie, ISBN |
 | sp071 Boomleeuwerik **** | B39-9 en lengtevraag B39-13 beantwoord, **bevestigd** | p. 260: lengte 13,5–15 cm. p. 261 (plaat): geen expliciet als juveniel aangeduide vogel; alleen algemene herkenning | Spanwijdte en gewicht (B39-7) | editie, ISBN |
+| sp074 Waterpieper ***** | B40-5 beantwoord, **bevestigd** | p. 274 en plaat: geen apart jeugdkleed (jeugdkleed komt uit BZH). Poten meestal donker, in winterkleed soms vrij licht. Lengte 15,5–17 cm | Spanwijdte en gewicht (B40-8) | editie, ISBN |
+| sp075 IJsvogel ***** | B40-12 gidsvraag beantwoord, **bevestigd** | Lengte 17–19,5 cm inclusief snavel | Spanwijdte en gewicht (B40-8). **B40-12 (lengte) is een besluit**, geen gidsvraag | editie, ISBN, paginanummer |
+| sp076 Dodaars ***** | lengtevraag B40-1 en snavelvlek B40-7 beantwoord, **bevestigd**; B40-7 deels | Lengte 23–29 cm. Winterplaat: lichte vlek bij de snavelbasis | Komt de beschrijving van de jonge vogel (strepen achter en onder het oog, geelroze snavelbasis) van de ANWB-plaat? Eerste winter en dons jong (B40-7); spanwijdte en gewicht (B40-8) | editie, ISBN, paginanummer |
 
 ## A. Herkenning, kleed en geluid
 
@@ -71,8 +74,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp070 Veldleeuwerik **** | juveniel | Hoe herken je een jonge vogel? | B39-8 |
 | sp072 Graspieper **** | juveniel | Verschilt een jonge vogel zichtbaar van een volwassen vogel? | B39-10 |
 | sp073 Boompieper ***** | juveniel | Hoe ziet een jonge vogel eruit? | B40-6 |
-| sp074 Waterpieper ***** | juveniel, poten | Hoe ziet een jonge vogel eruit? Welke pootkleur staat erbij? | B40-5 |
-| sp076 Dodaars ***** | winterkleed, juveniel | Verdwijnt de lichte snavelvlek in de winter? Hoe ziet een jonge vogel eruit? | B40-7 |
+| sp076 Dodaars ***** | stadia | Hoe worden een vogel in de eerste winter en een dons jong beschreven? Staat de jonge vogel op de plaat? | B40-7 |
 
 ## B. Gedrag en voedsel
 
@@ -87,7 +89,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 | Maat | Soorten | Codes |
 |---|---|---|
-| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel, sp075 IJsvogel, sp076 Dodaars, sp077 Fuut ***** | B07-1, B10-2, B18-1, B20-1, B34-11, B40-1, B40-12 |
+| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel, sp077 Fuut ***** | B07-1, B10-2, B18-1, B20-1, B34-11, B40-1 |
 | Spanwijdte | sp013 Bosuil, sp015 Ransuil, sp026 Gaai, sp027 Raaf, sp028 Notenkraker, sp035 Vink, sp036 Groenling | B07-1, B09-1, B20-2, B21-2, B22-2, B29-2, B30-2 |
 | Gewicht | sp003 Holenduif, sp011 Zwarte Wouw (vrouw), sp012 Kerkuil, sp013 Bosuil, sp014 Steenuil, sp016–sp020 spechten, sp022 Zwarte Kraai, sp035 Vink, sp036 Groenling, sp045 Merel | B01-6, B05-4, B06-1, B07-2, B08-1, B10-1, B11-3, B12-2, B13-2, B14-4, B16-1, B29-1, B30-1 |
 | Spanwijdte en gewicht | sp029–sp034 mezen, sp038 Sijs, sp044 Ringmus, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, **sp052 Blauwborst**, sp053 Roodborsttapuit, sp054–sp058 *, sp059–sp062 **, sp063–sp066 ***, sp067–sp072 ****, sp073–sp078 ***** | B20-1, B32-1, B32-2, B34-1, B34-8, B34-12, B34-15, B35-10, B35-16, B36-10, B36-12, B37-4, B38-7, B39-7, B40-8 |

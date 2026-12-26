@@ -1,6 +1,6 @@
 {
   "_note": "Seizoensverenkleed per soort (broedkleed, winterkleed, eclips). Toegepast door tools/species/apply_plumage.py. Bron: veldgidskennis; zie docs/data/METHODE.md.",
-  "Tachybaptus ruficollis": {"breeding": "Donkerbruin, met roodbruine wangen en hals en een opvallende witgele vlek aan de snavelbasis", "winter": "Donkerbruin van boven; wangen, hals, flanken en onderzijde lichtbruin of beige. De lichte snavelvlek ontbreekt."},
+  "Tachybaptus ruficollis": {"breeding": "Donkerbruin, met roodbruine wangen en hals en een opvallende witgele vlek aan de snavelbasis", "winter": "Donkerbruin van boven; wangen, hals, flanken en onderzijde lichtbruin of beige. In winterkleed kan een lichte vlek bij de snavelbasis zichtbaar zijn."},
   "Podiceps cristatus": {"breeding": "Opvallende zwarte kopveren en roodbruine, zwartgerande kraag.", "winter": "Witte wangen en voorhals; de opvallende zomerkraag ontbreekt."},
   "Phalacrocorax carbo": {"breeding": "Witte dijvlekken en meer wit rond kop en hals; dit sierkleed verdwijnt tijdens het broedseizoen.", "winter": "Donkerder kop en hals, zonder de opvallende witte dijvlekken van het prachtkleed."},
   "Ardea cinerea": {},

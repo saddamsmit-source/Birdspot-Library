@@ -1076,7 +1076,7 @@ export const LIFE = Object.freeze({
  },
  "sp075": {
   "breeding": {
-   "period": "Eind maart tot diep in de zomer; pieken half april, half juni en begin juli",
+   "period": "Eileg van eind maart tot diep in de zomer; pieken half april, half juni en begin juli",
    "nest": "Zelf gegraven gang van minstens een halve meter, in een steile oever, een wortelkluit of een kunstmatige broedwand",
    "eggs": "6–7",
    "incubation": "18–21 dagen",

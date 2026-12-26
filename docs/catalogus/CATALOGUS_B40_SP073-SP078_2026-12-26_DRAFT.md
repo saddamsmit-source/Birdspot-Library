@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B40-R1** · kandidaat; §8 gaat voor op §1, §2, §6 en §7 waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `d38cea83f55d76a5afb2c811893ff0b9051da716` (B14-bundel, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -142,3 +142,75 @@ Periode is de eileg volgens Sovon; bij verschil volgen de broedgegevens Sovon.
 4. **Dodaars**: verdwijnt de lichte snavelvlek in de winter, hoe ziet een jonge vogel eruit en welke lengte staat erbij? (B40-7, B40-1)
 5. **Fuut**: welke lengte staat erbij? (B40-1)
 6. **Meerkoet en de andere vijf**: spanwijdte en gewicht, als die er staan (B40-8)
+
+## 8. B40-R1 · Waterpieper, IJsvogel en Dodaars (26-12-2026)
+
+Basis en herstelpunt: `9c53cecb9d8d362f7140af4bcf800225f37f4b29` (B40). ANWB-gegevens aangeleverd door Kevin; Claude heeft de pagina's niet zelf gezien. **Editie en ISBN ontbreken**, net als de paginanummers van Dodaars en IJsvogel. BZH Waterpieper (10141) is gelezen in een kopie van 25-12-2026; de notitie in §1 dat BZH geen Waterpieper-pagina had, gold alleen voor het toen geprobeerde adres. BZH Dodaars (00070) is opnieuw gelezen.
+
+### 8.1 Wijzigingen
+
+| Soort | Veld | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| sp074 | Juveniel | Gestreepter | In het jeugdkleed is de borst gestreept. | BZH p. 2, Ageing |
+| sp075 | Leefwijze, periode | Eind maart tot diep in de zomer; pieken … | **Eileg van** eind maart tot diep in de zomer; pieken … | Sovon |
+| sp076 | Lengte | ca. 25–29 cm | **ca. 24–29 cm** | VB, BZH, ANWB |
+| sp076 | Winterkleed | De lichte snavelvlek ontbreekt. | In winterkleed kan een lichte vlek bij de snavelbasis zichtbaar zijn. | ANWB-winterplaat |
+| sp076 | Juveniel | resten van strepen op kop en hals, lichtbruine wangen, oranje snavel | korte donkere strepen achter en onder het oog, lichtbruine wangen, geelroze snavelbasis | aangeleverd door Kevin; wangen BZH |
+
+- **Waterpieper, gestreepte borst.** Dit beschrijft het kleed en is geen leeftijdskenmerk: BZH noemt ook in winterkleed een witachtige borst met duidelijke strepen.
+- **IJsvogel, maandbalk.** Sovon noemt geen eindmaand. Dat de balk tot en met augustus loopt, is een **benadering**.
+
+### 8.2 Lengte volgens norm v1.12 §1.1
+
+| Soort | VB | BZH | NABU | ANWB | Gemiddelde | Uitkomst |
+|---|---|---|---|---|---|---|
+| sp074 | 15–17 | 16–17 | 16–17 | 15,5–17 | 15,63–17 | ca. 16–17 cm, **ongewijzigd** |
+| sp076 | 25–29 | 25–29 | — | 23–29 | 24,33–29 | **ca. 24–29 cm** |
+
+**Dodaars, bronherkomst.** VB en BZH geven hetzelfde bereik; een gedeelde herkomst is niet aangetoond en niet uitgesloten. De uitkomst hangt daar niet van af: tellen die twee als één bron, dan is het gemiddelde 24–29 en dus ook ca. 24–29 cm. De ANWB wijkt af en is dus geen kopie van dat bereik. Geen maatbesluit nodig.
+
+**IJsvogel (B40-12): tegel niet gewijzigd, besluit gevraagd**
+
+| Lezing | Bereiken | Gemiddelde | Uitkomst |
+|---|---|---|---|
+| Huidig, of VB en ANWB als één herkomst | 17–19,5; BZH 15–17 | 16–18,25 | ca. 16–18 cm |
+| ANWB telt apart mee | VB 17–19,5; ANWB 17–19,5; BZH 15–17 | 16,33–18,67 | **ca. 16–19 cm** |
+
+**Advies: ca. 16–19 cm.** Bij de Gele Kwikstaart (B39-16) telde een gelijk ANWB-bereik ook als afzonderlijke bron. Bij Dodaars en Waterpieper wijkt de ANWB af van VB, dus de gids neemt VB niet standaard over. ANWB vermeldt "inclusief snavel"; of VB en BZH ook zo meten, is niet vastgelegd. Tot het besluit staat ANWB met reden onder `excluded`.
+
+### 8.3 Dodaars: stadia apart
+
+| Stadium | Wat is vastgelegd | Waar |
+|---|---|---|
+| Dons jong | niet beschreven in de gelezen bronnen | niet in de app; open |
+| Juveniel | korte donkere strepen achter en onder het oog, geelroze snavelbasis. BZH: resten van donkere of witte strepen op zijkant kop en hals, oranje snavel, donker oog | kleedkaart Juveniel |
+| Eerste winter | BZH: lijkt op volwassen winterkleed, soms met donsresten op de rug of bleke streepresten op kop en hals; oog dofrood | alleen dossier |
+| Volwassen winterkleed | ANWB-plaat: lichte vlek bij de snavelbasis. **BZH: geen gele mondhoek in de winter** | kleedkaart Winterkleed; verschil open |
+
+### 8.4 Stand per deelvraag
+
+| Code | Deelvraag | Stand |
+|---|---|---|
+| B40-1 | lengte Dodaars | **bevestigd**: ca. 24–29 cm; herkomst VB en BZH onbekend, zonder effect op de uitkomst |
+| B40-1 | lengte Fuut | **open**: tegel blijft ca. 45–50 cm |
+| B40-5 | juveniel Waterpieper | **bevestigd** met BZH; ANWB p. 274 en de plaat geven geen apart jeugdkleed |
+| B40-5 | pootkleur Waterpieper | **bevestigd** (ANWB): meestal donker, in winterkleed soms vrij licht. Zie B40-16 |
+| B40-7 | snavelvlek winter Dodaars | **bevestigd** met de ANWB-plaat; bronverschil met BZH open |
+| B40-7 | juveniel Dodaars | verwerkt; **bron van de aangeleverde beschrijving** (ANWB-plaat of andere bron) nog vastleggen. BZH noemt de snavel oranje |
+| B40-7 | eerste winter en dons jong | **open**; niet in de app |
+| B40-9 | label "Algemeen" Dodaars | **open**, apart besluit |
+| B40-11 | einde eileg IJsvogel | formulering volgt Sovon; maandbalk is een benadering |
+| B40-12 | lengte IJsvogel | gidsvraag **bevestigd**; **besluit gevraagd** |
+| **B40-16** | pootkleur in de app | nieuw, open: de Waterpieper-kaart zegt "donkere poten" en "donkergrijze poten". Volgens de ANWB kunnen ze in winterkleed vrij licht zijn. Niet gewijzigd, buiten de opdracht. Advies: "meestal donkere poten" |
+
+### 8.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b40/r1/diff597.json`) | alleen sp074, sp075 en sp076; Leefwijze en profiel alleen sp075; suggesties en kaart gelijk |
+| Vergelijkingen | 211 = 211 blokken, 0 wijzigingen; paneelteksten vóór = ná |
+| 320 en 390 px, vóór en ná | 24 schermen en 8 trajecten per stand: 0 paginafouten, geen overflow; nieuwe teksten zichtbaar, oude weg |
+| Schermbewijs | 112 PNG's in `b40/r1/schermbewijs-b40-r1.zip`, uitpakcontrole akkoord |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator | zelfde zeventien als §5: 11 PASS; dezelfde zes falen als op de basis, op dezelfde plek (B40-15) |
+| CI | zie PR-rij B40-R1 |

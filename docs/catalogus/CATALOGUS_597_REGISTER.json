@@ -931,7 +931,18 @@
    "release": "HOLD",
    "basis": "d38cea83f55d76a5afb2c811893ff0b9051da716",
    "bewijs": "docs/catalogus/b40/",
-   "ci": "zie PR-rij B40"
+   "ci": "64/64 op 9c53cecb9d8d362f7140af4bcf800225f37f4b29"
+  },
+  {
+   "id": "B40-R1",
+   "bereik": "sp074, sp075 en sp076",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B40_SP073-SP078_2026-12-26_DRAFT.md#8",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B40-R1)",
+   "release": "HOLD",
+   "basis": "9c53cecb9d8d362f7140af4bcf800225f37f4b29",
+   "bewijs": "docs/catalogus/b40/r1/",
+   "ci": "zie PR-rij B40-R1"
   }
  ],
  "soorten": {
@@ -2947,7 +2958,7 @@
   "sp074": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §2.2",
-    "maten": "lengte ca. 16–17 cm (VB, NABU); norm v1.12; overige maten VERBORGEN (B40-8)",
+    "maten": "lengte ca. 16–17 cm (VB, BZH, NABU, ANWB), ongewijzigd; norm v1.12; overige maten VERBORGEN (B40-8)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
     "status": "wintergast; 5.000–10.000 vogels (VB), alleen in dossier; statusveld ongewijzigd",
@@ -2955,22 +2966,22 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "p. 274 verwerkt (aangeleverd door Kevin 26-12-2026); editie en ISBN ONTBREKEN"
    },
    "open": [
     "B40-3",
-    "B40-5",
     "B40-8",
     "B40-10",
     "B40-14",
-    "B01-8"
+    "B01-8",
+    "B40-16"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp075": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §2.2",
-    "maten": "lengte ca. 16–18 cm (VB, BZH), ongewijzigd; norm v1.12; overige maten VERBORGEN (B40-8)",
+    "maten": "lengte ca. 16–18 cm ongewijzigd; BESLUIT B40-12 (advies ca. 16–19 cm); norm v1.12; overige maten VERBORGEN (B40-8)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "AANGEVULD",
     "status": "950–1.100 paren (2024); statusveld ongewijzigd",
@@ -2978,7 +2989,7 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "lengte verwerkt (aangeleverd door Kevin 26-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B40-4",
@@ -2988,12 +2999,12 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp076": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §2.2",
-    "maten": "lengte ca. 25–29 cm (VB, BZH; herkomst B40-1); spanwijdte 40–45 cm behouden (alleen VB); norm v1.12; overige maten VERBORGEN (B40-8)",
+    "maten": "lengte ca. 24–29 cm (VB, BZH, ANWB); spanwijdte 40–45 cm behouden (alleen VB); norm v1.12; gewicht VERBORGEN (B40-8)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
     "status": "2.100–3.000 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
@@ -3001,10 +3012,9 @@
     "vergelijkingen": "geen blok (B40-10)",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "lengte en winterplaat verwerkt (aangeleverd door Kevin 26-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
-    "B40-1",
     "B40-4",
     "B40-7",
     "B40-8",
@@ -3014,7 +3024,7 @@
     "B40-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B40 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B40-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp077": {
    "uitkomst": {
@@ -3093,7 +3103,9 @@
   "B38-8 voor sp063 (vrouwtje en juveniel bevestigd met ANWB Vogelgids; editie en pagina ontbreken; sp064 blijft deels open; B38-R1, 25-12-2026)",
   "B39-9 (jeugdkleed Boomleeuwerik met BZH 09740 p. 1; B39-R1, 26-12-2026)",
   "B39-16 (lengte Gele Kwikstaart ca. 15–16 cm, eigenaarbesluit; B39-R2, 26-12-2026)",
-  "B39-17 (weinig of geen geel gekoppeld aan onvolwassen vogels in het najaar; B39-R2, 26-12-2026)"
+  "B39-17 (weinig of geen geel gekoppeld aan onvolwassen vogels in het najaar; B39-R2, 26-12-2026)",
+  "B40-5 (jeugdkleed Waterpieper met BZH 10141 p. 2; pootkleur met ANWB p. 274; B40-R1, 26-12-2026)",
+  "B40-1 voor sp076 (lengte Dodaars ca. 24–29 cm; sp077 Fuut blijft open; B40-R1, 26-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
