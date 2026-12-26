@@ -964,7 +964,18 @@
    "release": "HOLD",
    "basis": "ae28300ad0c3833ff432bdd7009326f63cc48a0a",
    "bewijs": "docs/catalogus/b41/",
-   "ci": "zie PR-rij B41"
+   "ci": "64/64 op 1554122a9d57b3c6ef64ad7e94139dee7cb79e23"
+  },
+  {
+   "id": "B41-R1",
+   "bereik": "sp081 t/m sp084",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B41_SP079-SP084_2026-12-26_DRAFT.md#8",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B41-R1)",
+   "release": "HOLD",
+   "basis": "1554122a9d57b3c6ef64ad7e94139dee7cb79e23",
+   "bewijs": "docs/catalogus/b41/r1/",
+   "ci": "zie PR-rij B41-R1"
   }
  ],
  "soorten": {
@@ -3110,7 +3121,7 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp080": {
    "uitkomst": {
@@ -3135,12 +3146,12 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp081": {
    "uitkomst": {
     "herkenning": "BEVESTIGD, zie dossier §2.2",
-    "maten": "lengte ca. 85–100 cm ongewijzigd (B41-3); spanwijdte ca. 175–195 cm behouden, VB 110–145 vastgelegd (B41-2); norm v1.12",
+    "maten": "lengte ca. 85–100 cm ongewijzigd (besluit B41-3, bronverschil open); spanwijdte ca. 175–195 cm behouden, VB 110–145 vastgelegd (B41-2); norm v1.12",
     "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "AANGEVULD",
     "status": "11.000–12.000 paren (2025); statusveld ongewijzigd",
@@ -3160,12 +3171,12 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp082": {
    "uitkomst": {
     "herkenning": "BEVESTIGD, zie dossier §2.2",
-    "maten": "lengte ca. 55–65 cm, ongewijzigd; spanwijdte 88–106 cm behouden (alleen VB); gewicht B41-7; norm v1.12",
+    "maten": "lengte ca. 55–65 cm, ongewijzigd; spanwijdte 88–106 cm behouden (alleen VB); gewicht VERBORGEN (besluit B41-7); norm v1.12",
     "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "AANGEVULD",
     "status": "130–150 paren (2025); statusveld ongewijzigd",
@@ -3182,12 +3193,12 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp083": {
    "uitkomst": {
     "herkenning": "BEVESTIGD, zie dossier §2.2",
-    "maten": "lengte ca. 85–100 cm, ongewijzigd; spanwijdte 140–170 cm behouden (alleen VB); gewicht B41-7; norm v1.12",
+    "maten": "lengte ca. 85–100 cm, ongewijzigd; spanwijdte 140–170 cm behouden (alleen VB); gewicht VERBORGEN (besluit B41-7); norm v1.12",
     "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
     "kennisprofiel": "AANGEVULD",
     "status": "570–630 paren (2025); statusveld ongewijzigd",
@@ -3204,13 +3215,13 @@
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp084": {
    "uitkomst": {
     "herkenning": "BEVESTIGD, zie dossier §2.2",
     "maten": "lengte ca. 75–90 cm, ongewijzigd; spanwijdte 120–150 cm behouden (alleen VB); norm v1.12",
-    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4; label \"Vliegvlug na\" (B41-R1, §8.1)",
     "kennisprofiel": "AANGEVULD",
     "status": "1.400–1.475 paren (2025); statusveld ongewijzigd",
     "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
@@ -3220,12 +3231,13 @@
     "anwb": "NOT TESTED"
    },
    "open": [
+    "B41-14",
     "B41-5",
     "B41-8",
     "B41-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B41 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B41 inclusief B41-R1 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -3557,6 +3569,11 @@
    "datum": "2026-12-26",
    "punt": "B40-akkoord",
    "besluit": "B40 inclusief R1 en R2 (sp073–sp078) geaccepteerd als cataloguscheckpoint op 5848bd4f8c60e888191c1c4717a75774685a53c2; CI 64/64. B40-1 (Fuut), B40-9, B40-18 en overige bronvragen blijven open. B36 en B36-1 apart. #517, preview, merge en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B41-R1",
+   "besluit": "sp084: label Vliegvlug na bij 45–50 dagen. B41-3: Blauwe Reiger ca. 85–100 cm voorlopig behouden, bronverschil open. B41-7: gewichtstegels sp082 en sp083 verborgen, data bewaard, zolang een geschikt bronbereik ontbreekt. B41 blijft kandidaat"
   }
  ],
  "vast_testadres": {

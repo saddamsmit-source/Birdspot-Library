@@ -7,7 +7,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 - Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
 - **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
 
-**Teller: 97 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37, 3 uit B38 na R1, 5 uit B39 na R1 4 uit B40 na R2 en 5 uit B41; B40-5 en B40-12 zijn als gidsvraag beantwoord; B39-6, B39-9 en B39-13 zijn als gidsvraag beantwoord; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
+**Teller: 97 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37, 3 uit B38 na R1, 5 uit B39 na R1, 4 uit B40 na R2 en 5 uit B41; B40-5 en B40-12 zijn als gidsvraag beantwoord; B39-6, B39-9 en B39-13 zijn als gidsvraag beantwoord; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
 
 ## Verwerkt op 25-12 en 26-12-2026
 
@@ -106,7 +106,7 @@ Stand 26-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 \*\*\*\*\* B40, geaccepteerd op 26-12-2026; de bronvragen blijven open.
 
-\*\*\*\*\*\* Kandidaat B41, wacht op onafhankelijke eindcontrole.
+\*\*\*\*\*\* Kandidaat B41, inclusief B41-R1; wacht op onafhankelijke eindcontrole.
 
 ## Geen gerichte gidsvraag
 

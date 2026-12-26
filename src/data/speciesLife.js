@@ -1225,6 +1225,7 @@ export const LIFE = Object.freeze({
    "incubation": "25–30 dagen",
    "fledging": "45–50 dagen",
    "broods": "1 (Sovon)",
+   "fledgingLabel": "Vliegvlug na",
    "months": "apr-jun"
   },
   "diet": "Vooral vis; ook amfibieën, insecten en andere kleine dieren.",

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B41** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B41-R1** · kandidaat; §8 gaat voor op §2 en §6 waar ze verschillen |
 | Datum | 26-12-2026 |
 | Basis en herstelpunt | `ae28300ad0c3833ff432bdd7009326f63cc48a0a` (B40-akkoord, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -136,3 +136,65 @@ Porseleinhoen, Kwak, Lepelaar, Roerdomp en Koereiger zijn niet opnieuw onderzoch
 4. **Alle zes**: spanwijdte en gewicht, als die er staan (B41-8)
 
 Noteer ook editie, ISBN en paginanummer.
+
+## 8. B41-R1 · Purperreiger, Blauwe Reiger en zilverreigers (26-12-2026)
+
+Basis en herstelpunt: `1554122a9d57b3c6ef64ad7e94139dee7cb79e23` (B41). Akkoord van Kevin op 26-12-2026 op de drie punten hieronder.
+
+### 8.1 sp084 Purperreiger · vliegvlugge leeftijd
+
+| | Oud | Nieuw |
+|---|---|---|
+| Label op de kaart | Jongen in nest | **Vliegvlug na** (soortspecifiek veld `fledgingLabel`) |
+| Waarde | 45–50 dagen | 45–50 dagen, ongewijzigd |
+
+Sovon noemt circa 20 dagen voor de nestjongperiode en 45–50 dagen tot vliegvlug. B41 noemde deze rij in §2.4 "ongewijzigd"; de fout in het label was toen gemist. Het gedeelde label "Jongen in nest" en het voorstel B41-10 zijn niet aangeraakt.
+
+### 8.2 sp081 Blauwe Reiger · B41-3: eigenaarbesluit
+
+**Ca. 85–100 cm blijft voorlopig staan. Het bronverschil blijft open.**
+
+| Bron | Lengte | Stand op 26-12-2026 |
+|---|---|---|
+| Vogelbescherming | 80–102 cm | gelezen |
+| MME | 90–98 cm | gelezen |
+| Beiers Wildtierportal | 90–98 cm | aangeleverd door Kevin; pagina niet zelf gevonden of gelezen |
+| Blasco-Zumeta & Heinze | 90–98 cm | gelezen |
+| RSPB | 90–98 cm | raadpleging 11-11-2026; pagina toont nu geen maten (B41-11) |
+
+Spanwijdte ca. 175–195 cm is ongewijzigd (B41-2).
+
+### 8.3 sp082 Kleine en sp083 Grote Zilverreiger · B41-7: eigenaarbesluit
+
+| Soort | In de data bewaard | BTO, opnieuw gelezen 26-12-2026 | Tegel |
+|---|---|---|---|
+| sp082 | Ca. 450 g | 450 g, losse waarde | **verborgen** |
+| sp083 | Ca. 875 g | 872,5 g, losse waarde | **verborgen** |
+
+Alleen `weight` is uit `guideReview.dimensions` gehaald. Gewicht en bronvermelding staan nog in de data. De tegels blijven verborgen zolang een geschikt bronbereik ontbreekt.
+
+### 8.4 Stand
+
+| Code | Stand |
+|---|---|
+| B41-3 | besloten: ca. 85–100 cm voorlopig behouden; **bronverschil open** |
+| B41-7 | besloten: gewichtstegels verborgen; **bronbereik open** (B41-8) |
+| B41-10 | ongewijzigd open voorstel; Purperreiger is per soort opgelost |
+| **B41-14** | nieuw, open: bij de Purperreiger is "Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming)" te lang voor de eierentegel; op 390 px raakt het woord Vogelbescherming de rand. Bestond al vóór R1. Voorstel: de tegel inkorten tot "Meestal 4–5" en het bereik in het kennisprofiel houden |
+| **B41-15** | nieuw, open: op 320 px breekt het woord "Verspreiding" in de tegel af als "Verspreidin-g". Gedeelde appweergave, bestond al; hoort bij de appcode |
+| Overige | B41-1, B41-2, B41-4 t/m B41-6, B41-8, B41-9, B41-11 t/m B41-13 ongewijzigd open |
+
+### 8.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b41/r1/diff597.json`) | records: sp081 alleen bronnotitie; sp082 en sp083 alleen datum, zichtbare maten en bronnotitie. Leefwijze: alleen sp084. Profielen: alleen `open` bij sp081–sp084. Suggesties en kaart gelijk |
+| Vergelijkingen | 0 wijzigingen; paneelteksten vóór = ná |
+| 320 en 390 px, vóór en ná | 32 soortkaartschermen en 48 trajecten per stand: 0 paginafouten, geen overflow van het scherm. "Vliegvlug na 45–50 dagen", ca. 85–100 cm en de maattegels zonder gewicht bevestigd op beide breedtes |
+| Schermbewijs | 200 PNG's in `b41/r1/schermbewijs-b41-r1.zip`, uitpakcontrole akkoord |
+| `build_knowledge.py --check` | OK, 108 profielen, 605 bronnen |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator | 21 tests volledig opnieuw: **13 PASS, 8 FAIL**; dezelfde acht falen op de basis `1554122a` |
+| Bekende basisfouten | r21 (regel 36), r22 (65), r23 (25), r45 (132), r46 (122), `observation_grid` (219), `observation_collection` (130) en `feature_reconciliation` (F06, F07); op kandidaat en basis op dezelfde plek |
+| CI | zie PR-rij B41-R1 |
+| Preview, toestel, ANWB, audio, GBIF | NOT TESTED |

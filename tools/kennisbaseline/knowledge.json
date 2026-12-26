@@ -18327,7 +18327,7 @@
     "open": [
       "Broedgegevens: Vogelbescherming 4–6 eieren en 23–28 dagen broeden, Sovon 4–5 en 25–28; de app volgt Sovon.",
       "De RSPB-pagina toonde op 26-12-2026 in de gelezen kopie geen maten; de waarden komen uit de raadpleging van 11-11-2026.",
-      "Lengte: Blasco-Zumeta & Heinze en MME noemen net als RSPB 90–98 cm. Alle vier de bereiken apart meetellen geeft 87,5–99 cm en na afronding ca. 90–100; mogelijk gedeelde herkomst, daarom blijft ca. 85–100 staan tot een besluit."
+      "Lengte (B41-3): eigenaarbesluit 26-12-2026, ca. 85–100 cm voorlopig behouden. Bronverschil open: Vogelbescherming 80–102 cm; MME, RSPB en Blasco-Zumeta & Heinze 90–98 cm, net als het Beierse Wildtierportal volgens opgave van Kevin."
     ]
   },
   "sp099": {
@@ -26088,7 +26088,8 @@
     "open": [
       "Juvenielenrol: iNaturalist vermeldt Juvenile, maar afwezige sierveren alleen onderscheiden geen volwassen wintervogel. Onafhankelijke leeftijdscontrole en goed zicht op snavel/poten blijven open.",
       "Broedduur: Sovon ongeveer 22 dagen, Vogelbescherming 21–25; de app toont het bereik.",
-      "Winter: Sovon meldt dat broedvogels in Nederland of niet ver weg overwinteren, Vogelbescherming dat bij strenge winters bijna alle vogels naar Afrika trekken."
+      "Winter: Sovon meldt dat broedvogels in Nederland of niet ver weg overwinteren, Vogelbescherming dat bij strenge winters bijna alle vogels naar Afrika trekken.",
+      "Gewicht (B41-7): BTO geeft 450 g als losse waarde. De tegel blijft verborgen zolang een geschikt bronbereik ontbreekt."
     ]
   },
   "sp083": {
@@ -26285,7 +26286,8 @@
     "open": [
       "Europese juvenielenfoto ontbreekt: de eerdere nestfoto uit Californië is in F3-R23 ingetrokken wegens geografische/taxonomische scope. Bestand en brongegevens bewaard; geen onafhankelijke determinatie van de Amerikaanse vorm geclaimd.",
       "Eieren: Vogelbescherming 3–4, Sovon 3–5; periode: april–juni en eileg in mei. De app volgt Sovon en noemt het broedseizoen apart.",
-      "Jongen: Vogelbescherming volgroeid na 40–60 dagen, Sovon ongeveer 45 dagen in het nest."
+      "Jongen: Vogelbescherming volgroeid na 40–60 dagen, Sovon ongeveer 45 dagen in het nest.",
+      "Gewicht (B41-7): BTO geeft 872,5 g als losse waarde. De tegel blijft verborgen zolang een geschikt bronbereik ontbreekt."
     ]
   },
   "sp084": {
@@ -26472,7 +26474,8 @@
     ],
     "discrepancies": [],
     "open": [
-      "Eieren: Vogelbescherming 2–8, Sovon meestal 4–5; de app noemt beide."
+      "Eieren: Vogelbescherming 2–8, Sovon meestal 4–5; de app noemt beide.",
+      "Jongen: Sovon noemt ongeveer 20 dagen als nestjongperiode en 45–50 dagen tot vliegvlug. De app toont 45–50 dagen als \"Vliegvlug na\"."
     ]
   },
   "sp090": {
